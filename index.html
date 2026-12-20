@@ -722,7 +722,7 @@ let comp=null,bloom=null,grade=null,gtao=null;
 try{const rt=new THREE.WebGLRenderTarget(4,4,{samples:4,type:THREE.HalfFloatType});
 comp=new THREE.EffectComposer(rd,rt);comp.addPass(new THREE.RenderPass(sc,cam));/* r187 tone-maps only on screen; flag the targets so materials tone-map as the scene was tuned for */[comp.renderTarget1,comp.renderTarget2].forEach(t=>{t.isXRRenderTarget=true;t.texture.colorSpace=THREE.LinearSRGBColorSpace});
 try{gtao=new THREE.GTAOPass(sc,cam,256,256);gtao.blendIntensity=1;gtao.updateGtaoMaterial({radius:1.3,distanceExponent:1.4,thickness:1.3,scale:1.15,samples:12,distanceFallOff:1});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:5,rings:2,samples:12});comp.addPass(gtao)}catch(e){console.warn(e);gtao=null}
-bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.68,.5,.58);comp.addPass(bloom);grade=new THREE.ShaderPass(GRADE);comp.addPass(grade)}catch(_){comp=null}
+bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.68,.5,.58);{const m=bloom.materialHighPassFilter;if(m)m.fragmentShader=m.fragmentShader.replace('vec4 texel = texture2D( tDiffuse, vUv );','vec4 texel = texture2D( tDiffuse, vUv );if(any(isnan(texel))||any(isinf(texel))||!(dot(texel,texel)<1e8))texel=vec4(0.);')}comp.addPass(bloom);grade=new THREE.ShaderPass(GRADE);comp.addPass(grade)}catch(_){comp=null}
 /* far skyline: hazy towers with lit windows and blinking aviation lights */
 const avm=new THREE.PointsMaterial({color:LC(0xff2a20,3),size:3,sizeAttenuation:false,transparent:true,fog:false});
 (function(){const N=320,m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),new THREE.ShaderMaterial({fog:false,uniforms:{fc:{value:FOGC}},
@@ -932,7 +932,7 @@ vertexShader:`attribute vec3 iP,iC;attribute float iW;varying vec3 vC;varying ve
 void main(){vec2 d=cameraPosition.xz-iP.xy;float L=length(d);d=L>.01?d/L:vec2(0.,1.);vec2 p=vec2(-d.y,d.x);float s=position.y+.5;
 vec2 xz=iP.xy+d*s*min(iP.z,L*.85)+p*position.x*iW*(1.+s*.5);vec4 mv=viewMatrix*vec4(xz.x,.17,xz.y,1.);vFd=-mv.z;gl_Position=projectionMatrix*mv;vC=iC;vU=vec2(position.x+.5,s);}`,
 fragmentShader:`varying vec3 vC;varying vec2 vU;${FOGF}
-void main(){float a=pow(1.-abs(vU.x*2.-1.),2.)*pow(1.-vU.y,1.5)*smoothstep(0.,.06,vU.y);gl_FragColor=vec4(vC*a*fogK(),1.);
+void main(){float a=pow(max(1.-abs(vU.x*2.-1.),0.),2.)*pow(max(1.-vU.y,0.),1.5)*smoothstep(0.,.06,vU.y);gl_FragColor=vec4(vC*a*fogK(),1.);
 #include <colorspace_fragment>
 }`}));m.frustumCulled=false;sc.add(m);return m})();
 /* cars: parked, moving traffic and flying cars share instanced meshes */
