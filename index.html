@@ -2693,7 +2693,7 @@ const CAP_H=.55,CAP_R=.28,CAP_C=CAP_H+CAP_R+.02;
 function phyChar(e){let c=PHY.ch.get(e);if(c)return c;const R=PHY.R;
 c={col:PHY.w.createCollider(R.ColliderDesc.capsule(CAP_H,CAP_R).setTranslation(e.x,walkY(e.x,e.z)+CAP_C,e.z).setFriction(0).setCollisionGroups(PG(G_CH,G_PR)))};PHY.ch.set(e,c);return c}
 function phyMove(e,dt,dx,dz){const R=PHY.R,c=phyChar(e);
-c.f=PHY.frame;c.pk=false;const moved=e.phx===undefined||Math.abs(e.phx-e.x)>.001||Math.abs(e.phz-e.z)>.001,fy=moved?walkY(e.x,e.z)+(e.y||0):e.phyY;
+c.f=PHY.frame;c.pk=false;if(!isFinite(e.y))e.y=0;if(!isFinite(e.vy))e.vy=0;if(!isFinite(e.phyY))e.phx=undefined;const moved=e.phx===undefined||Math.abs(e.phx-e.x)>.001||Math.abs(e.phz-e.z)>.001,fy=moved?walkY(e.x,e.z)+(e.y||0):e.phyY;
 if(e.kb){const f=Math.max(0,1-Math.hypot(e.kb.x,e.kb.z)/3);dx*=f;dz*=f;dx+=e.kb.x*dt;dz+=e.kb.z*dt;const k=Math.exp(-dt*5);e.kb.x*=k;e.kb.z*=k;if(Math.hypot(e.kb.x,e.kb.z)<.25)e.kb=null}
 if(e===me)for(const o of ents){if(o===me||o.seat||o.taxi||o.kind==='fixed'||o.dancer||o.mode==='down')continue;const ox=e.x-o.x,oz=e.z-o.z,d=Math.hypot(ox,oz);if(d<.62&&d>.001){const p=(.62-d)*.5;dx+=ox/d*p;dz+=oz/d*p}}
 e.vy=(e.vy||0)-22*dt;const dy=e.vy*dt;
@@ -2768,8 +2768,8 @@ for(const p of rg.parts)PHY.w.removeRigidBody(p.b);PHY.rags.splice(PHY.rags.inde
 e.phx=undefined;if(fromBody){e.x=cl(t.x,.5,W-.5);e.z=cl(t.z,.5,H-.5);e.y=0;wall(e)}}
 /* ---------- motorbike taxi: a solid bike that knocks things over, with suspension and pitch ---------- */
 const BQ=new THREE.Quaternion();
-function txSusp(dt){const a=(TX.v-(TX.pv||0))/Math.max(dt,1e-3);TX.pv=TX.v;TX.pitch=(TX.pitch||0)+(cl(a*.012,-.07,.05)-(TX.pitch||0))*Math.min(1,dt*6);
-TX.sv=(TX.sv||0)+(-(TX.sy||0)*260-TX.sv*14)*dt;if(TX.v>2&&Math.random()<dt*TX.v*.35)TX.sv+=(Math.random()-.5)*.25;TX.sy=cl((TX.sy||0)+TX.sv*dt,-.06,.08)}
+function txSusp(dt){if(!isFinite(TX.sy))TX.sy=0;if(!isFinite(TX.sv))TX.sv=0;if(!isFinite(TX.pitch))TX.pitch=0;if(!isFinite(TX.pv))TX.pv=TX.v;const a=(TX.v-(TX.pv||0))/Math.max(dt,1e-3);TX.pv=TX.v;TX.pitch=(TX.pitch||0)+(cl(a*.012,-.07,.05)-(TX.pitch||0))*Math.min(1,dt*6);
+TX.sv+=(-TX.sy*260-TX.sv*14)*dt;if(TX.v>2&&Math.random()<dt*TX.v*.35)TX.sv+=(Math.random()-.5)*.25;TX.sy=cl(TX.sy+TX.sv*dt,-.06,.08)}
 function phyBike(now){if(!PHY.ok)return;const b=PHY.bike;if(TX.st==='off'){b.setNextKinematicTranslation({x:0,y:-50,z:0});return}
 BQ.setFromAxisAngle(UPY,-TX.yaw);b.setNextKinematicTranslation({x:TX.x,y:0,z:TX.z});b.setNextKinematicRotation({x:BQ.x,y:BQ.y,z:BQ.z,w:BQ.w});
 if(TX.v>1.2){const fx=Math.cos(TX.yaw),fz=Math.sin(TX.yaw),hit=[];PHY.w.contactPairsWith(PHY.bc,c2=>{const p=PHY.pc.get(c2.handle);if(p)PHY.w.contactPair(PHY.bc,c2,m=>{if(m.numContacts()>0)hit.push(p)})});
