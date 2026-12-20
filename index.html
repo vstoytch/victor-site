@@ -2762,21 +2762,23 @@ const fresh=Date.now()+sOff-(+d.t||0)<15000,m={n:String(d.n||'Guest').slice(0,24
 if(fresh){const who=others.get(d.u);if(who)say(who,m.m,6)}},()=>{})}catch(e){console.warn(e);netErr=true}
 netStat()}
 function netSync(){if(!N){netInit();if(!N){netStat();return}}const u=N.user;
-if(joined&&(!u||u.uid!==joined.uid||N.owner!==joined.o))leave();if(u&&!joined&&st==='play')join();netStat()}
-function join(){const u=N.user,D=N.D,o=!!N.owner;let n=o?'Victor':String(u.displayName||'').replace(/\s+/g,' ').trim().slice(0,24);if(!n||(!o&&/victor/i.test(n)))n='Guest '+u.uid.slice(0,4);
+if(joined&&(!u||u.uid!==joined.uid||N.owner!==joined.o))leave();if(u&&!joined&&st==='play'&&verOk())join();netStat()}
+const VICRE=/v[^a-z0-9]*[i1l|!][^a-z0-9]*c[^a-z0-9]*t[^a-z0-9]*[o0][^a-z0-9]*r/;const verOk=()=>!!(N&&N.user&&(N.owner||N.user.emailVerified));
+function join(){const u=N.user,D=N.D,o=!!N.owner;let n=o?'Victor':String(u.displayName||'').replace(/\s+/g,' ').trim().slice(0,24);if(!n||(!o&&VICRE.test(n.toLowerCase())))n='Guest '+u.uid.slice(0,4);
 const r=D.ref(N.rdb,'world/p/'+u.uid);joined={uid:u.uid,ref:r,n,o};others.delete(u.uid);me.name=n;me.owner=o;me.col=o?0xffc840:COLS[0];lastSig='';
 try{D.onDisconnect(r).remove()}catch(_){}sendState(true);toast(o?'You\u2019re in the city as \u2605 Victor \u2605':'You\u2019re online as '+n+'. Others can see you now.')}
 function leave(){if(!joined)return Promise.resolve();const r=joined.ref;joined=null;let pr=Promise.resolve();try{N.D.onDisconnect(r).cancel().catch(()=>{});pr=N.D.remove(r).catch(()=>{})}catch(_){}me.name='YOU';me.owner=false;me.col=COLS[0];netStat();return pr}
 function sendState(force){if(!joined)return;const sig=[me.x.toFixed(1),me.z.toFixed(1),me.yaw.toFixed(1),me.y.toFixed(1),me.ne?me.ne.et:''].join();if(!force&&sig===lastSig&&netT<8)return;lastSig=sig;netT=0;const D=N.D,e=me.ne||{};
 D.set(joined.ref,{n:joined.n,o:joined.o,x:+me.x.toFixed(2),z:+me.z.toFixed(2),y:+me.y.toFixed(2),r:+me.yaw.toFixed(2),s:+me.spd.toFixed(1),e:e.e||'',et:e.et||'',to:e.to||'',t:D.serverTimestamp()}).catch(er=>{console.warn(er);if(!netErr){netErr=true;netStat()}})}
-function netChat(m){const D=N.D;D.push(D.ref(N.rdb,'world/chat'),{u:joined.uid,n:joined.n,o:joined.o,m,t:D.serverTimestamp()}).catch(er=>{console.warn(er);toast('Message not sent. Try again in a moment.')});if(joined.o&&m==='/clear')D.remove(D.ref(N.rdb,'world/chat')).then(()=>{chat.length=0})}
+let lastChat=0;function netChat(m){const D=N.D;if(Date.now()-lastChat<2100){toast('Slow down a little \u2014 one message every 2 seconds.');return}lastChat=Date.now();const k=D.push(D.ref(N.rdb,'world/chat')).key;D.update(D.ref(N.rdb,'world'),{['chat/'+k]:{u:joined.uid,n:joined.n,o:joined.o,m,t:D.serverTimestamp()},['lc/'+joined.uid]:D.serverTimestamp()}).catch(er=>{console.warn(er);toast('Message not sent. Try again in a moment.')});if(joined.o&&m==='/clear')D.remove(D.ref(N.rdb,'world/chat')).then(()=>{chat.length=0})}
 function netStat(){const n=others.size+(joined?1:0);
 if(!N){btn.textContent='Sign in to meet people';stat('Explore on your own, or sign in under Talk to meet other visitors.');return}
 if(netErr){btn.textContent=N.user?'Chat':'Sign in to meet people';stat('The online city isn\u2019t available right now. You can still explore.');return}
 if(joined){btn.textContent='Chat';stat('You\u2019re in the city as '+joined.n+'. '+(others.size?others.size+' other'+(others.size>1?'s':'')+' here now.':'Nobody else is here right now.'))}
+else if(N.user&&!verOk()){btn.textContent='Verify your email';stat('Verify your email under Talk to show up for other visitors.')}
 else if(N.user){btn.textContent='Enter the city';stat('Signed in. Tap the game to show up for others. '+(n?n+' online now.':''))}
 else{btn.textContent='Sign in to meet people';stat(n?n+(n>1?' people are':' person is')+' in the city now. Sign in under Talk to join them.':'Sign in under Talk to show up for other visitors.')}}
-btn.onclick=()=>{if(N&&N.user){if(st!=='play')start();else openChat()}else document.getElementById('talk').scrollIntoView({behavior:'smooth'})};
+btn.onclick=()=>{if(N&&N.user&&verOk()){if(st!=='play')start();else openChat()}else document.getElementById('talk').scrollIntoView({behavior:'smooth'})};
 addEventListener('ncnet',netSync);
 /* ---------- camera & rendering ---------- */
 const cS={x:0,y:0,z:0,ok:false,d:1};
@@ -3055,7 +3057,7 @@ async function start() {
     await updateDoc(doc(db, 'conversations', vid), {lastText: text.slice(0, 120), lastAt: serverTimestamp(), lastFrom: owner ? 'o' : 'v', [owner ? 'unreadV' : 'unreadO']: increment(1)}).catch(() => {});
   }
   $('tkSend').onsubmit = async e => {
-    e.preventDefault(); const t = $('tkText').value.trim(); if (!t || !cur) return; $('tkText').value = '';
+    e.preventDefault(); const t = $('tkText').value.trim(); if (!t || !cur) return; if (needVerify()) return; $('tkText').value = '';
     try { await post(cur, t) } catch (er) { $('tkText').value = t; alert(er.code === 'permission-denied' ? 'This message could not be sent.' : 'Could not send. Check your connection.') }
   };
   function alertNew(who, text) {
@@ -3107,8 +3109,9 @@ async function start() {
       if (['declined', 'ended', 'missed', 'busy'].includes(d.state)) endCall({declined: (c.peer) + ' declined the call.', busy: c.peer + ' is on another call.', ended: c.t0 ? 'Call ended.' : 'Call cancelled.', missed: 'No answer.'}[d.state], true);
     }, () => {}));
   }
+  const needVerify = () => { if (owner || !me || me.emailVerified) return false; alert('Please verify your email first: tap the link we sent you, then “I’ve verified it”.'); return true };
   async function startCall(vid, type) {
-    if (call || incoming) return;
+    if (call || incoming) return; if (needVerify()) return;
     if (!owner && !ownerOnline() && !confirm('Victor seems to be offline right now. Ring anyway?')) return;
     const ls = await media(type); if (!ls) return;
     const role = owner ? 'o' : 'v', ref = doc(collection(db, 'calls'));

@@ -10,6 +10,8 @@ The chat, accounts and call set-up use Google Firebase (free plan). Calls themse
 6. In `index.html`, find `const FIREBASE_CONFIG = null;` and replace `null` with that object.
 7. Open your site, go to **Talk**, create an account with the owner email, click the link in the verification email, then tap **I’ve verified it**. You will see your inbox.
 
+Visitors must click the link in their verification email before they can message you, call you or appear in the city. This stops throwaway accounts from spamming you.
+
 Keep the page open (with "Show me as online" ticked) to receive calls. Turn on **Enable alerts** to get a notification when a message arrives while the tab is in the background.
 
 Calls connect directly between browsers. On some strict networks (some company Wi-Fi or mobile carriers) a direct connection is impossible; adding a TURN server to the `ICE` list in `index.html` fixes that.
