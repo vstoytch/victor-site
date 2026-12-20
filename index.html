@@ -2481,6 +2481,30 @@ const HTALK=['You sit down, I take care of you ka.','You buy me one drink? Lady 
 /* one hostess on a front stool in every bar, plus four standing at the doors calling you in */
 const host=SB.map((B,b)=>{const s=B.FS[b%2];s.taken=1;const id='sh'+b;HST[id]='h'+(1+b%8);return addS6(id,HN[b],0xff3ab8,s,'sit',{amb:true,sp:'stool',sl:HTALK,hb:b,hst:1})});
 [2,5,6,9].forEach((b,j)=>{const id='sk'+j;HST[id]='h'+(1+(b+3)%8);addS6(id,HN[12+j],0xff3ab8,SB[b].EN[j%2],'stand',{amb:true,beck:1,sl:HTALK,hb:b,hst:1})});
+/* street beer bars all over town: a counter against a shopfront, a neon canopy, girls on the stools and one at the kerb calling you in */
+const SBR=[];(function(){const NBR=mob?7:14,NM=['LUCKY BAR','HAPPY BAR','SWEETHEART BAR','COCONUT BAR','BUTTERFLY BAR','SUNSET BAR','HONEY BAR','LOVE BOAT BAR','MOONLIGHT BAR','ORCHID BAR','LADYBIRD BAR','GOLDEN BAR','STARLIGHT BAR','PARADISE BAR','CANDY BAR','JASMINE BAR'],NCOL=['#ff2a8a','#00e8ff','#ffd21a','#ff7a1a','#a06bff','#39ff88','#ff5ad0'];
+const wd=new THREE.MeshStandardMaterial({color:LC(0x4a2a18),roughness:.6}),wl=new THREE.MeshStandardMaterial({color:LC(0x9a6a3a),roughness:.35}),dk=new THREE.MeshStandardMaterial({color:0x141418,roughness:.5,metalness:.4}),ch=new THREE.MeshStandardMaterial({color:0xc0c4cc,metalness:.85,roughness:.25});
+const tp=Object.values(TXD),C=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar||b===MOOB||b===TCB)continue;[[0,1],[1,0],[0,-1],[-1,0]].forEach(n=>{if((n[0]?b.d:b.w)<30||(n[0]<0&&b.x<20)||(n[0]>0&&b.x+b.w>W-20)||(n[1]<0&&b.z<20))return;C.push([b,n])})}
+for(let k=0,tries=0;k<NBR&&tries<300&&C.length;tries++){const[b,n]=C.splice(Math.floor(Math.random()*C.length),1)[0],len=n[0]?b.d:b.w,rx=n[1],rz=-n[0],o=(Math.random()-.5)*(len-14),
+cx=b.x+b.w/2+n[0]*b.w/2+rx*o,cz=b.z+b.d/2+n[1]*b.d/2+rz*o;if(tp.some(D=>Math.hypot(D.x-cx,D.z-cz)<14)||SBR.some(S=>Math.hypot(S.x-cx,S.z-cz)<40))continue;
+const P=(lx,lz)=>({x:cx+rx*lx+n[0]*lz,z:cz+rz*lx+n[1]*lz}),g=new THREE.Group();g.position.set(cx,.14,cz);g.rotation.y=Math.atan2(n[0],n[1]);sc.add(g);
+const col=NCOL[k%NCOL.length],nc=new THREE.MeshBasicMaterial({color:LC(parseInt(col.slice(1),16),2.4)}),nm=NM[k%NM.length];
+box(7,1.02,.5,wd,0,.51,.32,g);box(7.2,.06,.66,wl,0,1.05,.36,g);box(7,.05,.03,nc,0,.92,.6,g);
+box(8,.12,1.75,dk,0,3.05,.88,g);box(8,.06,.06,nc,0,2.97,1.74,g);[-3.9,3.9].forEach(x=>box(.08,2.95,.08,ch,x,1.47,1.68,g));
+const t=neonTex(512,128,(x,w,h)=>{x.fillStyle='#0a0610';x.fillRect(0,0,w,h);x.strokeStyle=col;x.lineWidth=5;x.shadowColor=col;x.shadowBlur=12;x.strokeRect(8,8,w-16,h-16);x.shadowBlur=0;glowText(x,nm,w/2,52,col,'900 50px sans-serif');x.font='700 26px sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText('\u0e1a\u0e32\u0e23\u0e4c  \u2022  HAPPY HOUR  \u2022  BEER 70\u0e3f',w/2,100)});
+const sg=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.05),new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(1.6,1.6,1.6)}));sg.position.set(0,3.65,1.7);g.add(sg);box(4.3,1.15,.08,dk,0,3.65,1.64,g);
+const bl=[];for(let x=-3.9;x<=3.9;x+=.45)bl.push(x,2.9-Math.sin((x+3.9)/7.8*Math.PI*3)*.06,1.76);const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(bl,3));g.add(new THREE.Points(bg,new THREE.PointsMaterial({color:LC(0xffd080,3),size:.13})));
+const st=[-2.4,-.8,.8,2.4].map(lx=>{const q=P(lx,1.12);box(.06,.72,.06,ch,lx,.36,1.12,g);const se=box(.4,.08,.4,new THREE.MeshStandardMaterial({color:LC(parseInt(col.slice(1),16),.7),roughness:.4}),lx,.74,1.12,g);return q});
+B.push((()=>{const a=P(-3.6,.05),c2=P(3.6,.7);return{x:Math.min(a.x,c2.x),z:Math.min(a.z,c2.z),w:Math.abs(c2.x-a.x),d:Math.abs(c2.z-a.z)}})());
+const yawOut=Math.atan2(n[1],n[0]),S={x:cx+n[0]*1,z:cz+n[1]*1,g:[],nm,call:0};
+[0,2].forEach((si,j)=>{const id='sbg'+k+'_'+j;HST[id]='h'+(1+(k*3+j)%8);const e=mk(id,HN[(k*3+j)%HN.length],0xff3ab8,'fixed');Object.assign(e,{x:st[si].x,z:st[si].z,yaw:yawOut,hy:yawOut,sbg:1,amb:true,vd:70,pose:Math.random()<.5?'stool':'stooldrink',sit:1,sl:HTALK});ents.push(e);S.g.push(e)});
+{const id='sbg'+k+'_2',q=P(Math.random()<.5?-3.3:3.3,1.5);HST[id]='h'+(1+(k*3+2)%8);const e=mk(id,HN[(k*3+2)%HN.length],0xff3ab8,'fixed');Object.assign(e,{x:q.x,z:q.z,yaw:yawOut,hy:yawOut,sbg:1,amb:true,vd:70,beck:1,sl:HTALK});ents.push(e);S.g.push(e)}
+SL.push({x:cx+n[0]*2,y:2.6,z:cz+n[1]*2,c:LC(parseInt(col.slice(1),16))});SBR.push(S);k++}})();
+function sbrTick(dt,now){let nb=1e9;for(const S of SBR){const d=Math.hypot(me.x-S.x,me.z-S.z);nb=Math.min(nb,d);
+for(const e of S.g){if(e.talk>0)e.talk-=dt;e.spd=0;e.vx=e.vz=0;const dm=Math.hypot(me.x-e.x,me.z-e.z),tw=dm<8||e.talk>0?Math.atan2(me.z-e.z,me.x-e.x):e.hy;
+if(e.sit){e.yaw+=na((dm<5?tw:e.hy)-e.yaw)*Math.min(1,dt*3)}else{e.yaw+=na(tw-e.yaw)*Math.min(1,dt*4);e.pose=e.cheerT>now?'cheer':dm<14&&!me.seat&&!me.ride?'beckon':null}}
+if(d<11&&now>S.call&&!me.ride){S.call=now+7+Math.random()*5;const e=S.g[Math.floor(Math.random()*S.g.length)];say(e,CALL[Math.floor(Math.random()*CALL.length)],3.5)}}
+if(nb<170)loadHostesses()}
 /* mamasans keep an eye on the bars; security at both ends of the soi */
 const MML=['Welcome welcome! Sit down ka!','Cold beer 90 baht, happy hour!','My girls play pool very good.','You ring the bell, everybody happy!','No money? ATM at the 24/7 MART ka.'];
 const mmz=[[0,'Mamasan Daeng','f3',0x7a2a6a],[3,'Mamasan Oy','f1',0x2a4a7a],[8,'Mamasan Toi','f2',0x8a5a1a]].map(([b,n,k,c],j)=>{UNI['mm'+j]=[k,c];return addS6('mm'+j,n,0xffc040,SB[b].MS,'stand',{lines:MML,s6mm:1,hb:b,li:j})});
@@ -2808,7 +2832,7 @@ if(F.t<=0){const L=Math.random()<.5?a:b,Wn=L===a?b:a,ux=L.x-Wn.x,uz=L.z-Wn.z,ul=
 if(d<110&&ragStart(L,ux/ul,uz/ul,3.8))F.rag=1;else F.rag=0;L.pose='ko';say(L,'\uD83D\uDCAB\uD83D\uDCAB',3);say(Wn,['And STAY down!','Who\u2019s next?!','Ha! Easy!'][Math.floor(Math.random()*3)],2.5);
 ents.forEach(o=>{if(o.amb&&!o.br&&!o.fz&&Math.hypot(o.x-F.x,o.z-F.z)<12&&Math.random()<.6){o.emo='laugh';o.emoT=now+3}});F.L=L;F.st='down';F.t=9}return}
 if(F.st==='down'){const{L}=F,Wn=L===a?b:a;if(Wn.pose==='cheer'&&now>Wn.pT)Wn.pose=null;if(F.t<=0){if(F.rag)ragStop(L,true);L.pose=null;L.y=0;say(L,['Ow\u2026 my head\u2026','I slipped, okay?','Mai pen rai\u2026'][Math.floor(Math.random()*3)],3);F.st='cool';F.t=25+Math.random()*35}}}
-function cityTick(dt,now){PUKE.tick(dt);FTS.forEach(F=>fzTick(F,dt,now))}
+function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now))}
 /* the surf you hear near the beach, in step with the wash on the sand */
 const SURF={g:null};let seenBeach=false;try{seenBeach=!!localStorage.getItem('nc.beachrd')}catch(_){}
 function brTick(dt,now){if(me.z>PZ0-1&&!seenBeach){seenBeach=true;try{localStorage.setItem('nc.beachrd','1')}catch(_){}toast('\uD83C\uDFD6\uFE0F BEACH ROAD! Watch the scooters, walk down to the sand and listen to the waves.')}
@@ -3057,7 +3081,7 @@ function say(e,t,s){e.bub=t;e.bubT=NOW()+(s||5)}
 let reactT=0,near=null;
 function simstep(dt){const now=NOW();
 ents.forEach(e=>{if(e===me)return;
-if(e.s6){s6Ent(e,dt,now);return}if(e.fz)return;if(e.bk){bkEnt(e,dt,now);return}if(e.br){brEnt(e,dt,now);return}if(e.taxi)return;if(e.dancer){danceTick(e,dt,now);return}
+if(e.s6){s6Ent(e,dt,now);return}if(e.fz||e.sbg)return;if(e.bk){bkEnt(e,dt,now);return}if(e.br){brEnt(e,dt,now);return}if(e.taxi)return;if(e.dancer){danceTick(e,dt,now);return}
 if(e.kind==='fixed'){const d=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((d<6&&!e.stay?Math.atan2(me.z-e.z,me.x-e.x):e.hy)-e.yaw)*Math.min(1,dt*4);e.spd=0;return}
 if(e.talk>0){e.talk-=dt;e.in.ix=e.in.iz=0;step(e,dt);e.yaw+=na(Math.atan2(me.z-e.z,me.x-e.x)-e.yaw)*Math.min(1,dt*6);return}
 if(e.kind==='shopper'){shopWalk(e,dt);step(e,dt);return}
