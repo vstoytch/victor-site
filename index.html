@@ -862,7 +862,7 @@ if(box){x.fillStyle=col;x.fillRect(4,4,120,504);x.fillStyle='rgba(255,255,255,.3
 const fs=Math.min(92,430/ch.length);x.font='900 '+fs+'px sans-serif';x.textAlign='center';x.textBaseline='middle';
 ch.forEach((t,k)=>{const yy=256+(k-(ch.length-1)/2)*fs*1.05;if(box){x.shadowBlur=0;x.fillStyle='#12060e';x.fillText(t,64,yy)}else{x.fillStyle=col;x.shadowColor=col;x.shadowBlur=22;x.fillText(t,64,yy);x.shadowBlur=4;x.fillStyle='rgba(255,255,255,.7)';x.fillText(t,64,yy)}});x.restore()}
 return c})();
-const sgH=tex(signA,1),sgV=tex(signV,1),shopT=(function(){const[c,x]=cv(512,1024);
+const sgH=tex(signA,1),sgV=tex(signV,1),shopT=(function(){const[c,x]=cv(1024,1024);
 for(let s=0;s<5;s++){const Y=s*204;x.save();x.translate(0,Y);
 if(s<4){const g=x.createLinearGradient(0,0,0,204);g.addColorStop(0,['#f6e2c0','#f8d0a0','#fff0d0','#f2e0b0'][s]);g.addColorStop(.5,['#8a6448','#5a2e1a','#7a5030','#7a6030'][s]);g.addColorStop(1,'#1a1418');x.fillStyle=g;x.fillRect(0,0,512,204);
 for(let k=0;k<6;k++){const lx=40+k*86,lg=x.createRadialGradient(lx,14,2,lx,14,46);lg.addColorStop(0,'rgba(255,250,235,.95)');lg.addColorStop(1,'rgba(255,250,235,0)');x.fillStyle=lg;x.fillRect(lx-46,0,92,60);x.fillStyle='#fffdf4';x.fillRect(lx-14,6,28,3)}
@@ -883,7 +883,26 @@ x.fillStyle='#121014';x.fillRect(0,0,512,5);x.fillRect(0,0,6,204);x.fillRect(506
 const gs=x.createLinearGradient(0,0,512,204);gs.addColorStop(0,'rgba(255,255,255,0)');gs.addColorStop(.42,'rgba(255,255,255,0)');gs.addColorStop(.47,'rgba(200,220,255,.13)');gs.addColorStop(.55,'rgba(255,255,255,0)');gs.addColorStop(.7,'rgba(200,220,255,.07)');gs.addColorStop(.75,'rgba(255,255,255,0)');x.fillStyle=gs;x.fillRect(0,0,512,204)}
 else{x.fillStyle='#4a4a52';x.fillRect(0,0,512,204);x.fillStyle='rgba(0,0,0,.35)';for(let q=0;q<204;q+=7)x.fillRect(0,q,512,2);
 for(let k=0;k<5;k++){x.strokeStyle='hsl('+(rnd()*360)+',90%,60%)';x.lineWidth=6+rnd()*8;x.lineCap='round';x.beginPath();let px=40+rnd()*420,py=40+rnd()*120;x.moveTo(px,py);for(let q=0;q<5;q++){px+=(rnd()-.5)*120;py+=(rnd()-.5)*80;x.lineTo(px,py)}x.stroke()}}
-x.restore()}return tex(c,1)})();
+x.restore()}
+for(let s=0;s<5;s++){x.save();x.translate(512,s*204);const R2=Math.random;
+const bg=[['#f4fbff','#d8ecf4'],['#5a3a22','#2a1810'],['#d8d4cc','#8a8478'],['#ffb0d0','#5a1a3a'],['#f8f8ff','#a8b8d8']][s],g=x.createLinearGradient(0,0,0,204);g.addColorStop(0,bg[0]);g.addColorStop(.6,bg[1]);g.addColorStop(1,'#141018');x.fillStyle=g;x.fillRect(0,0,512,204);
+for(let k=0;k<6;k++){const lx=40+k*86,lg=x.createRadialGradient(lx,14,2,lx,14,46);lg.addColorStop(0,'rgba(255,250,235,.9)');lg.addColorStop(1,'rgba(255,250,235,0)');x.fillStyle=lg;x.fillRect(lx-46,0,92,60)}
+const nt=(t,c,px,py,f)=>{x.font=f||'800 26px sans-serif';x.textAlign='left';x.fillStyle=c;x.shadowColor=c;x.shadowBlur=12;x.fillText(t,px,py);x.shadowBlur=0};
+if(s===0){/* pharmacy */for(let r=0;r<3;r++)for(let px=20;px<490;px+=14){x.fillStyle=['#ffffff','#e0f0ff','#2a7ad8','#30b060','#f04040'][Math.floor(R2()*5)];x.fillRect(px,62+r*36,11,22)}
+x.fillStyle='#ffffff';x.fillRect(150,150,220,30);x.fillStyle='#30b060';x.fillRect(395,22,16,50);x.fillRect(378,39,50,16);nt('PHARMACY','#30d070',40,44);nt('\u0E23\u0E49\u0E32\u0E19\u0E22\u0E32','#30d070',250,44)}
+else if(s===1){/* tailor */for(let r=0;r<4;r++)for(let px=20;px<120;px+=20){x.fillStyle='hsl('+(R2()*40+200)+',25%,'+(20+R2()*35)+'%)';x.fillRect(px,50+r*28,16,24)}
+for(let k=0;k<4;k++){const mx=170+k*82;x.fillStyle='#d8c8b0';x.beginPath();x.arc(mx,60,10,0,7);x.fill();x.fillStyle=['#14141c','#2a2a3a','#3a2a1a','#1a2a4a'][k];x.beginPath();x.moveTo(mx-26,78);x.lineTo(mx+26,78);x.lineTo(mx+22,160);x.lineTo(mx-22,160);x.fill();
+x.fillStyle='#f4f4f4';x.beginPath();x.moveTo(mx-8,78);x.lineTo(mx+8,78);x.lineTo(mx,108);x.fill();x.fillStyle=['#a01020','#2050a0','#d0a020','#208040'][k];x.fillRect(mx-2,82,4,24);x.fillStyle='#3a3020';x.fillRect(mx-2,160,4,16)}
+nt('CUSTOM SUITS 24H','#ffd27a',140,40,'800 24px sans-serif')}
+else if(s===2){/* motorbike rental */x.fillStyle='rgba(0,0,0,.15)';for(let q=0;q<512;q+=32)x.fillRect(q,120,1,60);for(let k=0;k<5;k++){const bx=40+k*94,c=['#c01818','#f0f0f0','#1a1a1e','#e8620e','#1a5ad0'][k];x.fillStyle='#101012';x.beginPath();x.arc(bx-24,160,13,0,7);x.arc(bx+26,160,13,0,7);x.fill();
+x.fillStyle=c;x.beginPath();x.moveTo(bx-34,150);x.lineTo(bx+10,150);x.lineTo(bx+30,120);x.lineTo(bx+38,150);x.lineTo(bx+20,158);x.lineTo(bx-30,158);x.fill();x.fillStyle='#141418';x.fillRect(bx-28,138,32,10);x.fillRect(bx+26,104,4,20);x.fillRect(bx+18,102,20,4)}
+nt('BIKE RENT 200\u0E3F/DAY','#ffd21a',40,44)}
+else if(s===3){/* spa */x.fillStyle='rgba(255,90,170,.25)';x.fillRect(0,0,512,204);for(let k=0;k<3;k++){const mx=60+k*150;x.fillStyle='#f4e8e0';x.fillRect(mx,140,110,18);x.fillStyle='#c05a80';x.fillRect(mx,156,110,6);x.fillStyle='#fff';x.fillRect(mx+4,134,26,8)}
+x.fillStyle='#2a7a3a';x.beginPath();x.arc(470,110,24,0,7);x.fill();nt('\uD83C\uDF38 MASSAGE','#ff5ad0',40,48,'800 30px sans-serif');nt('SPA','#ffffff',300,48)}
+else{/* phone shop */for(let r=0;r<4;r++)for(let px=26;px<486;px+=18){x.fillStyle='hsl('+(R2()*360)+',70%,'+(45+R2()*20)+'%)';x.fillRect(px,50+r*26,12,20)}x.fillStyle='rgba(200,230,255,.5)';x.fillRect(80,150,350,26);nt('MOBILE \u2022 SIM \u2022 REPAIR','#40e0ff',40,40,'800 24px sans-serif')}
+x.fillStyle='rgba(20,16,22,.85)';x.fillRect(0,180,512,24);x.fillStyle='#121014';x.fillRect(0,0,512,5);x.fillRect(0,0,6,204);x.fillRect(506,0,6,204);x.fillRect(252,0,8,204);
+const gs=x.createLinearGradient(0,0,512,204);gs.addColorStop(0,'rgba(255,255,255,0)');gs.addColorStop(.45,'rgba(255,255,255,0)');gs.addColorStop(.5,'rgba(200,220,255,.12)');gs.addColorStop(.56,'rgba(255,255,255,0)');x.fillStyle=gs;x.fillRect(0,0,512,204);x.restore()}
+return tex(c,1)})();
 /* buildings */
 const DUMG=GB(),FG=[GB(),GB(),GB(),GB()],RFG=GB(),BSG=GB(),SWG=GB(),SHG=GB(),AWG=GB(),SGH=GB(),SGV=GB(),FLH=GB(),NEG=GB(),LP=[],SL=[],STK=[],props={ac:[],tank:[],ant:[],wac:[]},M4=new THREE.Matrix4();
 const pick=a=>a[Math.floor(rnd()*a.length)],NC=[0xff2a8a,0x00e8ff,0xffb020,0xa060ff,0x39ff88,0xff3b3b];
@@ -902,7 +921,7 @@ const e=1.6;top(SWG,x0-e,z0-e,x1+e,z1+e,.14,4);sides(SWG,x0-e,z0-e,x1+e,z1+e,0,.
 /* shops on the ground floor */
 [[0,1],[1,0],[0,-1],[-1,0]].forEach((n,f)=>{const len=n[0]?b.d:b.w,cx=(x0+x1)/2+n[0]*(b.w/2+.06),cz=(z0+z1)/2+n[1]*(b.d/2+.06),rx=n[1],rz=-n[0],ns=Math.max(1,Math.round(len/10)),sw=len/ns;
 for(let k=0;k<ns;k++){const o=-len/2+sw*(k+.5),px=cx+rx*o,pz=cz+rz*o,sh=rnd()<.15?4:Math.floor(rnd()*4),tc=sh===4?[.45,.45,.5]:[.72,.72,.72],sk=(b.shop&&(f===0?px-sw/2<RX1+.5:f===3?pz+sw/2>RZ0-.5:false))||(b.bar&&f===3&&pz>BZ0)||b.wsf===f;
-face(sk?DUMG:SHG,px,1.92,pz,n[0],n[1],sw-1.3,3.56,auv(0,sh*204,512,204,512,1024),tc);
+const hs=Math.abs(Math.sin(px*12.9898+pz*78.233)*43758.5453)%1,alt=(sh===0||sh===3)&&hs<.72,ar=alt?Math.floor(hs/.72*5):sh;face(sk?DUMG:SHG,px,1.92,pz,n[0],n[1],sw-1.3,3.56,auv(alt?512:0,ar*204,512,204,1024,1024),tc);
 if(sh<4&&!sk)STK.push([px+n[0]*1.7,pz+n[1]*1.7,6,[1,.75,.5].map(v=>v*.35),2.4]);
 if(sh<4&&rnd()<.45){const ac=LC(pick([0xb3123f,0x0a8fa0,0x6a3ad6,0xc2661a,0x1f6f3a,0x222228])),c3=[ac.r,ac.g,ac.b],w2=(sw-1.5)/2,ax=rx*w2,az=rz*w2,o2=1.4;
 quad(sk?DUMG:AWG,[px-ax,4.25,pz-az],[px+ax,4.25,pz+az],[px+ax+n[0]*o2,3.75,pz+az+n[1]*o2],[px-ax+n[0]*o2,3.75,pz-az+n[1]*o2],[n[0]*.3,1,n[1]*.3],[0,0,1,1],c3);
@@ -970,14 +989,14 @@ parts.forEach((p,k)=>{const m=new THREE.InstancedMesh(p[0],p[1],n);LP.forEach((l
 LP.forEach(l=>{l.hx=l.x+l.nx*1.75;l.hz=l.z+l.nz*1.75;STK.push([l.hx,l.hz,11,[l.c.r*.5,l.c.g*.5,l.c.b*.5],1.5])})})();
 /* concrete utility poles along every kerb, strung with sagging, tangled power and phone lines */
 (function(){const PL=[],pos=[],L=(a,b,y0,y1,sag,ox,oz)=>{const n=8;for(let q=0;q<n;q++)for(const t of [q/n,(q+1)/n])pos.push(a[0]+(b[0]-a[0])*t+ox,y0+(y1-y0)*t-sag*4*t*(1-t),a[1]+(b[1]-a[1])*t+oz)};
-const run=(pts,ax,sd)=>{pts.forEach((p,i)=>{PL.push([p[0],p[1],ax]);if(i){const q=pts[i-1],far=Math.hypot(p[0]-q[0],p[1]-q[1])>20,nc=3+Math.floor(rnd()*4);for(let c=0;c<nc;c++){const lo=(rnd()-.5)*.5,ya=7.05+c*.2+rnd()*.12,yb=7.05+c*.2+rnd()*.12;L(q,p,ya,yb,.25+rnd()*.6+(far?.55:0),ax?lo:0,ax?0:lo)}}
+const run=(pts,ax,sd)=>{pts.forEach((p,i)=>{PL.push([p[0],p[1],ax]);if(i){const q=pts[i-1],far=Math.hypot(p[0]-q[0],p[1]-q[1])>20,nc=5+Math.floor(rnd()*5);for(let c=0;c<nc;c++){const lo=(rnd()-.5)*.5,ya=7.05+c*.2+rnd()*.12,yb=7.05+c*.2+rnd()*.12;L(q,p,ya,yb,.25+rnd()*.6+(far?.55:0),ax?lo:0,ax?0:lo)}}
 if(sd<0&&rnd()<.2){const o=[ax?p[0]+16.7:p[0],ax?p[1]:p[1]+16.7];for(let c=0;c<2;c++)L(p,o,7.3+c*.25,7.3+c*.25,.8+rnd()*.5,0,0)}})};
 for(let k=1;k*CELL<W;k++)for(const sd of [-1,1]){const X=k*CELL+sd*8.35,pts=[];for(let j=0;j*CELL<H;j++){const z0=j*CELL+(j?11.5:4),z1=Math.min((j+1)*CELL-11.5,BRZ0-3),m=Math.max(1,Math.round((z1-z0)/17));if(z1>z0)for(let q=0;q<=m;q++)pts.push([X,z0+(z1-z0)*q/m])}run(pts,1,sd)}
 for(let j=1;j*CELL<H;j++)for(const sd of [-1,1]){const Z=j*CELL+sd*8.35,pts=[];for(let k=0;k*CELL<W;k++){const x0=k*CELL+(k?11.5:4),x1=Math.min((k+1)*CELL-11.5,W-4),m=Math.max(1,Math.round((x1-x0)/17));if(x1>x0)for(let q=0;q<=m;q++)pts.push([x0+(x1-x0)*q/m,Z])}run(pts,0,sd)}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));sc.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x050507})));
 const pm=new THREE.MeshStandardMaterial({color:LC(0x8e8a82),roughness:.85}),dk=new THREE.MeshStandardMaterial({color:0x101012,roughness:.7}),Q=new THREE.Quaternion(),S=new THREE.Vector3(1,1,1),P=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0),coil=[],tr=[];
 const pole=new THREE.InstancedMesh(new THREE.CylinderGeometry(.1,.16,8.6,7).translate(0,4.3,0),pm,PL.length),arm=new THREE.InstancedMesh(new THREE.BoxGeometry(.12,.12,1.4).translate(0,7.95,0),pm,PL.length);
-PL.forEach((p,i)=>{P.set(p[0],0,p[1]);Q.setFromAxisAngle(Y,p[2]?Math.PI/2:0);M4.compose(P,Q,S);pole.setMatrixAt(i,M4);arm.setMatrixAt(i,M4);const r=rnd();if(r<.35)coil.push(M4.clone());else if(r<.45)tr.push(M4.clone())});
+PL.forEach((p,i)=>{P.set(p[0],0,p[1]);Q.setFromAxisAngle(Y,p[2]?Math.PI/2:0);M4.compose(P,Q,S);pole.setMatrixAt(i,M4);arm.setMatrixAt(i,M4);const r=rnd();if(r<.55)coil.push(M4.clone());else if(r<.65)tr.push(M4.clone())});
 const ins=(gm,mt,a)=>{const m=new THREE.InstancedMesh(gm,mt,a.length);a.forEach((M,i)=>m.setMatrixAt(i,M));sc.add(m)};
 ins(new THREE.TorusGeometry(.32,.09,6,12).rotateY(Math.PI/2).translate(0,6.5,.25),dk,coil);ins(new THREE.CylinderGeometry(.34,.34,.9,10).translate(0,6.2,-.42),pm,tr);sc.add(pole,arm)})();
 /* fake wet-road reflections (used when the mirror is off) */
@@ -3119,11 +3138,11 @@ if(k==='q_roofel'){fade(.6,()=>{const S=SETS.lux;sfx('chime');go('lux',S.cx-5.6,
 if(k==='q_bd'){const v=a.v,L=v.L;if(!(v.c.dw>0))return;if(!pay(L.fare,v.d||null))return;const s=v.seat;closeMenu();me.seat={k:'bus',xk:1,v,lx:s[0],lz:s[1],y:s[2],ya:s[3]};me.pose='sit';me.vx=me.vz=me.vy=0;me.spd=0;sync();
 if(L.k==='tuk'){egg('tuktuk');if(v.d)say(v.d,'Ok! Hold on! You get off at the next stop. \uD83D\uDEFA',4)}else egg('bus');toast('\uD83D\uDE8F '+(L.k==='tuk'?'Tuk-tuk':'Baht bus')+': it only stops at the stops. Hop off at any one.');return}
 if(k==='q_off'){up(0);return}if(k==='q_ride'){toast('\uD83D\uDE8F Wait for the next stop to hop off.');return}}
-function talk(e){if(e.xq==='rec'){hotelMenu(e);return}if(e.xq==='fly'){flyMenu(e);return}if(e.xq==='band'){if(RK.on)say(e,'\uD83E\uDD18\uD83E\uDD18\uD83E\uDD18',2);else songMenu();return}if(e.xq==='rbar'){rbarMenu(e);return}
+function talk(e){if(e.xq==='dt'){DT.talk(e);return}if(e.xq==='rec'){hotelMenu(e);return}if(e.xq==='fly'){flyMenu(e);return}if(e.xq==='band'){if(RK.on)say(e,'\uD83E\uDD18\uD83E\uDD18\uD83E\uDD18',2);else songMenu();return}if(e.xq==='rbar'){rbarMenu(e);return}
 if(e.xq==='deal'){say(e,'Psst\u2026 you want something special, my friend?',4);dealMenu(e);return}
 if(e.xq==='sniff'){const L=['*sniiiff*\u2026 you got 20 baht?','*sniff*\u2026 the colours, man\u2026','Go away\u2026 *sniiiiff*'];say(e,L[Math.floor(Math.random()*L.length)],4);return}
 if(e.xq==='gh'){say(e,'Hello welcome! Have room, have condom, have KY! \uD83D\uDE4F',6);egg('haveroom');ghMenu(e);return}}
-function epr(e,E){const t={rec:'Talk to reception',fly:'Pattaya Flying Club desk',band:RK.on?'Rock out with the band':'Request a song',rbar:'Order at the bar',deal:'Talk to the shady guy',sniff:'Talk to the glue sniffer',gh:'Talk to the guesthouse man'}[e.xq]||('Talk to '+e.name);return'<button data-a="talk">'+E+esc(t)+'</button>'}
+function epr(e,E){if(e.xq==='dt')return DT.epr(e,E);const t={rec:'Talk to reception',fly:'Pattaya Flying Club desk',band:RK.on?'Rock out with the band':'Request a song',rbar:'Order at the bar',deal:'Talk to the shady guy',sniff:'Talk to the glue sniffer',gh:'Talk to the guesthouse man'}[e.xq]||('Talk to '+e.name);return'<button data-a="talk">'+E+esc(t)+'</button>'}
 function pr(k,E){const n=near,b=t=>'<button data-a="talk">'+E+t+'</button>';
 if(k==='q_in')return b('Enter '+esc(HOT[n.hi].n));if(k==='q_rock')return b('Enter '+esc(ROCK[n.ri].n)+' \uD83C\uDFB8');if(k==='q_exit')return b('Leave');
 if(k==='q_elev')return b('\uD83D\uDED7 Take the elevator');if(k==='q_stairs')return b('\uD83D\uDEB6 Take the stairs');if(k==='q_rdoor')return b('\uD83D\uDEAA Leave the room');if(k==='q_bed')return b('\uD83D\uDECF\uFE0F Sleep');
@@ -3164,9 +3183,124 @@ for(const v of V){const o=BUSG.find(q=>q.c===v.c);if(o){o.g.position.set(v.c.px,
 for(const e of XE){if(!e.xin&&!e.xin2)continue;const g=meshes.get(e.id);if(g)g.visible=g.visible&&cur===(e.xin||e.xin2)}}
 const RIDEB={x0:-1e9,x1:1e9,z0:-1e9,z1:1e9,cy:2};function cam(x,y,z){if(me.seat&&me.seat.k==='bus'){RIDEB.cy=me.seat.v.L.k==='tuk'?1.72:2.2;return RIDEB}if(!cur||cur==='roof')return null;const S=SETS[cur];if(!S||y<Y0-3)return null;if(x<S.x0-1||x>S.x1+1||z<S.z0-1||z>S.z1+1)return null;return S}
 build();
-return{get IA(){return IAS},act,talk,pr,epr,tick,draw,cam,up,sn,get cur(){return cur},SETS,V,ST,HOT,ROCK,RK,SONGS,DL,SN,get gh(){return gh},get TWR(){return TWR},go,get fly(){return fly},keyc,get hot(){return hot}}})();
+return{get IA(){return IAS},act,talk,pr,epr,tick,draw,cam,up,sn,get cur(){return cur},SETS,V,ST,HOT,ROCK,RK,SONGS,DL,SN,get gh(){return gh},get TWR(){return TWR},go,get fly(){return fly},keyc,get hot(){return hot},clearOf,blockedAt,facePt,fade,DOORS}})();
+/* ---------- street life details: spirit houses, food carts, massage shops, exchange booths, billboards, flags, bunting, soi dogs and pavement clutter ---------- */
+const DT=(function(){
+const R=Math.random,M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:LC(c),roughness:.6},o||{})),EM=(c,k,o)=>{const m=M(c,o);m.emissive=LC(c,k===undefined?.3:k);return m};
+const ctex=(w,h,draw)=>{const[c,x]=cv(w,h);draw(x,w,h);return tex(c,1)},BM=(t,k)=>new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(k||1.2,k||1.2,k||1.2)});
+const Q=new THREE.Quaternion(),P=new THREE.Vector3(),S=new THREE.Vector3(1,1,1),Y=new THREE.Vector3(0,1,0),T=(x,y,z,ry,s)=>{P.set(x,y,z);Q.setFromAxisAngle(Y,ry||0);S.setScalar(s||1);return new THREE.Matrix4().compose(P,Q,S)};
+/* a template is a list of [geometry already placed in local space, material, colour?]; place() collects matrices, flush() makes one InstancedMesh per part */
+function tpl(parts){return{parts,mats:[],cols:[]}}
+function put(t,m,col){t.mats.push(m);t.cols.push(col||null)}
+function flush(t,shadow){if(!t.mats.length)return;t.parts.forEach(p=>{const im=new THREE.InstancedMesh(p[0],p[1],t.mats.length);t.mats.forEach((m,i)=>{im.setMatrixAt(i,m);if(p[2])im.setColorAt(i,t.cols[i]||p[1].color)});im.castShadow=!!shadow;im.receiveShadow=true;im.computeBoundingSphere();sc.add(im)})}
+const BX=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate(x,y,z),CY=(rt,rb,h,x,y,z,s)=>new THREE.CylinderGeometry(rt,rb,h,s||10).translate(x,y,z),SP=(r,x,y,z,sx,sy,sz)=>new THREE.SphereGeometry(r,10,8).scale(sx||1,sy||1,sz||1).translate(x,y,z);
+/* ---------- where things may go ---------- */
+const POLES=[];for(let k=1;k*CELL<W;k++)for(const sd of [-1,1]){const X=k*CELL+sd*8.35;for(let j=0;j*CELL<H;j++){const z0=j*CELL+(j?11.5:4),z1=Math.min((j+1)*CELL-11.5,BRZ0-3),m=Math.max(1,Math.round((z1-z0)/17));if(z1>z0)for(let q=0;q<=m;q++)POLES.push([X,z0+(z1-z0)*q/m])}}
+for(let j=1;j*CELL<H;j++)for(const sd of [-1,1]){const Z=j*CELL+sd*8.35;for(let k=0;k*CELL<W;k++){const x0=k*CELL+(k?11.5:4),x1=Math.min((k+1)*CELL-11.5,W-4),m=Math.max(1,Math.round((x1-x0)/17));if(x1>x0)for(let q=0;q<=m;q++)POLES.push([x0+(x1-x0)*q/m,Z])}}
+const FC=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar||b===MOOB||b===TCB||b.wsf||b.xh)continue;[[0,1],[1,0],[0,-1],[-1,0]].forEach(f=>{const len=f[0]?b.d:b.w;if(len<20||(f[1]>0&&b.z+b.d>H-20)||(f[1]<0&&b.z<20&&b.x>380&&b.x<440))return;FC.push([b,f,len])})}
+const PLC=[];const busy=()=>XT.DL.concat(XT.SN,XT.gh?[XT.gh]:[]);
+function spot(out,sep,rr,hw){hw=hw||.7;for(let t=0;t<300;t++){const[b,f,len]=FC[Math.floor(R()*FC.length)],o=(R()-.5)*(len-7),p=XT.facePt(b,f,o,out);
+if(!XT.clearOf(p.x,p.z,rr)||PLC.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<sep+q.r)||POLES.some(q=>Math.abs(q[0]-p.x)+Math.abs(q[1]-p.z)<hw+.6)||LP.some(q=>Math.abs(q.x-p.x)+Math.abs(q.z-p.z)<hw+.9)||XT.blockedAt(p.x-hw,p.z-hw,p.x+hw,p.z+hw)||busy().some(e=>Math.hypot(e.x-p.x,e.z-p.z)<3))continue;
+p.f=f;p.ry=Math.atan2(f[0],f[1]);p.yaw=Math.atan2(f[1],f[0]);p.rx=f[1];p.rz=-f[0];p.r=sep*.5;PLC.push(p);return p}return null}
+const solid=(p,w,d)=>{const ax=Math.abs(p.f[0])>0;const W2=ax?d:w,D2=ax?w:d;B.push({x:p.x-W2/2,z:p.z-D2/2,w:W2,d:D2})};
+const n=(a,b)=>mob?b:a;
+/* ---------- spirit houses ---------- */
+const gold=M(0xd4a63a,{metalness:.85,roughness:.3,emissive:LC(0x3a2808)}),wht=M(0xece6da,{roughness:.5}),red=EM(0xb0141c,.25,{roughness:.4}),sod=EM(0xff1a2a,.6,{roughness:.2,transparent:true,opacity:.85}),flw=EM(0xffb21a,.5);
+const SH=tpl([[BX(.2,1.1,.2,0,.55,0),wht],[BX(.82,.08,.72,0,1.14,0),gold],[BX(.52,.46,.42,0,1.41,0),red],[new THREE.ConeGeometry(.46,.36,4).rotateY(Math.PI/4).translate(0,1.82,0),gold],[new THREE.ConeGeometry(.08,.34,6).translate(0,2.16,0),gold],
+[BX(.18,.28,.04,0,1.36,.22),gold],[CY(.035,.035,.16,-.28,1.26,.24,6),sod],[CY(.035,.035,.16,-.2,1.26,.28,6),sod],[CY(.035,.035,.16,.26,1.26,.25,6),sod],[SP(.05,.12,1.22,.3),flw],[SP(.05,.02,1.22,.31),flw],[SP(.05,-.08,1.22,.3),flw],[BX(.02,.22,.02,.33,1.29,.12),EM(0xff6a1a,2.5)]]);
+for(let i=0;i<n(22,10);i++){const p=spot(.5,10,7,.5);if(!p)break;put(SH,T(p.x,.14,p.z,p.ry));solid(p,.6,.6)}flush(SH,true);
+/* ---------- street food carts with vendors ---------- */
+const FOOD=[{n:'MOO PING',c:'#ff6a1a',v:'Moo ping! Grilled pork, 10 baht a stick!',it:[['Moo ping \u00D7 3 with sticky rice','40'],['Grilled sausage','20']],ic:'\uD83C\uDF62'},
+{n:'SOM TAM',c:'#39d06a',v:'Som tam! Spicy or not spicy?',it:[['Som tam (papaya salad)','60'],['Grilled chicken','80']],ic:'\uD83E\uDD57'},
+{n:'ROTI',c:'#ffd21a',v:'Roti! Banana Nutella! Very good!',it:[['Banana roti with condensed milk','50'],['Nutella roti','60']],ic:'\uD83E\uDD5E'},
+{n:'COCONUT',c:'#7ad0ff',v:'Fresh coconut, 40 baht! Very cold!',it:[['Fresh coconut','40'],['Fruit shake','50']],ic:'\uD83E\uDD65'},
+{n:'PAD THAI',c:'#ff3b6a',v:'Pad thai! Chicken, shrimp, 60 baht!',it:[['Pad thai with shrimp','70'],['Fried rice','60']],ic:'\uD83C\uDF5C'},
+{n:'FRUIT',c:'#ff9a1a',v:'Mango, pineapple, watermelon! 30 baht!',it:[['Cut mango','40'],['Watermelon','30']],ic:'\uD83E\uDD6D'}];
+const steel=M(0xc8ccd4,{metalness:.85,roughness:.3}),glass=M(0xcfe8ff,{metalness:.1,roughness:.05,transparent:true,opacity:.35}),tyre=M(0x101012,{roughness:.8}),tube=EM(0xf4f8ff,2.2),pole=M(0x8a8a90,{metalness:.6,roughness:.4});
+const umbG=new THREE.ConeGeometry(1.25,.5,8,1,true).translate(0,2.35,0);umbG.computeVertexNormals();
+const CT=tpl([[BX(1.5,.75,.72,0,.6,0),steel],[BX(1.5,.5,.6,0,1.22,0),glass],[BX(1.56,.05,.76,0,1.49,0),steel],[CY(.22,.22,.08,.55,.22,.4,12).rotateX(0),tyre],[CY(.22,.22,.08,-.55,.22,.4,12),tyre],[BX(1.3,.04,.04,0,1.42,.28),tube],[CY(.025,.025,2.2,.7,1.2,-.3,6),pole],[umbG,new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6,side:THREE.DoubleSide}),1]]);
+CT.parts[3][0]=new THREE.CylinderGeometry(.22,.22,.08,12).rotateX(Math.PI/2).translate(.5,.22,.38);CT.parts[4][0]=new THREE.CylinderGeometry(.22,.22,.08,12).rotateX(Math.PI/2).translate(-.5,.22,.38);
+CT.parts[7][0]=umbG.clone().translate(.7,0,-.3);
+const signs=FOOD.map(F=>ctex(256,64,(x,w,h)=>{x.fillStyle='#fffbea';x.fillRect(0,0,w,h);x.fillStyle=F.c;x.fillRect(0,0,w,10);x.fillRect(0,h-10,w,10);x.fillStyle='#201008';x.font='900 34px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(F.ic+' '+F.n,w/2,h/2+1)}));
+const foodTpl=['#c84a1a','#c8a040','#e8d0a0','#f0f0e0','#e8a040','#ff6a3a'],FP=tpl([[SP(.07,0,0,0),EM(0xffffff,.4),1]]);
+const VEND=[];const nC=n(18,8),nV=n(9,3);
+for(let i=0;i<nC;i++){const p=spot(1,12,9,.8);if(!p)break;const F=FOOD[i%FOOD.length],uc=LC(['#e03030','#2a6ae0','#f0c020','#30b050','#e04a9a','#ff8020'][i%6]);put(CT,T(p.x,.14,p.z,p.ry+Math.PI/2),uc);solid(p,1.5,.8);
+const g=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.28),BM(signs[i%FOOD.length],1.1));g.position.set(p.x+p.f[0]*.37,.14+.75,p.z+p.f[1]*.37);g.rotation.y=p.ry;sc.add(g);
+for(let k=0;k<10;k++){const lx=(R()-.5)*1.1,lz=(R()-.5)*.35;P.set(lx,1.06+R()*.06,lz).applyAxisAngle(Y,p.ry+Math.PI/2);put(FP,T(p.x+P.x,.14+P.y,p.z+P.z,0,.8+R()*.5),new THREE.Color(foodTpl[(i+k)%foodTpl.length]).convertSRGBToLinear())}
 
-function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);wsTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now));XT.tick(dt,now)}
+if(VEND.length<nV){const vx=p.x-p.f[0]*.15+p.rx*1.15,vz=p.z-p.f[1]*.15+p.rz*1.15,id='xvd'+VEND.length;GEN[id]=['f2','m5','f4','m3','f1','m2','f3','m6','f2'][VEND.length];const e=mk(id,['Khun Lek','Uncle Somchai','Pa Noi','Khun Bee','Nong Fah','Lung Daeng','Khun Joy','Uncle Wit','Khun Ying'][VEND.length],0xcccccc,'fixed');
+Object.assign(e,{x:vx,z:vz,y:0,yaw:p.yaw,hy:p.yaw,nocar:1,xq:'dt',dk:'food',F,lines:[F.v]});ents.push(e);VEND.push(e)}}
+flush(CT,true);flush(FP);
+/* ---------- massage shops ---------- */
+const MAS=[],chairM=tpl([[BX(.46,.05,.46,0,.45,0),M(0xffffff),1],[BX(.46,.5,.05,0,.7,-.21),M(0xffffff),1],[CY(.025,.025,.45,.19,.22,.19,5),M(0xffffff),1],[CY(.025,.025,.45,-.19,.22,.19,5),M(0xffffff),1],[CY(.025,.025,.45,.19,.22,-.19,5),M(0xffffff),1],[CY(.025,.025,.45,-.19,.22,-.19,5),M(0xffffff),1]]);
+const MN=['LOTUS MASSAGE','HAPPY HANDS MASSAGE','ORCHID SPA','SABAI SABAI MASSAGE','GOLDEN TOUCH SPA','BAAN THAI MASSAGE'],MC=['#ff5ab0','#7dff6a','#c88aff','#ffd21a','#ffb060','#5ad8ff'];
+for(let i=0;i<n(6,3);i++){const p=spot(.9,18,9,1.6);if(!p)break;const t=ctex(640,180,(x,w,h)=>{x.fillStyle='#12081a';x.fillRect(0,0,w,h);x.strokeStyle=MC[i];x.lineWidth=5;x.strokeRect(8,8,w-16,h-16);glowText(x,'\uD83D\uDC86 '+MN[i],w/2,62,MC[i],'900 '+(MN[i].length>15?40:48)+'px sans-serif');
+x.font='700 26px sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText('THAI 300\u0E3F \u2022 FOOT 250\u0E3F \u2022 OIL 400\u0E3F',w/2,128)});const pl=new THREE.Mesh(new THREE.PlaneGeometry(4.2,1.18),BM(t,1.45));pl.position.set(p.x-p.f[0]*.68,4.4,p.z-p.f[1]*.68);pl.rotation.y=p.ry;sc.add(pl);
+const cc=LC([0xd02040,0xffffff,0x2050d0][i%3]);for(let k=-1;k<=1;k++){put(chairM,T(p.x+p.rx*k*.75,.14,p.z+p.rz*k*.75,p.ry),cc)}
+const ladies=mob?1:2;for(let k=0;k<ladies;k++){const id='xms'+MAS.length;GEN[id]=['f1','f2','f3','f4'][MAS.length%4];const e=mk(id,'Masseuse',0xcccccc,'fixed'),o=k?.75:-.75;
+Object.assign(e,{x:p.x+p.rx*o+p.f[0]*.12,z:p.z+p.rz*o+p.f[1]*.12,y:0,yaw:p.yaw,hy:p.yaw,stay:1,pose:'sit',nocar:1,xq:'dt',dk:'mas',sh:MN[i],lines:['Massaaage? 300 baht!']});ents.push(e);MAS.push(e)}
+}
+flush(chairM);
+/* ---------- exchange booths ---------- */
+const exT=ctex(256,320,(x,w,h)=>{x.fillStyle='#0a1a3a';x.fillRect(0,0,w,h);x.fillStyle='#ffd21a';x.font='900 30px sans-serif';x.textAlign='center';x.fillText('EXCHANGE',w/2,40);x.font='700 22px monospace';x.textAlign='left';
+[['USD','32.85'],['EUR','37.60'],['GBP','43.90'],['AUD','21.40'],['CNY','4.52'],['RUB','0.39'],['INR','0.38']].forEach((r,i)=>{x.fillStyle=i%2?'#cfe6ff':'#ffffff';x.fillText(r[0],30,90+i*32);x.fillStyle='#5aff8a';x.textAlign='right';x.fillText(r[1],w-30,90+i*32);x.textAlign='left'})});
+const EX=tpl([[BX(1.7,2.4,1.3,0,1.2,0),M(0x1a4ab0,{roughness:.4})],[BX(1.8,.12,1.4,0,2.46,0),M(0xffffff,{roughness:.3})],[BX(1.2,.9,.02,0,1.45,.66),BM(exT,1.1)],[BX(1.7,.32,.04,0,2.2,.67),EM(0xffd21a,1.4)]]);
+for(let i=0;i<n(6,3);i++){const p=spot(.75,30,9,1);if(!p)break;put(EX,T(p.x,.14,p.z,p.ry));solid(p,1.7,1.3)}flush(EX,true);
+/* ---------- rooftop billboards ---------- */
+const ADS=[['ELEPHANT BEER','ICE COLD SINCE 1999','#ffd21a','#0a4a2a'],['MUAY THAI LIVE','FRIDAY 9PM \u2022 RINGSIDE 1500\u0E3F','#ffffff','#b0101a'],['SEA VIEW CONDO','FROM 1.9M \u0E3F \u2022 FOREIGN QUOTA','#0a2a5a','#e8f4ff'],['CABARET SHOW','TONIGHT 7PM \u2022 8:30PM \u2022 10PM','#ff5ad0','#1a0626'],
+['DR. SMILE DENTAL','VENEERS \u2022 IMPLANTS \u2022 WHITENING','#1a6ad6','#ffffff'],['WATER PARK','THE BIGGEST SLIDES IN THAILAND!','#ffffff','#1a9ad6'],['TOURIST SIM 5G','30 DAYS UNLIMITED 299\u0E3F','#ffffff','#e0287a'],['SEAFOOD BUFFET','ALL YOU CAN EAT 599\u0E3F','#ffd21a','#c03010'],
+['GO-KART PATTAYA','RACE YOUR FRIENDS!','#101010','#ffd21a'],['ELEPHANT CAMP','HALF DAY TOURS \u2022 HOTEL PICK-UP','#2a1a08','#f0d8a0'],['SHOOTING RANGE','REAL GUNS \u2022 FOR FUN','#ffffff','#202020'],['KOH LARN FERRY','EVERY HOUR \u2022 30\u0E3F','#0a2a5a','#7ad8ff']];
+const adT=ADS.map(a=>ctex(1024,360,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,a[3]);g.addColorStop(1,a[3]);x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle=a[2];x.globalAlpha=.12;for(let i=0;i<8;i++){x.beginPath();x.arc(R()*w,R()*h,40+R()*120,0,7);x.fill()}x.globalAlpha=1;
+x.textAlign='center';x.textBaseline='middle';x.font='900 120px sans-serif';x.fillStyle=a[2];x.fillText(a[0],w/2,140,w-60);x.font='800 52px sans-serif';x.fillText(a[1],w/2,265,w-60);x.strokeStyle=a[2];x.lineWidth=10;x.strokeRect(12,12,w-24,h-24)}));
+const frame=M(0x2a2a30,{metalness:.6,roughness:.5}),BBL=tpl([[BX(.2,5,.2,-5.5,2.5,-.3),frame],[BX(.2,5,.2,5.5,2.5,-.3),frame],[BX(14.4,.25,.25,0,4.9,-.3),frame],[BX(14.4,.12,.9,0,4.85,.3),frame]]);
+const bc=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar||b.wsf||b.xh||!b.tb||b.h<14||b===MOOB||b===TCB)continue;bc.push(b)}
+for(let i=0;i<n(14,7)&&bc.length;i++){const b=bc.splice(Math.floor(R()*bc.length),1)[0],tb=b.tb,f=[[0,1],[1,0],[0,-1],[-1,0]][Math.floor(R()*4)],cx=(tb[0]+tb[2])/2+f[0]*((tb[2]-tb[0])/2-3),cz=(tb[1]+tb[3])/2+f[1]*((tb[3]-tb[1])/2-3),ry=Math.atan2(f[0],f[1]),y=b.h+.9;
+put(BBL,T(cx,y,cz,ry));const pl=new THREE.Mesh(new THREE.PlaneGeometry(14,4.9),BM(adT[i%adT.length],1.25));pl.position.set(cx,y+7.4,cz);pl.rotation.y=ry;pl.position.x+=f[0]*.05;pl.position.z+=f[1]*.05;sc.add(pl);
+const lm=new THREE.Mesh(new THREE.BoxGeometry(13,.12,.18),EM(0xfff4d0,3));lm.position.set(cx+f[0]*.7,y+4.95,cz+f[1]*.7);lm.rotation.y=ry;sc.add(lm);
+const bk=new THREE.Mesh(new THREE.PlaneGeometry(14,4.9),frame);bk.position.set(cx-f[0]*.05,y+7.4,cz-f[1]*.05);bk.rotation.y=ry+Math.PI;sc.add(bk)}
+flush(BBL);
+/* ---------- Thai flags on the facades ---------- */
+const flT=ctex(96,64,(x,w,h)=>{const s=[['#a51931',1],['#f4f5f8',1],['#2d2a4a',2],['#f4f5f8',1],['#a51931',1]];let y=0;s.forEach(a=>{x.fillStyle=a[0];x.fillRect(0,y,w,h*a[1]/6+1);y+=h*a[1]/6})});
+const FL=tpl([[CY(.025,.025,1.6,0,0,0,5).rotateX(Math.PI/2).translate(0,6.3,.8),pole],[new THREE.PlaneGeometry(1,.62).rotateY(Math.PI/2).translate(0,5.97,1),new THREE.MeshStandardMaterial({map:flT,side:THREE.DoubleSide,roughness:.8,emissive:new THREE.Color(.15,.15,.15),emissiveMap:flT})]]);
+for(let i=0;i<n(40,18);i++){const[b,f,len]=FC[Math.floor(R()*FC.length)],p=XT.facePt(b,f,(R()-.5)*(len-6),0);put(FL,T(p.x,0,p.z,Math.atan2(f[0],f[1])))}flush(FL);
+/* ---------- bunting across the streets ---------- */
+const tri=new THREE.BufferGeometry();tri.setAttribute('position',new THREE.Float32BufferAttribute([-.2,0,0,.2,0,0,0,-.38,0],3));tri.computeVertexNormals();
+const BU=tpl([[tri,new THREE.MeshStandardMaterial({color:0xffffff,side:THREE.DoubleSide,roughness:.7,emissive:new THREE.Color(.2,.2,.2)}),1]]),bl=[],BCOL=['#ff2a2a','#ffd21a','#2a6aff','#30d050','#ff5ad0','#ffffff','#ff8a1a'].map(c=>new THREE.Color(c).convertSRGBToLinear());
+for(let i=0;i<n(22,10);i++){const ax=R()<.5,line=CELL*(1+Math.floor(R()*(ax?9:6))),s=CELL*Math.floor(R()*(ax?7:10))+CELL*(.3+R()*.4),a=[ax?line-8.6:s,ax?s:line-8.6],b2=[ax?line+8.6:s,ax?s:line+8.6],y=5.6+R()*1.2,sag=.6+R()*.5,N=22,ry=ax?0:Math.PI/2;
+for(let k=0;k<=N;k++){const t=k/N,x=a[0]+(b2[0]-a[0])*t,z=a[1]+(b2[1]-a[1])*t,yy=y-sag*4*t*(1-t);if(k<N){const t2=(k+1)/N;bl.push(x,yy,z,a[0]+(b2[0]-a[0])*t2,y-sag*4*t2*(1-t2),a[1]+(b2[1]-a[1])*t2)}if(k>0&&k<N)put(BU,T(x,yy,z,ry),BCOL[(k+i)%BCOL.length])}}
+flush(BU);{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(bl,3));sc.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x202024})))}
+/* ---------- sleeping soi dogs ---------- */
+const DG=tpl([[SP(.3,0,.2,0,1.5,.62,.75),M(0xffffff,{roughness:.9}),1],[SP(.13,.42,.2,.06,1.15,.95,1),M(0xffffff,{roughness:.9}),1],[new THREE.ConeGeometry(.05,.1,4).translate(.44,.33,.13),M(0xffffff,{roughness:.9}),1],[new THREE.ConeGeometry(.05,.1,4).translate(.44,.33,-.01),M(0xffffff,{roughness:.9}),1],[CY(.03,.02,.35,0,0,0,5).rotateZ(1.2).translate(-.55,.14,.14),M(0xffffff,{roughness:.9}),1]]);
+const DCOL=['#c89a5a','#d8b080','#2a2420','#e8dcc8','#8a6038','#b07a40'].map(c=>new THREE.Color(c).convertSRGBToLinear());
+for(let i=0;i<n(16,7);i++){const p=spot(.55+R()*.5,6,5,.4);if(!p)break;put(DG,T(p.x,.14,p.z,p.ry+R()*6.28),DCOL[i%DCOL.length])}flush(DG,true);
+/* ---------- pavement clutter: rubbish bags, plastic stools, gas bottles, potted plants ---------- */
+const BAG=tpl([[SP(.28,0,.22,0,1,.8,1),M(0x08080a,{roughness:.25,metalness:.1})],[SP(.22,.32,.18,.12,1,.8,1),M(0x08080a,{roughness:.25,metalness:.1})],[SP(.2,.05,.48,.1,1,.8,1),M(0x08080a,{roughness:.25,metalness:.1})]]);
+for(let i=0;i<n(50,20);i++){const p=spot(1.25,5,5,.35);if(!p)break;put(BAG,T(p.x,.14,p.z,R()*6.28,.8+R()*.4))}flush(BAG,true);
+const ST=tpl([[CY(.17,.2,.45,0,.22,0,10),M(0xffffff,{roughness:.5}),1],[CY(.17,.2,.45,0,.34,0,10),M(0xffffff,{roughness:.5}),1],[CY(.17,.2,.45,0,.46,0,10),M(0xffffff,{roughness:.5}),1],[CY(.17,.2,.45,0,.58,0,10),M(0xffffff,{roughness:.5}),1]]),SCOL=['#d02030','#1a5ad0','#20a050','#f0f0f0','#f0c020'].map(c=>new THREE.Color(c).convertSRGBToLinear());
+for(let i=0;i<n(40,16);i++){const p=spot(.35,5,5,.3);if(!p)break;put(ST,T(p.x,.14,p.z,0),SCOL[i%SCOL.length])}flush(ST,true);
+const GAS=tpl([[CY(.16,.16,.55,0,.3,0,10),M(0xc01818,{metalness:.5,roughness:.35})],[CY(.06,.08,.12,0,.63,0,8),M(0x9a9aa0,{metalness:.8,roughness:.3})],[CY(.16,.16,.55,.36,.3,.05,10),M(0xc01818,{metalness:.5,roughness:.35})],[CY(.06,.08,.12,.36,.63,.05,8),M(0x9a9aa0,{metalness:.8,roughness:.3})]]);
+for(let i=0;i<n(24,10);i++){const p=spot(.3,6,6,.35);if(!p)break;put(GAS,T(p.x,.14,p.z,p.ry))}flush(GAS,true);
+const PT=tpl([[CY(.24,.18,.42,0,.21,0,10),M(0x8a4a22,{roughness:.8})],[SP(.38,0,.72,0,1,1.15,1),M(0xffffff,{roughness:.8}),1],[SP(.2,.15,.95,.12,1,1,1),EM(0xffffff,.15,{roughness:.8}),1]]),PCOL=['#2a8a3a','#3a9a2a','#1f6a30','#4aa040'].map(c=>new THREE.Color(c).convertSRGBToLinear()),FCOL=['#ff3aa0','#ff5ad0','#ffd21a','#ff6a3a','#e01a5a'].map(c=>new THREE.Color(c).convertSRGBToLinear());
+const PT2=[];for(let i=0;i<n(60,24);i++){const p=spot(.38,4,5,.35);if(!p)break;PT2.push(p)}PT2.forEach((p,i)=>{put(PT,T(p.x,.14,p.z,R()*6.28,.85+R()*.3),PCOL[i%PCOL.length])});
+{flush({parts:[PT.parts[0]],mats:PT.mats,cols:PT.cols});flush({parts:[PT.parts[1]],mats:PT.mats,cols:PT.cols});flush({parts:[PT.parts[2]],mats:PT.mats,cols:PT.mats.map((m,i)=>FCOL[i%FCOL.length])})}
+/* ---------- manhole covers and patched asphalt on the roads ---------- */
+const MH=tpl([[CY(.38,.38,.02,0,.012,0,16),M(0x2a2a2e,{metalness:.7,roughness:.45})]]),PA=tpl([[BX(1,.01,1,0,.006,0),M(0x18181b,{roughness:.95}),1]]);
+for(let i=0;i<n(90,40);i++){const ax=R()<.5,line=CELL*(1+Math.floor(R()*(ax?9:6))),s=CELL*(R()*(ax?7:10)),o=(R()-.5)*10;const x=ax?line+o:s,z=ax?s:line+o;if(z>H-8||x<2||x>W-2)continue;
+if(i%2)put(MH,T(x,0,z,0));else{const m=T(x,0,z,R()*3);m.scale(new THREE.Vector3(1+R()*2.5,1,.6+R()*1.6));put(PA,m,new THREE.Color().setScalar(.6+R()*.5))}}flush(MH);flush(PA);
+/* ---------- talking to vendors and masseuses ---------- */
+const row=(kb,i,k,ic,t,p)=>'<button data-a="mn:'+k+'">'+(kb?'<b>'+(i+1)+'</b>':'')+'<span>'+ic+' '+t+'</span><i>'+p+'</i></button>',cls=kb=>'<button data-a="mn:x" class="cx">'+(kb?'<b>\u238B</b>':'')+'<span>Close</span></button>';
+const pay=(n2,e)=>{if(WAL.b<n2){sfx('nope');say(e,'Not enough baht\u2026 ATM at the 24/7 MART.',4);return false}WAL.b-=n2;saveW();sfx('cash');return true};
+function talk(e){const kb=!touchUI;if(e.dk==='food'){const F=e.F;say(e,F.v,4);let h='<div class="tt">'+F.ic+' '+esc(F.n)+' cart</div>';F.it.forEach((it,i)=>h+=row(kb,i,'f'+i,F.ic,esc(it[0]),it[1]+'\u0E3F'));h+=cls(kb);
+openMenu(h,F.it.map((x,i)=>'f'+i),k=>{closeMenu();const it=F.it[+String(k).slice(1)];if(!it||!pay(+it[1],e))return;say(e,'Khob khun ka! Enjoy!',3);setTimeout(()=>say(me,['Aroi mak! \uD83D\uDE0B','So good\u2026 \uD83D\uDE0B','Spicy!! \uD83C\uDF36\uFE0F\uD83D\uDD25'][Math.floor(R()*3)],3),900);egg('streetfood')});return}
+if(e.dk==='mas'){say(e,['Massaaage? Hello handsome!','You want massage? Very good massage!','Sit sit! Foot massage 250 baht!'][Math.floor(R()*3)],4);let h='<div class="tt">\uD83D\uDC86 '+esc(e.sh)+'</div>';h+=row(kb,0,'ft','\uD83E\uDDB6','Foot massage \u2022 1 hour','250\u0E3F')+row(kb,1,'th','\uD83D\uDC86','Thai massage \u2022 1 hour','300\u0E3F')+row(kb,2,'no','\uD83D\uDE4F','Maybe later','')+cls(kb);
+openMenu(h,['ft','th','no'],k=>{closeMenu();if(k==='no'){say(e,'Ok, later! Come back ka!',3);return}if(k!=='ft'&&k!=='th')return;if(!pay(k==='ft'?250:300,e))return;XT.fade(2.4,()=>{tipsy=Math.max(0,tipsy-1);egg('massage');setTimeout(()=>{say(me,'I feel brand new! \uD83D\uDE0C',4);say(e,'Tip for lady, ka? \uD83D\uDE4F',4)},2600)},k==='ft'?'\uD83E\uDDB6 Ahhh\u2026 one hour later\u2026':'\uD83D\uDC86 Crack\u2026 pop\u2026 ahhh\u2026','#1a0a14')});return}}
+function epr(e,E){return'<button data-a="talk">'+E+(e.dk==='food'?esc(e.F.ic+' Buy from '+e.name):'\uD83D\uDC86 Massage? ('+esc(e.sh)+')')+'</button>'}
+function tick(dt,now){for(const e of MAS){const d=Math.hypot(me.x-e.x,me.z-e.z);if(d<7&&!me.seat&&now>(e.cT||0)){e.cT=now+14+R()*10;say(e,['Massaaage!','Hello handsome! Massage?','Sir! Massage, 300 baht!','Where you go? Massage!'][Math.floor(R()*4)],3)}}
+for(const e of VEND){const d=Math.hypot(me.x-e.x,me.z-e.z);if(d<6&&!me.seat&&now>(e.cT||0)){e.cT=now+20+R()*10;say(e,e.F.v,3)}}}
+return{talk,epr,tick,VEND,MAS,PLC}})();
+
+
+function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);wsTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now));XT.tick(dt,now);DT.tick(dt,now)}
 /* the surf you hear near the beach, in step with the wash on the sand */
 const SURF={g:null};let seenBeach=false;try{seenBeach=!!localStorage.getItem('nc.beachrd')}catch(_){}
 function brTick(dt,now){if(me.z>PZ0-1&&!seenBeach){seenBeach=true;try{localStorage.setItem('nc.beachrd','1')}catch(_){}toast('\uD83C\uDFD6\uFE0F BEACH ROAD! Watch the scooters, walk down to the sand and listen to the waves.')}
@@ -3446,7 +3580,7 @@ function emote(k,to){const now=NOW();me.emo=k;me.emoT=now+(k==='dance'?6:3);me.n
 if(k==='dance')ents.forEach(e=>{if(e.npc&&e.kind==='npc'&&Math.hypot(e.x-me.x,e.z-me.z)<7){e.emo='dance';e.emoT=now+6;e.talk=6}});
 if(k==='wave'&&!to&&near&&!near.net&&!near.amb&&!near.ia){say(near,near===noi?'Sawasdee ka! \uD83D\uDE4F':'Hey! \uD83D\uDC4B',3)}sendState(true)}
 const toasts=[];function toast(m){toasts.push({m,t0:0})}
-const EGGS={lapdance:'a private dance at LUCKY STAR',beachrd:'the sand on Beach Road',walk:'Walking Street',beach:'Pattaya Beach',bus:'the baht bus to Jomtien',mango:'mango sticky rice',sign:'the PATTAYA CITY sign',ferry:'the ferry to Koh Larn',sawasdee:'Sawasdee!',dog:'the sleepy soi dog',gogo:'a Walking Street a-go-go',mookata:'a mookata feast',moto:'a motorbike taxi ride',cocktail:'a cocktail at TREE CORNER',soi6:'SOI 6',bell:'ringing the bell on Soi 6',fight:'knocking out Soi 6 security',buakhao:'Soi Buakhao',bugs:'eating fried bugs on Soi Buakhao',club:'dancing at a Soi Buakhao street club',tuktuk:'a tuk-tuk ride',rock:'a song at a rock bar',sleep:'a night in a hotel',flyclub:'the Pattaya Flying Club',haveroom:'"Have room, have condom, have KY!"'},NEGG=25;
+const EGGS={lapdance:'a private dance at LUCKY STAR',beachrd:'the sand on Beach Road',walk:'Walking Street',beach:'Pattaya Beach',bus:'the baht bus to Jomtien',mango:'mango sticky rice',sign:'the PATTAYA CITY sign',ferry:'the ferry to Koh Larn',sawasdee:'Sawasdee!',dog:'the sleepy soi dog',gogo:'a Walking Street a-go-go',mookata:'a mookata feast',moto:'a motorbike taxi ride',cocktail:'a cocktail at TREE CORNER',soi6:'SOI 6',bell:'ringing the bell on Soi 6',fight:'knocking out Soi 6 security',buakhao:'Soi Buakhao',bugs:'eating fried bugs on Soi Buakhao',club:'dancing at a Soi Buakhao street club',tuktuk:'a tuk-tuk ride',rock:'a song at a rock bar',sleep:'a night in a hotel',flyclub:'the Pattaya Flying Club',haveroom:'"Have room, have condom, have KY!"',streetfood:'street food from a cart',massage:'a Thai massage'},NEGG=27;
 let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem('nc.eggs')||'[]').filter(k=>EGGS[k]))}catch(_){}
 function egg(k){if(found.has(k))return;found.add(k);try{localStorage.setItem('nc.eggs',JSON.stringify([...found]))}catch(_){}
 toast('\uD83C\uDF34 Pattaya secret found: '+EGGS[k]+' ('+found.size+'/'+NEGG+')');if(found.size===NEGG)toast('You found every Pattaya secret! Khob khun krub \uD83D\uDE4F')}
