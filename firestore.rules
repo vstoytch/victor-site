@@ -1,0 +1,106 @@
+rules_version = '2';
+// Security rules for the "Talk with me" chat.
+// Paste this into Firebase console > Firestore Database > Rules,
+// and replace OWNER_EMAIL_HERE with the email address you sign up with.
+// (Keep your real address out of this public file; the console copy is private.)
+//
+// Hardened:
+// - Visitors must verify their email before they can write anything (stops throwaway-account spam).
+// - Every document may only hold the fields the page itself writes, with size and value limits.
+// - A visitor's email on their conversation must be their real sign-in email (no posing as someone else).
+// - Timestamps must be the server's time, and "missed call" notices can't be forged.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function isOwner() { return verified() && request.auth.token.email == 'OWNER_EMAIL_HERE'; }
+    function self(vid) { return signedIn() && request.auth.uid == vid; }   // may read
+    function mine(vid) { return verified() && request.auth.uid == vid; }   // may write
+    function blocked(vid) {
+      return get(/databases/$(db)/documents/conversations/$(vid)).data.get('blocked', false);
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function nameOk(d) { return d.name is string && d.name.size() > 0 && d.name.size() <= 40; }
+    function emailOk(d) { return d.email == request.auth.token.email; }
+
+    // The page reads this to find out whether the signed-in user is the owner.
+    match /owner/check { allow read: if isOwner(); }
+
+    // "I'm online" indicator: anyone can see it, only the owner sets it.
+    match /status/owner {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // One conversation per registered visitor, keyed by their user id.
+    match /conversations/{vid} {
+      function visitorUpdate() {
+        let d = request.resource.data;
+        let ch = changed();
+        return ch.hasOnly(['name', 'email', 'unreadV', 'unreadO', 'lastText', 'lastAt', 'lastFrom'])
+          && (!ch.hasAny(['name']) || nameOk(d))
+          && (!ch.hasAny(['email']) || emailOk(d))
+          && (!ch.hasAny(['unreadV']) || d.unreadV == 0)
+          && (!ch.hasAny(['unreadO']) || d.unreadO == resource.data.get('unreadO', 0) + 1)
+          && (!ch.hasAny(['lastText']) || (d.lastText is string && d.lastText.size() <= 120))
+          && (!ch.hasAny(['lastAt']) || d.lastAt == request.time)
+          && (!ch.hasAny(['lastFrom']) || d.lastFrom == 'v');
+      }
+      allow read: if self(vid) || isOwner();
+      allow create: if mine(vid)
+        && request.resource.data.keys().hasOnly(['name', 'email'])
+        && nameOk(request.resource.data) && emailOk(request.resource.data);
+      allow update: if isOwner() || (mine(vid) && visitorUpdate());
+      allow delete: if isOwner();
+
+      match /messages/{mid} {
+        function msgOk() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['from', 'text', 'at', 'kind'])
+            && d.from == request.auth.uid
+            && d.text is string && d.text.size() > 0 && d.text.size() <= 2000
+            && d.at == request.time
+            && (!('kind' in d) || (d.kind == 'call' && d.text in ['📞 Missed video call', '📞 Missed voice call']));
+        }
+        allow read: if self(vid) || isOwner();
+        allow create: if (isOwner() || (mine(vid) && !blocked(vid))) && msgOk();
+        allow delete: if isOwner();
+      }
+    }
+
+    // Call set-up (WebRTC signalling). Audio and video go directly between the browsers.
+    match /calls/{cid} {
+      function visitorCall() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['vid', 'caller', 'type', 'state', 'name', 'offer', 'at'])
+          && mine(d.vid) && !blocked(d.vid)
+          && d.caller == 'v'
+          && d.type in ['audio', 'video']
+          && d.state == 'ringing'
+          && d.name is string && d.name.size() <= 100
+          && d.offer is map && d.offer.size() <= 2
+          && d.at == request.time;
+      }
+      function visitorAnswer() {
+        return signedIn() && resource.data.vid == request.auth.uid
+          && changed().hasOnly(['state', 'answer'])
+          && request.resource.data.state in ['accepted', 'declined', 'ended', 'missed', 'busy']
+          && (!changed().hasAny(['answer']) || request.resource.data.answer is map);
+      }
+      allow read: if isOwner() || (signedIn() && resource.data.vid == request.auth.uid);
+      allow create: if isOwner() || visitorCall();
+      allow update: if isOwner() || visitorAnswer();
+
+      // Network candidates of each side: only the 2 lists the page uses, only the fields a browser sends.
+      match /{side}/{x} {
+        allow read: if side in ['c_o', 'c_v'] && (isOwner()
+          || (signedIn() && get(/databases/$(db)/documents/calls/$(cid)).data.vid == request.auth.uid));
+        allow create: if side in ['c_o', 'c_v']
+          && request.resource.data.keys().hasOnly(['candidate', 'sdpMid', 'sdpMLineIndex', 'usernameFragment'])
+          && request.resource.data.get('candidate', '') is string
+          && request.resource.data.get('candidate', '').size() <= 1000
+          && (isOwner() || (signedIn() && get(/databases/$(db)/documents/calls/$(cid)).data.vid == request.auth.uid));
+      }
+    }
+  }
+}
