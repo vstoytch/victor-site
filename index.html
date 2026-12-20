@@ -3223,8 +3223,8 @@ CT.parts[3][0]=new THREE.CylinderGeometry(.22,.22,.08,12).rotateX(Math.PI/2).tra
 CT.parts[7][0]=umbG.clone().translate(.7,0,-.3);
 const signs=FOOD.map(F=>ctex(256,64,(x,w,h)=>{x.fillStyle='#fffbea';x.fillRect(0,0,w,h);x.fillStyle=F.c;x.fillRect(0,0,w,10);x.fillRect(0,h-10,w,10);x.fillStyle='#201008';x.font='900 34px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(F.ic+' '+F.n,w/2,h/2+1)}));
 const foodTpl=['#c84a1a','#c8a040','#e8d0a0','#f0f0e0','#e8a040','#ff6a3a'],FP=tpl([[SP(.07,0,0,0),EM(0xffffff,.4),1]]);
-const VEND=[];const nC=n(18,8),nV=n(9,3);
-for(let i=0;i<nC;i++){const p=spot(1,12,9,.8);if(!p)break;const F=FOOD[i%FOOD.length],uc=LC(['#e03030','#2a6ae0','#f0c020','#30b050','#e04a9a','#ff8020'][i%6]);put(CT,T(p.x,.14,p.z,p.ry+Math.PI/2),uc);solid(p,1.5,.8);
+const VEND=[],CARTS=[];const nC=n(18,8),nV=n(9,3);
+for(let i=0;i<nC;i++){const p=spot(1,12,9,.8);if(!p)break;const F=FOOD[i%FOOD.length],uc=LC(['#e03030','#2a6ae0','#f0c020','#30b050','#e04a9a','#ff8020'][i%6]);put(CT,T(p.x,.14,p.z,p.ry+Math.PI/2),uc);solid(p,1.5,.8);CARTS.push(p);
 const g=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.28),BM(signs[i%FOOD.length],1.1));g.position.set(p.x+p.f[0]*.37,.14+.75,p.z+p.f[1]*.37);g.rotation.y=p.ry;sc.add(g);
 for(let k=0;k<10;k++){const lx=(R()-.5)*1.1,lz=(R()-.5)*.35;P.set(lx,1.06+R()*.06,lz).applyAxisAngle(Y,p.ry+Math.PI/2);put(FP,T(p.x+P.x,.14+P.y,p.z+P.z,0,.8+R()*.5),new THREE.Color(foodTpl[(i+k)%foodTpl.length]).convertSRGBToLinear())}
 
@@ -3297,10 +3297,75 @@ openMenu(h,['ft','th','no'],k=>{closeMenu();if(k==='no'){say(e,'Ok, later! Come 
 function epr(e,E){return'<button data-a="talk">'+E+(e.dk==='food'?esc(e.F.ic+' Buy from '+e.name):'\uD83D\uDC86 Massage? ('+esc(e.sh)+')')+'</button>'}
 function tick(dt,now){for(const e of MAS){const d=Math.hypot(me.x-e.x,me.z-e.z);if(d<7&&!me.seat&&now>(e.cT||0)){e.cT=now+14+R()*10;say(e,['Massaaage!','Hello handsome! Massage?','Sir! Massage, 300 baht!','Where you go? Massage!'][Math.floor(R()*4)],3)}}
 for(const e of VEND){const d=Math.hypot(me.x-e.x,me.z-e.z);if(d<6&&!me.seat&&now>(e.cT||0)){e.cT=now+20+R()*10;say(e,e.F.v,3)}}}
-return{talk,epr,tick,VEND,MAS,PLC}})();
+return{talk,epr,tick,VEND,MAS,PLC,CARTS}})();
+/* ---------- weather and life: tropical downpours, the city's sounds, painted kerbs, lamp insects, cart steam ---------- */
+const RL=(function(){const R=Math.random,v3=new THREE.Vector3();
+/* red and white kerbs at every street corner (no parking) */
+(function(){const segs=[];for(let k=1;k*CELL<W;k++)for(let j=1;j*CELL<H;j++){const X=k*CELL,Z=j*CELL;if(Z>H-20)continue;
+for(const sx of [-1,1])for(const sz of [-1,1]){for(let q=0;q<10;q++){const d=7.4+.5+q;segs.push([X+sx*d,Z+sz*7.4,0,q],[X+sx*7.4,Z+sz*d,1,q])}}}
+const m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.152,.3),new THREE.MeshStandardMaterial({roughness:.55}),segs.length),O=new THREE.Object3D(),cR=LC(0xc81a1a),cW=LC(0xeeeeee);
+segs.forEach((s,i)=>{O.position.set(s[0],.076,s[1]);O.rotation.set(0,s[2]?Math.PI/2:0,0);O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,s[3]%2?cW:cR)});m.receiveShadow=true;sc.add(m)})();
+/* insects circling the street lamps */
+const NI=mob?3:6,lamps=LP.filter(l=>l.hx!==undefined),IP=new Float32Array(lamps.length*NI*3),IG=new THREE.BufferGeometry();IG.setAttribute('position',new THREE.BufferAttribute(IP,3));
+const bug=(()=>{const[c,x]=cv(16,16),g=x.createRadialGradient(8,8,0,8,8,8);g.addColorStop(0,'rgba(255,250,220,1)');g.addColorStop(.4,'rgba(255,240,200,.5)');g.addColorStop(1,'rgba(255,240,200,0)');x.fillStyle=g;x.fillRect(0,0,16,16);return tex(c,1)})();
+const IPts=new THREE.Points(IG,new THREE.PointsMaterial({map:bug,size:.09,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,color:new THREE.Color(2.2,2,1.6)}));IPts.frustumCulled=false;sc.add(IPts);
+const ISD=lamps.map(()=>Array.from({length:NI},()=>[R()*6.28,.6+R()*1.4,.25+R()*.7,R()*6.28,R()*.6-.3]));
+/* steam over the food carts */
+const CARTS=DT.CARTS||[],NS=8,SP=new Float32Array(CARTS.length*NS*3),SG=new THREE.BufferGeometry();SG.setAttribute('position',new THREE.BufferAttribute(SP,3));
+const puff=(()=>{const[c,x]=cv(64,64),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return tex(c,1)})();
+const SPts=new THREE.Points(SG,new THREE.PointsMaterial({map:puff,size:.9,transparent:true,opacity:.22,depthWrite:false,color:0xdde4ee}));SPts.frustumCulled=false;sc.add(SPts);
+const SSD=CARTS.map(()=>Array.from({length:NS},(_,k)=>k/NS));
+/* rain */
+const NR=mob?700:2000,RP=new Float32Array(NR*6),RG=new THREE.BufferGeometry();RG.setAttribute('position',new THREE.BufferAttribute(RP,3));
+const RM=new THREE.LineBasicMaterial({color:0x9fb2cc,transparent:true,opacity:0,depthWrite:false}),RLn=new THREE.LineSegments(RG,RM);RLn.frustumCulled=false;RLn.visible=false;sc.add(RLn);
+const RS=Array.from({length:NR},()=>[(R()-.5)*44,R()*22,(R()-.5)*44,.8+R()*.4]);
+let pave=null;sc.traverse(o=>{if(!pave&&o.isMesh&&o.material&&o.material.map===paveT)pave=o.material});
+const G0={r:gStd.material.roughness,e:gStd.material.envMapIntensity,pr:pave?pave.roughness:0,fd:sc.fog.density,hi:hemi.intensity};
+const WX={r:0,tg:0,next:150+R()*150,end:0,wet:0,fl:0,nfl:0,soaked:0};
+/* sound: rain hiss, traffic hum, and the odd horn, dog, scooter and gecko */
+const A={};function aud(ac){if(A.ok)return;const mk=(t,f,q)=>{const n=ac.sampleRate*3,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l=t?(l+.02*w)/1.02:w;a[i]=t?l*3.5:w}
+const s=ac.createBufferSource();s.buffer=b;s.loop=true;const fi=ac.createBiquadFilter();fi.type=t?'lowpass':'bandpass';fi.frequency.value=f;fi.Q.value=q;const g=ac.createGain();g.gain.value=0;s.connect(fi);fi.connect(g);g.connect(ac.destination);s.start();return{g,fi}};
+A.rain=mk(0,2600,.5);A.hum=mk(1,220,.7);A.ok=1;A.nx=2}
+function tone(ac,f0,f1,d,type,vol,pan,at){const t=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain(),p=ac.createStereoPanner?ac.createStereoPanner():null;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);
+g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(ac.destination)}else g.connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+function burst(ac,f,d,vol,pan,at){const t=ac.currentTime+(at||0),n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+const s=ac.createBufferSource();s.buffer=b;const fi=ac.createBiquadFilter();fi.type='bandpass';fi.frequency.value=f;fi.Q.value=1.2;const g=ac.createGain();g.gain.value=vol;const p=ac.createStereoPanner?ac.createStereoPanner():null;s.connect(fi);fi.connect(g);if(p){p.pan.value=pan;g.connect(p);p.connect(ac.destination)}else g.connect(ac.destination);s.start(t)}
+function event(ac,inside){const pan=R()*1.6-.8,v=inside?.25:1,r=R();
+if(r<.32){const f=380+R()*160;tone(ac,f,f*.98,.13,'square',.018*v,pan);if(R()<.6)tone(ac,f,f*.98,.2,'square',.018*v,pan,.18)}
+else if(r<.55){tone(ac,70+R()*30,160+R()*60,1.6,'sawtooth',.012*v,pan);tone(ac,160,90,1.4,'sawtooth',.008*v,pan,1.4)}
+else if(r<.72){const n=1+Math.floor(R()*3);for(let i=0;i<n;i++){burst(ac,700+R()*300,.12,.05*v,pan,i*.28);tone(ac,520,300,.12,'triangle',.012*v,pan,i*.28)}}
+else if(r<.84&&!WX.r){tone(ac,210,150,.32,'sawtooth',.02*v,pan);tone(ac,170,110,.45,'sawtooth',.02*v,pan,.42);if(R()<.5){tone(ac,210,150,.32,'sawtooth',.02*v,pan,1.2);tone(ac,170,110,.45,'sawtooth',.02*v,pan,1.62)}}
+else{burst(ac,300,.6,.03*v,pan);tone(ac,90,60,.7,'sine',.02*v,pan)}}
+function thunder(ac,d){burst(ac,90,2.8,.22,R()-.5,d);burst(ac,160,1.6,.12,R()-.5,d+.15)}
+function tick(dt,now){const inside=!!XT.cur,ent=st==='play'&&onScr;
+/* weather schedule */
+WX.next-=dt;if(WX.tg===0&&WX.next<=0){WX.tg=1;WX.end=70+R()*60;toast('\uD83C\uDF27\uFE0F Tropical downpour! Find a shopfront roof, it will be over in a minute or two.');ents.forEach(e=>{if(e.kind==='crowd'&&Math.hypot(e.x-me.x,e.z-me.z)<20&&R()<.4)say(e,['Fon tok!','Rain! Rain!','Aiii, my hair!','Mai pen rai, it stops soon.'][Math.floor(R()*4)],2.5)})}
+if(WX.tg===1){WX.end-=dt;if(WX.end<=0){WX.tg=0;WX.next=300+R()*300}}
+WX.r+=(WX.tg-WX.r)*Math.min(1,dt*.25);if(WX.r<.002&&!WX.tg)WX.r=0;
+WX.wet=WX.r>WX.wet?WX.wet+(WX.r-WX.wet)*Math.min(1,dt*.15):Math.max(WX.r,WX.wet-dt*.004);
+const wt=WX.wet;gStd.material.roughness=G0.r-wt*.55;gStd.material.envMapIntensity=G0.e+wt*1.3;if(pave)pave.roughness=Math.max(.06,G0.pr-wt*.34);sc.fog.density=G0.fd*(1+WX.r*.9);
+/* lightning */
+if(WX.r>.6&&!inside){WX.nfl-=dt;if(WX.nfl<=0){WX.nfl=8+R()*14;WX.fl=1;try{const ac=getAC();if(ac&&ent)thunder(ac,.4+R()*1.6)}catch(_){}}}
+WX.fl=Math.max(0,WX.fl-dt*3.2);hemi.intensity=G0.hi*(1-WX.r*.25)+WX.fl*2.6;
+/* rain streaks around the camera */
+RLn.visible=WX.r>.01&&!inside;if(RLn.visible){RM.opacity=.38*WX.r;const cx=cam.position.x,cy=cam.position.y,cz=cam.position.z,act=Math.floor(NR*WX.r);
+for(let i=0;i<NR;i++){const s=RS[i],o=i*6;if(i>=act){RP[o+1]=RP[o+4]=-50;continue}s[1]-=dt*22*s[3];if(s[1]<-2){s[1]+=22;s[0]=(R()-.5)*44;s[2]=(R()-.5)*44}
+let x=cx+s[0],z=cz+s[2];x=cx+((x-cx+22)%44+44)%44-22;z=cz+((z-cz+22)%44+44)%44-22;const y=cy-4+s[1];RP[o]=x;RP[o+1]=y;RP[o+2]=z;RP[o+3]=x+.06;RP[o+4]=y-.65*s[3];RP[o+5]=z+.03}
+RG.attributes.position.needsUpdate=true}
+/* soaked: out in the open for a while */
+if(WX.r>.7&&!inside&&!me.seat&&st==='play'){WX.soaked+=dt;if(WX.soaked>25){WX.soaked=-1e9;egg('monsoon')}}
+/* insects */
+IPts.visible=!inside;if(IPts.visible){let o=0;lamps.forEach((l,i)=>{const far=Math.abs(l.hx-me.x)+Math.abs(l.hz-me.z)>70;ISD[i].forEach(s=>{if(far||WX.r>.5){IP[o+1]=-50;o+=3;return}const a=s[0]+now*s[1]*3,b=s[3]+now*s[1]*1.7;IP[o]=l.hx+Math.cos(a)*s[2]+Math.sin(b*1.3)*.15;IP[o+1]=6.1+s[4]+Math.sin(b)*.3;IP[o+2]=l.hz+Math.sin(a)*s[2];o+=3})});IG.attributes.position.needsUpdate=true}
+/* steam */
+SPts.visible=!inside&&CARTS.length>0;if(SPts.visible){let o=0;CARTS.forEach((c,i)=>{const far=Math.abs(c.x-me.x)+Math.abs(c.z-me.z)>60;SSD[i].forEach((s,k)=>{if(far){SP[o+1]=-50;o+=3;return}let t=(s+now*.22)%1;SP[o]=c.x+Math.sin(now*.7+k)*.12*t+(k%3-1)*.25;SP[o+1]=1.35+t*1.6;SP[o+2]=c.z+Math.cos(now*.6+k*2)*.12*t;o+=3})});SG.attributes.position.needsUpdate=true}
+/* sound */
+let ac=null;if(ent){try{ac=getAC()}catch(_){}}if(!ac||!ac.createBufferSource){if(A.ok){A.rain.g.gain.value*=.8;A.hum.g.gain.value*=.8}return}
+aud(ac);const k=Math.min(1,dt*2);A.rain.g.gain.value+=((inside?.015:.07)*WX.r-A.rain.g.gain.value)*k;A.hum.g.gain.value+=((inside?.004:.03)-A.hum.g.gain.value)*k;
+A.nx-=dt;if(A.nx<=0){A.nx=2.5+R()*5;event(ac,inside)}}
+return{tick,W:WX,rain(on){WX.tg=on?1:0;WX.end=on?120:0;if(!on)WX.next=300+R()*300}}})();
 
 
-function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);wsTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now));XT.tick(dt,now);DT.tick(dt,now)}
+function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);wsTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now));XT.tick(dt,now);DT.tick(dt,now);RL.tick(dt,now)}
 /* the surf you hear near the beach, in step with the wash on the sand */
 const SURF={g:null};let seenBeach=false;try{seenBeach=!!localStorage.getItem('nc.beachrd')}catch(_){}
 function brTick(dt,now){if(me.z>PZ0-1&&!seenBeach){seenBeach=true;try{localStorage.setItem('nc.beachrd','1')}catch(_){}toast('\uD83C\uDFD6\uFE0F BEACH ROAD! Watch the scooters, walk down to the sand and listen to the waves.')}
@@ -3580,7 +3645,7 @@ function emote(k,to){const now=NOW();me.emo=k;me.emoT=now+(k==='dance'?6:3);me.n
 if(k==='dance')ents.forEach(e=>{if(e.npc&&e.kind==='npc'&&Math.hypot(e.x-me.x,e.z-me.z)<7){e.emo='dance';e.emoT=now+6;e.talk=6}});
 if(k==='wave'&&!to&&near&&!near.net&&!near.amb&&!near.ia){say(near,near===noi?'Sawasdee ka! \uD83D\uDE4F':'Hey! \uD83D\uDC4B',3)}sendState(true)}
 const toasts=[];function toast(m){toasts.push({m,t0:0})}
-const EGGS={lapdance:'a private dance at LUCKY STAR',beachrd:'the sand on Beach Road',walk:'Walking Street',beach:'Pattaya Beach',bus:'the baht bus to Jomtien',mango:'mango sticky rice',sign:'the PATTAYA CITY sign',ferry:'the ferry to Koh Larn',sawasdee:'Sawasdee!',dog:'the sleepy soi dog',gogo:'a Walking Street a-go-go',mookata:'a mookata feast',moto:'a motorbike taxi ride',cocktail:'a cocktail at TREE CORNER',soi6:'SOI 6',bell:'ringing the bell on Soi 6',fight:'knocking out Soi 6 security',buakhao:'Soi Buakhao',bugs:'eating fried bugs on Soi Buakhao',club:'dancing at a Soi Buakhao street club',tuktuk:'a tuk-tuk ride',rock:'a song at a rock bar',sleep:'a night in a hotel',flyclub:'the Pattaya Flying Club',haveroom:'"Have room, have condom, have KY!"',streetfood:'street food from a cart',massage:'a Thai massage'},NEGG=27;
+const EGGS={lapdance:'a private dance at LUCKY STAR',beachrd:'the sand on Beach Road',walk:'Walking Street',beach:'Pattaya Beach',bus:'the baht bus to Jomtien',mango:'mango sticky rice',sign:'the PATTAYA CITY sign',ferry:'the ferry to Koh Larn',sawasdee:'Sawasdee!',dog:'the sleepy soi dog',gogo:'a Walking Street a-go-go',mookata:'a mookata feast',moto:'a motorbike taxi ride',cocktail:'a cocktail at TREE CORNER',soi6:'SOI 6',bell:'ringing the bell on Soi 6',fight:'knocking out Soi 6 security',buakhao:'Soi Buakhao',bugs:'eating fried bugs on Soi Buakhao',club:'dancing at a Soi Buakhao street club',tuktuk:'a tuk-tuk ride',rock:'a song at a rock bar',sleep:'a night in a hotel',flyclub:'the Pattaya Flying Club',haveroom:'"Have room, have condom, have KY!"',streetfood:'street food from a cart',monsoon:'soaked in a tropical downpour',massage:'a Thai massage'},NEGG=28;
 let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem('nc.eggs')||'[]').filter(k=>EGGS[k]))}catch(_){}
 function egg(k){if(found.has(k))return;found.add(k);try{localStorage.setItem('nc.eggs',JSON.stringify([...found]))}catch(_){}
 toast('\uD83C\uDF34 Pattaya secret found: '+EGGS[k]+' ('+found.size+'/'+NEGG+')');if(found.size===NEGG)toast('You found every Pattaya secret! Khob khun krub \uD83D\uDE4F')}
