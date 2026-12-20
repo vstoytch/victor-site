@@ -64,6 +64,13 @@ footer{text-align:center;color:var(--mut);padding:60px 22px 40px;font:14px -appl
 #gpr{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}#gpr button{padding:7px 13px}#gpr b{color:#00e8ff;margin-right:3px}
 #ginv{position:absolute;right:8px;top:100px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}#ginv span{background:rgba(8,4,20,.8);border:1px solid rgba(255,208,112,.55);color:#ffd070;border-radius:14px;padding:3px 10px;font-size:12px}#ginv button{padding:5px 11px;font-size:13px}
 #gtx{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);background:rgba(10,4,24,.93);border:1px solid #ffb020;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:7px;min-width:250px;max-width:92%;pointer-events:auto;box-shadow:0 0 24px rgba(255,176,32,.25)}#gtx[hidden]{display:none}#gtx .tt{color:#ffd070;font-weight:800;font-size:14px;text-align:center;margin-bottom:2px}#gtx button{display:flex;align-items:center;gap:10px;padding:9px 13px;text-align:left;border-radius:12px}#gtx button span{flex:1}#gtx button i{font-style:normal;color:#ffd070;font-size:12px}#gtx b{color:#00e8ff;min-width:12px}#gtx button:disabled{opacity:.45;cursor:default}#gtx .cx{border-color:rgba(255,255,255,.25)}
+#gbox:fullscreen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+#gbox:-webkit-full-screen{width:100vw;height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+#gbox.fs{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;width:100vw;height:100vh;height:100dvh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+html.gfs,html.gfs body{overflow:hidden;overscroll-behavior:none}html.gfs #game{transform:none!important;opacity:1!important}
+#grot{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:24px;background:rgba(5,2,15,.86);color:#fff;font:700 17px -apple-system,sans-serif;z-index:6;text-align:center;cursor:pointer}
+@media (orientation:portrait){#gbox:fullscreen:not(.rotok) #grot{display:flex}#gbox.fs:not(.rotok) #grot{display:flex}}
+#gtx{max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain}#gtx button.psel{outline:2px solid #00e8ff;background:rgba(0,232,255,.2)}#gbt button svg{display:block;margin:auto}
 #gbt{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px}@media (pointer:fine){#gbt{left:12px;transform:none}}
 @media (max-width:600px){#gbox{aspect-ratio:3/4;max-height:78vh}#gbt{left:calc(50% - 26px)}#gbt button{width:34px;height:34px;font-size:16px}#gbt{gap:5px}#gpr button{padding:6px 11px}#gpr{bottom:52px}}#gbt button{width:38px;height:38px;padding:0;font-size:18px;line-height:1}
 #gchat{position:absolute;left:50%;bottom:100px;transform:translateX(-50%);width:min(92%,440px);display:flex;gap:6px;pointer-events:auto}#gchat[hidden]{display:none}#gchat input{flex:1;min-width:0;padding:9px 12px;border-radius:20px;border:1px solid #00e8ff;background:rgba(8,4,20,.92);color:#fff;font:16px -apple-system,sans-serif}#gchat button{padding:0 14px}
@@ -270,8 +277,8 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 <section id="game" class="reveal">
 <h2>Game</h2>
 <p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. No goals, just explore. Talk to the locals, chat and wave with other visitors (sign in under Talk to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi. Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
-<div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div></div>
-<div class="ctl"><button class="btn" id="glive">Sign in to meet people</button><button class="btn" id="gfx">Graphics: High</button><a class="btn" id="gdon" href="https://donate.stripe.com/5kQcMY9UG9le7XAdlT9ws00" target="_blank" rel="noopener">💛 Donate 1 CHF to expand the game</a><span id="gst" class="mut"></span></div>
+<div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button><button data-a="fs" title="Full screen" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div><div id="grot"><div style="font-size:44px">📱↻</div><div>Turn your phone sideways to play full screen</div><div style="font-weight:500;font-size:13px;opacity:.75">If it does not turn, switch off rotation lock. Tap to play upright.</div></div></div>
+<div class="ctl"><button class="btn" id="glive">Sign in to meet people</button><button class="btn" id="gfx">Graphics: High</button><button class="btn" id="gfsc"><svg width="15" height="15" style="vertical-align:-2px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button><a class="btn" id="gdon" href="https://donate.stripe.com/5kQcMY9UG9le7XAdlT9ws00" target="_blank" rel="noopener">💛 Donate 1 CHF to expand the game</a><span id="gst" class="mut"></span></div>
 </section>
 
 <section id="talk" class="reveal">
@@ -672,7 +679,7 @@ const TCX0=TCR.x,TCX1=TCR.x+TCR.w,TCZ0=TCB.z+TCB.d,TCZ1=TCR.z+TCR.d,inTC=(x,z,m)
 const RX0=SHOPB.x,RX1=RX0+18,RZ1=SHOPB.z+SHOPB.d,RZ0=RZ1-14,SHOPR={x:SHOPB.x,z:SHOPB.z,w:SHOPB.w,d:SHOPB.d},inRoom=(x,z,m)=>{m=m||0;return x>RX0+m&&x<RX1-m&&z>RZ0+m&&z<RZ1-m};
 /* ---------- 3D scene ---------- */
 const mob=matchMedia('(pointer:coarse)').matches||innerWidth<760;
-let gq=mob?1:2,useComp=false;
+const DRS={f:1,acc:0,n:0,bad:0,good:0,lock:false,pre:0};let gq=mob?1:2,useComp=false;
 const LC=(h,s)=>new THREE.Color(h).convertSRGBToLinear().multiplyScalar(s===undefined?1:s);
 const rnd=(()=>{let s=20261219;return()=>(s=(s*16807)%2147483647)/2147483647})();
 const rd=new THREE.WebGLRenderer({canvas:g3,antialias:true,powerPreference:'high-performance'});
@@ -1093,7 +1100,7 @@ L.forEach(([d,v],k)=>{const c=v.col,D=DL[k+2];if(v.t==='club'){const h=(Math.flo
 if(Math.abs(px-SOI.cx)<36&&Math.abs(pz-SOI.cz)<26&&!inBar(px,pz,-.5)){let b0=null,b1=null,d0=1e9,d1=1e9;SOI.BARS.forEach(B=>{const d=Math.hypot(B.cx-px,B.Z(3)-pz);if(d<d0){d1=d0;b1=b0;d0=d;b0=B}else if(d<d1){d1=d;b1=B}});
 [b0,b1].forEach((B,k)=>{const c=B.col;DL[k+2].position.set(B.cx,3.05,B.Z(2.6));DL[k+2].color.setRGB(.78+.22*(c>>16&255)/255,.78+.22*(c>>8&255)/255,.78+.22*(c&255)/255);DL[k+2].intensity=gq?.85:0;DL[k+2].distance=9})}
 if(Math.hypot(px-TC.cx,pz-TC.cz)<38&&!inBar(px,pz,-.5)){DL[2].position.set(TC.BX,2.9,TC.BZ);DL[2].color.setRGB(1,.62,.45);DL[2].intensity=gq?1.4:0;DL[2].distance=16;DL[3].position.set(TC.cx-9,5,TC.cz);DL[3].color.setRGB(1,.78,.5);DL[3].intensity=gq?1.4:0;DL[3].distance=18}}}
-function applyQ(){const pr=[1,Math.min(devicePixelRatio||1,1.3),Math.min(devicePixelRatio||1,1.6)][gq];rd.setPixelRatio(pr);if(comp&&comp.setPixelRatio)comp.setPixelRatio(pr);
+function applyQ(){const pr=[1,Math.min(devicePixelRatio||1,1.3),Math.min(devicePixelRatio||1,1.6)][gq]*DRS.f;rd.setPixelRatio(pr);if(comp&&comp.setPixelRatio)comp.setPixelRatio(pr);
 useComp=!!comp&&gq>0;rd.outputColorSpace=useComp?THREE.LinearSRGBColorSpace:THREE.SRGBColorSpace;
 const mir=!!refl&&gq===2;if(refl){refl.visible=mir;shCatch.visible=mir}gStd.visible=!mir;streaks.visible=!mir;
 sun.castShadow=gq>0;if(gtao)gtao.enabled=gq===2;const ms=gq===2?2048:1024;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
@@ -3489,6 +3496,50 @@ gl_FragColor=vec4(col,1.);
 #include <fog_fragment>
 }`});mat.uniforms.atl.value=atl;
 const mesh=new THREE.Mesh(G,mat);mesh.frustumCulled=false;sc.add(mesh);return{mesh,mat,atl,n}})();
+/* ---------- static batching: everything that never moves is merged per material (and per area) into a few big meshes, for far fewer draw calls.
+   A batch follows its area's visibility; an object hidden or shown on its own just has its triangles blanked or restored;
+   the moment an object moves, changes material or keeps flickering it is handed back to normal rendering. ---------- */
+const STB=(function(){const OK_T={MeshStandardMaterial:1,MeshBasicMaterial:1,MeshLambertMaterial:1,MeshPhongMaterial:1,MeshPhysicalMaterial:1};
+let stage=0,t0=0,obs=null,items=[],nodes=new Map(),groups=[],stats={merged:0,groups:0,out:0,flips:0};const M3=new THREE.Matrix3(),V=new THREE.Vector3(),DEF=THREE.Object3D.prototype.onBeforeRender;
+function chainOf(o){const c=[];let q=o;while(q&&q!==sc){c.push(q);q=q.parent}return q===sc?c:null}
+function eligible(o){if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||o.isBatchedMesh||o.userData.noBatch)return false;const m=o.material;if(!m||Array.isArray(m)||!OK_T[m.type]||m.transparent||m.depthWrite===false||m.blending!==THREE.NormalBlending)return false;
+if(o===gStd||o===refl||o===shCatch||o===sky)return false;if(o.onBeforeRender!==DEF||o.layers.mask!==1)return false;
+const g=o.geometry;if(!g||!g.attributes.position||g.drawRange.count!==Infinity||g.drawRange.start||Object.keys(g.morphAttributes).length||g.attributes.tangent)return false;
+for(const k in g.attributes){if(g.attributes[k].isInterleavedBufferAttribute)return false}const c=chainOf(o);if(!c)return false;for(const q of c){if(!q.matrixAutoUpdate)return false}return c}
+const trs=q=>[q.position.x,q.position.y,q.position.z,q.quaternion.x,q.quaternion.y,q.quaternion.z,q.quaternion.w,q.scale.x,q.scale.y,q.scale.z];
+const same=(a,q)=>a[0]===q.position.x&&a[1]===q.position.y&&a[2]===q.position.z&&a[3]===q.quaternion.x&&a[4]===q.quaternion.y&&a[5]===q.quaternion.z&&a[6]===q.quaternion.w&&a[7]===q.scale.x&&a[8]===q.scale.y&&a[9]===q.scale.z;
+function observe(){obs=new Map();sc.traverse(o=>{const c=eligible(o);if(c)obs.set(o,c.map(q=>[q,trs(q),q.visible]))})}
+const CAN=new Map(),MW=new Map();const cv3=c=>c?c.r+','+c.g+','+c.b:'-';
+const msig=m=>{if(m.onBeforeCompile&&m.onBeforeCompile.toString().length>20)return m.uuid;const a=[m.type,cv3(m.color),cv3(m.emissive),m.emissiveIntensity,m.roughness,m.metalness,m.envMapIntensity,m.opacity,m.side,m.flatShading,m.vertexColors,m.fog,m.toneMapped,m.alphaTest,m.depthTest,m.colorWrite,m.polygonOffset,m.polygonOffsetFactor,m.polygonOffsetUnits,m.wireframe,m.shininess,cv3(m.specular),JSON.stringify(m.defines||{})];for(const k of ['map','emissiveMap','normalMap','roughnessMap','metalnessMap','alphaMap','envMap','aoMap','lightMap','bumpMap','displacementMap','specularMap'])a.push(m[k]?m[k].uuid:0);return a.join('|')};
+const dyn=m=>[cv3(m.color),cv3(m.emissive),m.emissiveIntensity,m.opacity,m.visible,m.map?m.map.uuid:0,m.roughness,m.metalness,m.envMapIntensity,m.transparent].join('|');
+function canon(m){const k=msig(m);let c=CAN.get(k);if(!c)CAN.set(k,c=m);if(!MW.has(m))MW.set(m,dyn(m));return c}
+function node(q){let nd=nodes.get(q);if(!nd)nodes.set(q,nd={q,a:trs(q),bad:false,vis:q.visible});return nd}
+function merge(){sc.updateMatrixWorld(true);const byKey=new Map();
+const big=new Set(),BX=new THREE.Box3(),SZ=new THREE.Vector3();sc.children.forEach(c=>{if(c.isMesh)return;let n=0;c.traverse(o=>{if(o.isMesh)n++});if(n<12)return;BX.setFromObject(c);BX.getSize(SZ);if(Math.max(SZ.x,SZ.z)>=20)big.add(c)});
+obs.forEach((ch,o)=>{if(!eligible(o))return;for(const [q,a,v] of ch)if(!same(a,q)||q.visible!==v)return;const g=o.geometry,at=Object.keys(g.attributes).sort(),top=ch[ch.length-1][0],root=ch.length>1&&big.has(top)?top:null,cm=canon(o.material);
+const key=(root?root.id:'s')+'|'+cm.uuid+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder+'|'+at.map(k=>k+g.attributes[k].itemSize+(g.attributes[k].normalized?'n':'')).join(',');
+let L=byKey.get(key);if(!L)byKey.set(key,L={root,list:[]});L.list.push(o)});
+byKey.forEach(({root,list:L})=>{if(L.length<2)return;const o0=L[0],at=Object.keys(o0.geometry.attributes);let nv=0,ni=0;L.forEach(o=>{const g=o.geometry;nv+=g.attributes.position.count;ni+=g.index?g.index.count:g.attributes.position.count});
+const out={},G=new THREE.BufferGeometry();at.forEach(k=>{const a=o0.geometry.attributes[k];out[k]=new a.array.constructor(nv*a.itemSize)});const IX=nv>65535?new Uint32Array(ni):new Uint16Array(ni);
+let vo=0,io=0;const rec=[];L.forEach(o=>{const g=o.geometry,n=g.attributes.position.count,mw=o.matrixWorld,flip=mw.determinant()<0;M3.getNormalMatrix(mw);
+at.forEach(k=>{const a=g.attributes[k],s=a.itemSize,src=a.array,dst=out[k];if(k==='position'){for(let i=0;i<n;i++){V.fromBufferAttribute(a,i).applyMatrix4(mw);dst[(vo+i)*3]=V.x;dst[(vo+i)*3+1]=V.y;dst[(vo+i)*3+2]=V.z}}
+else if(k==='normal'){for(let i=0;i<n;i++){V.fromBufferAttribute(a,i).applyMatrix3(M3).normalize();dst[(vo+i)*3]=V.x;dst[(vo+i)*3+1]=V.y;dst[(vo+i)*3+2]=V.z}}else{for(let i=0;i<n*s;i++)dst[vo*s+i]=src[i]}});
+const ic=g.index?g.index.count:n;for(let i=0;i<ic;i+=3){const a=g.index?g.index.getX(i):i,b=g.index?g.index.getX(i+1):i+1,c=g.index?g.index.getX(i+2):i+2;IX[io+i]=vo+a;IX[io+i+1]=vo+(flip?c:b);IX[io+i+2]=vo+(flip?b:c)}
+rec.push({o,vo,n,mat:o.material,geo:g,pos:out.position.slice(vo*3,(vo+n)*3),shown:true,tog:0});vo+=n;io+=ic});
+at.forEach(k=>{const a=o0.geometry.attributes[k];G.setAttribute(k,new THREE.BufferAttribute(out[k],a.itemSize,a.normalized))});G.setIndex(new THREE.BufferAttribute(IX,1));G.computeBoundingSphere();G.computeBoundingBox();
+const m=new THREE.Mesh(G,canon(o0.material));m.castShadow=o0.castShadow;m.receiveShadow=o0.receiveShadow;m.renderOrder=o0.renderOrder;m.matrixAutoUpdate=false;m.userData.noBatch=1;m.name='SB';sc.add(m);
+const grp={m,live:rec.length,root};groups.push(grp);rec.forEach(r=>{r.grp=grp;const ch=chainOf(r.o);r.ch=ch.map(node);r.vch=(root?ch.slice(0,-1):ch).map(node);canon(r.mat);r.o.layers.mask=0;items.push(r);if(!r.vch.every(nd=>nd.vis))setShown(r,false)});
+m.visible=root?root.visible:true;stats.merged+=rec.length;stats.groups++})}
+function setShown(r,v){r.shown=v;const p=r.grp.m.geometry.attributes.position;if(v)p.array.set(r.pos,r.vo*3);else p.array.fill(0,r.vo*3,(r.vo+r.n)*3);p.addUpdateRange(r.vo*3,r.n*3);p.needsUpdate=true}
+function release(r){if(r.shown)setShown(r,false);r.dead=true;r.o.layers.mask=1;stats.out++;if(--r.grp.live===0){sc.remove(r.grp.m);r.grp.m.geometry.dispose();r.grp.dead=true}}
+function check(){nodes.forEach(nd=>{const q=nd.q;nd.bad=!q.parent||!same(nd.a,q);nd.vis=q.visible});
+for(const g of groups)if(!g.dead&&g.root)g.m.visible=g.root.visible;
+let chg=null;MW.forEach((d,m)=>{const n=dyn(m);if(n!==d){MW.set(m,n);(chg||(chg=new Set())).add(m)}});
+let dead=0;for(const r of items){if(r.dead){dead++;continue}let bad=r.o.material!==r.mat||r.o.geometry!==r.geo||(chg&&(chg.has(r.mat)||chg.has(r.grp.m.material))&&r.mat!==r.grp.m.material);if(!bad)for(const nd of r.ch)if(nd.bad){bad=true;break}if(bad){release(r);continue}
+let v=true;for(const nd of r.vch)if(!nd.vis){v=false;break}if(v!==r.shown){if(++r.tog>8){release(r);continue}stats.flips++;setShown(r,v)}}
+if(dead>200)items=items.filter(r=>!r.dead)}
+function tick(now){if(stage===0){if(typeof PHY!=='undefined'&&PHY.ok){stage=1;t0=now}}else if(stage===1&&now-t0>2.5){observe();stage=2;t0=now}else if(stage===2&&now-t0>2){merge();stage=3;obs=null}else if(stage===3)check()}
+return{tick,stats,get items(){return items},groups}})();
 
 
 function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);wsTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now));XT.tick(dt,now);DT.tick(dt,now);RL.tick(dt,now)}
@@ -3735,6 +3786,7 @@ function walk(e,dt){e.wt-=dt;if(!e.wx||e.wt<=0||Math.hypot(e.wx-e.x,e.wz-e.z)<2)
 let dx=e.wx-e.x,dz=e.wz-e.z;const m=Math.hypot(dx,dz)||1;dx/=m;dz/=m;const r=avoid(e,dx,dz,dt);e.in.ix=r[0];e.in.iz=r[1];e.in.sp=1;e.in.j=0}
 function myInput(){let rr=0,ff=0,sp=keys.Shift?1:0;if(keys.w||keys.ArrowUp)ff++;if(keys.s||keys.ArrowDown)ff--;if(keys.d||keys.ArrowRight)rr++;if(keys.a||keys.ArrowLeft)rr--;
 if(joy){rr=cl(joy.dx/50,-1,1);ff=cl(-joy.dy/50,-1,1);if(Math.hypot(rr,ff)>.85)sp=1}
+if(PAD.lx||PAD.ly){rr=PAD.lx;ff=-PAD.ly;const pm=Math.hypot(rr,ff);if(pm>1){rr/=pm;ff/=pm}if(PAD.run||pm>.93)sp=1}
 let a=cy;if(tipsy>.2&&(rr||ff))a+=Math.sin(NOW()*1.7)*.16*tipsy;const fx2=Math.cos(a),fz=Math.sin(a);return{ix:fx2*ff-fz*rr,iz:fz*ff+fx2*rr,sp}}
 const NOW=()=>performance.now()/1000;
 function say(e,t,s){e.bub=t;e.bubT=NOW()+(s||5)}
@@ -3748,6 +3800,7 @@ if(e.kind==='shopper'){shopWalk(e,dt);step(e,dt);return}
 if(e.drunk){drunkTick(e,dt,now);return}
 if(e.fol){const dx=me.x-e.x,dz=me.z-e.z,d=Math.hypot(dx,dz);if(d>60){e.x=me.x-Math.cos(me.yaw)*2;e.z=me.z-Math.sin(me.yaw)*2;wall(e)}
 if(d>2.8){const r=avoid(e,dx/d,dz/d,dt);e.in.ix=r[0];e.in.iz=r[1];e.in.sp=1;e.max=d>10?7:d>5?4.6:1.9}else{e.in.ix=e.in.iz=0}if(me.y>.6&&d<9&&onGround(e)&&Math.random()<.1)e.in.j=1;step(e,dt);return}
+if(Math.abs(e.x-me.x)+Math.abs(e.z-me.z)>150&&!e.fol){e._ft=(e._ft||0)+dt;if(e._ft<.1)return;const d2=e._ft;e._ft=0;walk(e,d2);step(e,d2);return}
 walk(e,dt);step(e,dt)});
 if(st!=='play')return;
 txTick(dt,now);
@@ -3789,7 +3842,7 @@ say(me,m,6);chat.push({n:me.name,m,o:!!me.owner,me:1,at:NOW()});if(chat.length>3
 if(SAWA.test(m)){egg('sawasdee');ents.forEach(e=>{if(e.npc&&Math.hypot(e.x-me.x,e.z-me.z)<18)setTimeout(()=>say(e,e===noi?'Sawasdee ka! \uD83D\uDE4F':'Sawasdee krub! \uD83D\uDE4F',4),300+Math.random()*900)})}
 if(joined)netChat(m);else if(!shownSignHint){shownSignHint=true;toast('Only you can see that. Sign in under Talk so others can read your messages.')}};
 gin.addEventListener('keydown',e=>{if(e.key==='Escape'){gchat.hidden=true;gin.blur()}});
-gui.addEventListener('click',e=>{const a=e.target.closest('button');if(!a||!a.dataset.a)return;const k=a.dataset.a;if(k==='talk')interact();else if(k==='follow')follow();else if(k==='chat')openChat();else if(k==='dm')document.getElementById('talk').scrollIntoView({behavior:'smooth'});else if(k.indexOf('use:')===0)useItem(k.slice(4));else if(k==='taxi')txMenu();else if(k==='punch')myPunch();else if(k.indexOf('mn:')===0){if(MENU.pick)MENU.pick(k.slice(3))}else if(k==='standup')standUp();else emote(k)});
+gui.addEventListener('click',e=>{const a=e.target.closest('button');if(!a||!a.dataset.a)return;const k=a.dataset.a;if(k==='talk')interact();else if(k==='follow')follow();else if(k==='chat')openChat();else if(k==='dm')document.getElementById('talk').scrollIntoView({behavior:'smooth'});else if(k.indexOf('use:')===0)useItem(k.slice(4));else if(k==='taxi')txMenu();else if(k==='punch')myPunch();else if(k.indexOf('mn:')===0){if(MENU.pick)MENU.pick(k.slice(3))}else if(k==='standup')standUp();else if(k==='fs')fsToggle();else emote(k)});
 let shownSignHint=false;
 /* ---------- online city (Firebase Realtime Database through the Talk sign-in) ---------- */
 let N=null,joined=null,others=new Map(),chat=[],sOff=0,netT=0,lastSig='',netErr=false;
@@ -3855,7 +3908,7 @@ const far=Math.hypot(e.x-cam.position.x,e.z-cam.position.z)>(e.vd||85);g.visible
 meshes.forEach((g,id)=>{if(!alive.has(id)){sc.remove(g);meshes.delete(id)}});
 camUpdate(me,dt);sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
 shopAnim(dt,now,list);barAnim(dt,now);barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);BUSG.forEach(o=>{o.g.position.set(o.c.px,0,o.c.pz);o.g.rotation.y=-o.c.yaw});txDraw(dt);MOO.anim(dt,now);TC.anim(dt,now);SOI.anim(dt,now);BK.anim(dt,now);if(EGG.water)EGG.water.material.emissiveIntensity=.45+Math.sin(now*1.3)*.15;
-fxUpdate(t,dt,me,list);XT.draw();
+fxUpdate(t,dt,me,list);XT.draw();STB.tick(now);
 if(useComp)comp.render(dt);else rd.render(sc,cam);
 q.clearRect(0,0,HW,HH);
 if(!useComp){const vg=q.createRadialGradient(HW/2,HH/2,HH*.35,HW/2,HH/2,HH*.95);vg.addColorStop(0,'rgba(5,2,15,0)');vg.addColorStop(1,'rgba(5,2,15,.55)');q.fillStyle=vg;q.fillRect(0,0,HW,HH)}
@@ -3888,18 +3941,22 @@ q.fillStyle=css(me.col);q.beginPath();q.arc(mx+me.x*k,my+me.z*k,3.5,0,7);q.fill(
 if(touchUI){if(joy){q.strokeStyle='rgba(255,255,255,.5)';q.lineWidth=2;q.beginPath();q.arc(joy.ox,joy.oy,50,0,7);q.stroke();q.fillStyle='rgba(0,240,255,.5)';q.beginPath();q.arc(joy.ox+joy.dx,joy.oy+joy.dy,20,0,7);q.fill()}
 q.fillStyle='rgba(255,42,138,.55)';q.beginPath();q.arc(HW-46,HH-46,30,0,7);q.fill();q.fillStyle='#fff';q.font='700 11px sans-serif';q.textAlign='center';q.fillText('JUMP',HW-46,HH-42)}
 if(st!=='play'){q.fillStyle='rgba(5,2,15,.55)';q.fillRect(0,0,HW,HH);q.textAlign='center';q.fillStyle='#00f0ff';q.shadowColor='#00f0ff';q.shadowBlur=18;q.font='800 30px sans-serif';q.fillText('NEON CITY',HW/2,HH/2-34);q.shadowBlur=0;q.fillStyle='#fff';q.font='600 14px sans-serif';
-q.fillText('Free roam. Meet people, talk to the locals,',HW/2,HH/2);q.fillText('and look for hidden secrets.',HW/2,HH/2+19);q.fillStyle='#ff2a8a';q.fillText('Tap to explore',HW/2,HH/2+46)}
+q.fillText('Free roam. Meet people, talk to the locals,',HW/2,HH/2);q.fillText('and look for hidden secrets.',HW/2,HH/2+19);q.fillStyle='#ff2a8a';q.fillText(PAD.on?'Press '+padL().j+' to explore':'Tap to explore',HW/2,HH/2+46)}
 /* interaction prompt */
 invUI(Math.round(8+H*k+8));
-let pr='';if(st==='play'&&near){const kb=!touchUI;if(near.ia)pr=iaPrompt(near.ia,kb);else if(near.xq)pr=XT.epr(near,kb?'<b>E</b> ':'');else if(near.taxi&&TX.st==='waiting')pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Hop on \u2022 '+esc(TX.dest.n)+' '+TX.fare+'\u0E3F</button>';else if(near.clerk&&basket.length)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Pay '+bTotal()+'\u0E3F to '+esc(near.name)+'</button>';else if(near.s6mm&&S6.tab>0&&S6.st!=='beat')pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Check bin \u2022 pay '+S6.tab.toLocaleString('en-US')+'\u0E3F</button>';else if(near.dancer)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Buy '+esc(near.name)+' a lady drink \u2022 180\u0E3F</button>';else if(near.net)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Wave at '+esc(near.name)+'</button>'+(near.owner&&!me.owner?'<button data-a="dm">Message privately</button>':'');
+let pr='';if(st==='play'&&near){const kb=!touchUI||padAct();if(near.ia)pr=iaPrompt(near.ia,kb);else if(near.xq)pr=XT.epr(near,kb?'<b>E</b> ':'');else if(near.taxi&&TX.st==='waiting')pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Hop on \u2022 '+esc(TX.dest.n)+' '+TX.fare+'\u0E3F</button>';else if(near.clerk&&basket.length)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Pay '+bTotal()+'\u0E3F to '+esc(near.name)+'</button>';else if(near.s6mm&&S6.tab>0&&S6.st!=='beat')pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Check bin \u2022 pay '+S6.tab.toLocaleString('en-US')+'\u0E3F</button>';else if(near.dancer)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Buy '+esc(near.name)+' a lady drink \u2022 180\u0E3F</button>';else if(near.net)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Wave at '+esc(near.name)+'</button>'+(near.owner&&!me.owner?'<button data-a="dm">Message privately</button>':'');
 else if(near.amb)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Say hi</button>';else pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Talk to '+esc(near.name)+'</button>'+(near.kind==='npc'?'<button data-a="follow">'+(kb?'<b>F</b> ':'')+(near.fol?'Stop following':'Follow me')+'</button>':'')}
-if(pr!==lastPr){lastPr=pr;gpr.innerHTML=pr}}
+pr=padLbl(pr);if(pr!==lastPr){lastPr=pr;gpr.innerHTML=pr}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function loop(t){const dt=Math.min((t-last)/1000||0,.05);last=t;
+function loop(t){const rdt=(t-last)/1000||0,dt=Math.min(rdt,.05);last=t;drsTick(rdt);padTick(dt);
 simstep(dt);const kk=1-Math.pow(.002,dt);others.forEach(o=>{if(Math.abs(o.tx-o.x)+Math.abs(o.tz-o.z)>25){o.x=o.tx;o.z=o.tz}o.x+=(o.tx-o.x)*kk;o.z+=(o.tz-o.z)*kk;o.yaw+=na(o.tyaw-o.yaw)*kk;o.y+=(o.ty-o.y)*kk});
 if(joined){netT+=dt;if(netT>=.1)sendState()}
 if(onScr)render(t,dt);requestAnimationFrame(loop)}
-gfxb.onclick=()=>{gq=(gq+2)%3;applyQ()};
+gfxb.onclick=()=>{gq=(gq+2)%3;DRS.f=1;DRS.lock=false;applyQ()};
+/* dynamic resolution: only on a device that cannot hold its frame rate, render slightly fewer pixels (never under 70%), and give them back when there is headroom */
+function drsTick(rdt){if(DRS.lock||rdt<=0||rdt>.5)return;DRS.acc+=rdt;DRS.n++;if(DRS.acc<2)return;const ft=DRS.acc/DRS.n;DRS.acc=0;DRS.n=0;if(st!=='play'||!onScr||document.visibilityState!=='visible')return;
+if(DRS.pre){const gain=DRS.pre/ft;DRS.pre=0;if(gain<1.08){DRS.f=Math.min(1,DRS.f+.1);DRS.lock=true;applyQ();return}}
+if(ft>.026&&DRS.f>.71){DRS.good=0;if(++DRS.bad>=2){DRS.bad=0;DRS.pre=ft;DRS.f=Math.max(.7,DRS.f-.1);applyQ()}}else if(ft<.0145&&DRS.f<1){DRS.bad=0;if(++DRS.good>=3){DRS.good=0;DRS.f=Math.min(1,DRS.f+.1);applyQ()}}else{DRS.bad=0;DRS.good=0}}
 /* ---------- input ---------- */
 function pt(e){const b=hud.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}}
 hud.addEventListener('pointerdown',e=>{const p=pt(e);if(!gchat.hidden){gchat.hidden=true;gin.blur()}
@@ -3920,6 +3977,44 @@ if(live&&!e.repeat){if(k==='e')interact();else if(k==='f')follow();else if(k==='
 keys[k]=true});
 addEventListener('keyup',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{keys={}});
+/* ---------- game controller (DualSense / DualShock / Xbox / any standard pad) ---------- */
+const PAD={on:false,sony:false,lx:0,ly:0,run:false,prev:[],sel:0,rep:0,act:-1e9,told:false};
+function padHello(g){PAD.on=true;PAD.sony=/054c|dualsense|dualshock|playstation|wireless controller/i.test(g.id);if(!PAD.told){PAD.told=true;const L=padL();
+toast('\uD83C\uDFAE Controller ready: left stick move, right stick look, '+L.j+' jump, '+L.t+' talk / use');toast('\uD83C\uDFAE '+L.p+' punch, '+L.x+' taxi, '+L.f+' follow, '+L.u+' drink, D-pad emotes, '+L.o+' chat, '+L.v+' full screen')}}
+function padL(){return PAD.sony?{j:'\u2715',t:'\u25A1',p:'\u25CB',x:'\u25B3',f:'R1',u:'L1',o:'Options',v:'Create',r:'R2'}:{j:'A',t:'X',p:'B',x:'Y',f:'RB',u:'LB',o:'Menu',v:'View',r:'RT'}}
+addEventListener('gamepadconnected',e=>{if(e.gamepad&&e.gamepad.mapping==='standard')padHello(e.gamepad)});
+const padAct=()=>NOW()-PAD.act<15;
+function padLbl(h){if(!padAct())return h;const L=padL();return h.replace(/<b>E<\/b>/g,'<b>'+L.t+'</b>').replace(/<b>F<\/b>/g,'<b>'+L.f+'</b>')}
+function padRumble(g,ms,s,w){try{if(g&&g.vibrationActuator&&g.vibrationActuator.playEffect)g.vibrationActuator.playEffect('dual-rumble',{duration:ms,strongMagnitude:s,weakMagnitude:w})}catch(_){}}
+function padSel(btns){btns.forEach((b,i)=>b.classList.toggle('psel',i===PAD.sel));const b=btns[PAD.sel],box=document.getElementById('gtx');if(b&&box){const t=b.offsetTop,h=b.offsetHeight;if(t<box.scrollTop)box.scrollTop=t-8;else if(t+h>box.scrollTop+box.clientHeight)box.scrollTop=t+h-box.clientHeight+8}}
+function padTick(dt){const gps=navigator.getGamepads?navigator.getGamepads():[];let g=null;for(const x of gps)if(x&&x.connected&&x.mapping==='standard'){g=x;break}
+if(!g){PAD.lx=PAD.ly=0;PAD.run=false;return}if(!PAD.on)padHello(g);
+const dz=v=>Math.abs(v)<.16?0:(v-Math.sign(v)*.16)/.84,B=i=>!!g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.5),P=i=>B(i)&&!PAD.prev[i];
+const lx=dz(g.axes[0]||0),ly=dz(g.axes[1]||0),rx=dz(g.axes[2]||0),ry=dz(g.axes[3]||0),cur=g.buttons.map((_,i)=>B(i)),anyP=cur.some((v,i)=>v&&!PAD.prev[i]);
+const done=()=>{PAD.prev=cur};if(anyP||lx||ly||rx||ry)PAD.act=NOW();
+if(!onScr){PAD.lx=PAD.ly=0;if(anyP){const s=document.getElementById('gbox');if(s)s.scrollIntoView({behavior:'smooth',block:'center'})}return done()}
+if(st!=='play'){PAD.lx=PAD.ly=0;if(anyP)start();return done()}
+if(!gchat.hidden){if(P(1)||P(9)){gchat.hidden=true;gin.blur()}PAD.lx=PAD.ly=0;return done()}
+if(MENU.open){PAD.lx=PAD.ly=0;const btns=[...document.querySelectorAll('#gtx button')];if(!btns.length)return done();PAD.sel=Math.min(PAD.sel,btns.length-1);
+let mv=0;if(P(12))mv=-1;else if(P(13))mv=1;else if(Math.abs(ly)>.5){PAD.rep-=dt;if(PAD.rep<=0){mv=Math.sign(ly);PAD.rep=PAD.rep<-1?.12:.28}}else PAD.rep=0;
+if(mv)PAD.sel=(PAD.sel+mv+btns.length)%btns.length;padSel(btns);
+if(P(0)){const b=btns[PAD.sel];PAD.sel=0;if(b)b.click()}else if(P(1)){PAD.sel=0;closeMenu()}return done()}
+PAD.sel=0;PAD.lx=lx;PAD.ly=ly;PAD.run=B(7)||B(10);
+const ex=x=>x*Math.abs(x);cy+=ex(rx)*dt*3.1;cp=cl(cp+ex(ry)*dt*2.1,-.15,.9);
+if(P(0))jumpReq=true;if(P(2))interact();if(P(1)){myPunch();padRumble(g,90,.55,.35)}if(P(3))txMenu();if(P(5))follow();
+if(P(4)){const it=Object.keys(WAL.i).filter(k=>WAL.i[k]>0);if(it.length)useItem(it[0]);else toast('Nothing to drink or eat. Buy something at the 24/7 MART!')}
+if(P(12))emote('wave');else if(P(15))emote('dance');else if(P(14))emote('heart');else if(P(13))emote('laugh');
+if(P(9))openChat();if(P(8))fsToggle();done()}
+/* ---------- full screen, landscape on phones (iPhone falls back to filling the screen) ---------- */
+const gboxEl=document.getElementById('gbox');
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fsOrient(){try{if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}catch(_){}}
+function fsPseudo(on){gboxEl.classList.toggle('fs',on);document.documentElement.classList.toggle('gfs',on);setTimeout(size,80);setTimeout(size,400)}
+function fsToggle(){if(fsEl()){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(_){}return}if(gboxEl.classList.contains('fs')){fsPseudo(false);return}
+if(st!=='play')start();const req=gboxEl.requestFullscreen||gboxEl.webkitRequestFullscreen;
+if(!req){fsPseudo(true);return}try{const r=req.call(gboxEl,{navigationUI:'hide'});if(r&&r.then)r.then(fsOrient).catch(()=>fsPseudo(true));else fsOrient()}catch(_){fsPseudo(true)}}
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{setTimeout(size,80);setTimeout(size,400);if(!fsEl()){try{screen.orientation.unlock()}catch(_){}}}));
+{const r=document.getElementById('grot');if(r)r.addEventListener('click',()=>gboxEl.classList.add('rotok'));const c=document.getElementById('gfsc');if(c)c.addEventListener('click',fsToggle)}
 new IntersectionObserver(es=>{vis=es[0].isIntersecting},{threshold:.5}).observe(hud);
 let onScr=true;new IntersectionObserver(es=>{onScr=es[0].isIntersecting}).observe(hud);
 addEventListener('resize',size);
