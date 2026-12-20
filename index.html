@@ -665,6 +665,8 @@ const BX0=BARB.x,BX1=BX0+16,BZ1=BARB.z+BARB.d,BZ0=BZ1-19,BARR={x:BARB.x,z:BARB.z
 const MOOB=B.find(b=>b.x===ROAD/2+5*CELL&&b.z===ROAD/2+3*CELL),MOOR={x:MOOB.x,z:MOOB.z,w:MOOB.w,d:MOOB.d};MOOB.z+=19;MOOB.d-=19;
 const MX0=MOOR.x,MX1=MOOR.x+MOOR.w,MZ0=MOOR.z,MZ1=MOOB.z,inMoo=(x,z,m)=>{m=m||0;return x>MX0+m&&x<MX1-m&&z>MZ0+m&&z<MZ1-m};
 const TCB=B.find(b=>b.x===ROAD/2+2*CELL&&b.z===ROAD/2+2*CELL),TCR={x:TCB.x,z:TCB.z,w:TCB.w,d:TCB.d};TCB.d-=19;
+/* Walking Street carries on south: the facing sides of the next two blocks are all go-go fronts */
+const WSB=[B.find(b=>b.x===ROAD/2+2*CELL&&b.z===ROAD/2+3*CELL),B.find(b=>b.x===ROAD/2+3*CELL&&b.z===ROAD/2+3*CELL)];WSB[0].wsf=1;WSB[1].wsf=3;
 const TCX0=TCR.x,TCX1=TCR.x+TCR.w,TCZ0=TCB.z+TCB.d,TCZ1=TCR.z+TCR.d,inTC=(x,z,m)=>{m=m||0;return x>TCX0+m&&x<TCX1-m&&z>TCZ0+m&&z<TCZ1-m};
 const RX0=SHOPB.x,RX1=RX0+18,RZ1=SHOPB.z+SHOPB.d,RZ0=RZ1-14,SHOPR={x:SHOPB.x,z:SHOPB.z,w:SHOPB.w,d:SHOPB.d},inRoom=(x,z,m)=>{m=m||0;return x>RX0+m&&x<RX1-m&&z>RZ0+m&&z<RZ1-m};
 /* ---------- 3D scene ---------- */
@@ -898,7 +900,7 @@ sides(RFG,tb[0]-.05,tb[1]-.05,tb[2]+.05,tb[3]+.05,h,h+.9,null,16,16);
 const e=1.6;top(SWG,x0-e,z0-e,x1+e,z1+e,.14,4);sides(SWG,x0-e,z0-e,x1+e,z1+e,0,.14,null,4,4);
 /* shops on the ground floor */
 [[0,1],[1,0],[0,-1],[-1,0]].forEach((n,f)=>{const len=n[0]?b.d:b.w,cx=(x0+x1)/2+n[0]*(b.w/2+.06),cz=(z0+z1)/2+n[1]*(b.d/2+.06),rx=n[1],rz=-n[0],ns=Math.max(1,Math.round(len/10)),sw=len/ns;
-for(let k=0;k<ns;k++){const o=-len/2+sw*(k+.5),px=cx+rx*o,pz=cz+rz*o,sh=rnd()<.15?4:Math.floor(rnd()*4),tc=sh===4?[.45,.45,.5]:[.72,.72,.72],sk=(b.shop&&(f===0?px-sw/2<RX1+.5:f===3?pz+sw/2>RZ0-.5:false))||(b.bar&&f===3&&pz>BZ0);
+for(let k=0;k<ns;k++){const o=-len/2+sw*(k+.5),px=cx+rx*o,pz=cz+rz*o,sh=rnd()<.15?4:Math.floor(rnd()*4),tc=sh===4?[.45,.45,.5]:[.72,.72,.72],sk=(b.shop&&(f===0?px-sw/2<RX1+.5:f===3?pz+sw/2>RZ0-.5:false))||(b.bar&&f===3&&pz>BZ0)||b.wsf===f;
 face(sk?DUMG:SHG,px,1.92,pz,n[0],n[1],sw-1.3,3.56,auv(0,sh*204,512,204,512,1024),tc);
 if(sh<4&&!sk)STK.push([px+n[0]*1.7,pz+n[1]*1.7,6,[1,.75,.5].map(v=>v*.35),2.4]);
 if(sh<4&&rnd()<.45){const ac=LC(pick([0xb3123f,0x0a8fa0,0x6a3ad6,0xc2661a,0x1f6f3a,0x222228])),c3=[ac.r,ac.g,ac.b],w2=(sw-1.5)/2,ax=rx*w2,az=rz*w2,o2=1.4;
@@ -1544,7 +1546,7 @@ const sp=new THREE.Points(spG,new THREE.PointsMaterial({map:dotT,size:.22,color:
 const beams=[[6.7,7,0xff3aa8],[10.3,12,0x36e8ff],[8.5,9.5,0xa060ff],[10.3,7,0xff3aa8]].map(([u,v,c],i)=>{const g=new THREE.ConeGeometry(.9,CH-FY-SY-.1,20,1,true);g.translate(0,-(CH-FY-SY-.1)/2,0);
 const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(.16),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));m.position.set(X(u),CH-.05,Z(v));IG.add(m);return{m,u,v,i}});
 SL.push({x:BX0-2.2,y:4,z:Z(9),c:LC(0xff3aa8)},{x:BX0-1.2,y:7.5,z:Z(4),c:LC(0xa060ff)});
-const IA=[{ia:'gbeer',x:X(13.05),z:Z(9.5),r:1.5},{ia:'gbeer',x:X(13.05),z:Z(5),r:1.3},{ia:'gbeer',x:X(13.05),z:Z(14),r:1.3},{ia:'tip',x:X(3.9),z:Z(9.5),r:1.7},{ia:'tip',x:X(8),z:Z(3.9),r:1.9},{ia:'tip',x:X(8),z:Z(15.1),r:1.9}];
+const IA=[{ia:'vip',x:X(11.3),z:Z(1.4),r:1.3},{ia:'gbeer',x:X(13.05),z:Z(9.5),r:1.5},{ia:'gbeer',x:X(13.05),z:Z(5),r:1.3},{ia:'gbeer',x:X(13.05),z:Z(14),r:1.3},{ia:'tip',x:X(3.9),z:Z(9.5),r:1.7},{ia:'tip',x:X(8),z:Z(3.9),r:1.9},{ia:'tip',x:X(8),z:Z(15.1),r:1.9}];
 return{IG,IA,X,Z,SY,FY,CH,PO,ball,sp,sd,beams,bu,BU,CAM:[BE,{x:BX0,z:BZ0,w:16,d:19,h:BARB.h}],lp:[[X(7),Z(8)],[X(10),Z(11)],[X(14.6),Z(9.5)],[X(2.5),Z(9.5)]],door:{x:BX0,z:Z(9)}}})();
 SHOP.CAM.push(...BAR.CAM);
 /* 9. JAI DEE MOOKATA: an open-air Thai barbecue and hotpot terrace across the road from the 24/7 MART */
@@ -2277,6 +2279,20 @@ WAL.b-=120;WAL.i.beer=(WAL.i.beer||0)+1;saveW();sfx('cash');say(bart,['JUMBO, ic
 if(k==='tip'){if(WAL.b<100){sfx('nope');toast('You need 100\u0E3F to tip. The ATM is at the 24/7 MART.');return}
 WAL.b-=100;saveW();sfx('pick');let d=null,bd=1e9;dancers.forEach(x=>{const q=Math.hypot(x.x-me.x,x.z-me.z);if(q<bd){bd=q;d=x}});
 if(d){say(d,['Khob khun ka! \uD83D\uDE4F','Thank you, handsome! \uD83D\uDE18','Oh! Khob khun ka! \u2764\uFE0F'][Math.floor(Math.random()*3)],3.5);d.emo='heart';d.emoT=NOW()+3}toast('You tipped 100\u0E3F.')}}
+/* a private dance in the VIP booth: you sit, she comes over and dances in front of you for a few songs (look, don't touch) */
+const LAPG=addBar('gl','Ploy',0xff6ac8,11.6,3.3,S_,['VIP booth is free ka, private dance 500 baht.','You want private dance? Sit in the VIP booth ka.'],{lp:1,ls:'idle',lt:0,amb:false});
+const LAPS={ia:'laps',x:0,z:0},LSEAT={k:'lap',x:BAR.X(11.3),z:BAR.Z(.78),yaw:S_};
+function lapAsk(){if(LAPG.ls==='dance'||LAPG.ls==='go'){toast('She is already dancing for you \uD83D\uDE09');return}if(WAL.b<500){sfx('nope');say(LAPG,'Private dance is 500 baht ka\u2026 ATM at the 24/7 MART.',4);return}
+WAL.b-=500;saveW();sfx('cash');if(!me.seat){me.seat=Object.assign({},LSEAT);me.x=LSEAT.x;me.z=LSEAT.z;me.yaw=LSEAT.yaw;me.vx=me.vz=me.vy=me.y=0;me.spd=0;me.pose='sit';cy=Math.PI;cp=.2}
+LAPG.ls='go';LAPG.lt=0;say(LAPG,'Okay ka! I come to you \uD83D\uDE18',3);loadDancers();if(!found.has('lapdance'))egg('lapdance');toast('Private dance \u2022 three songs. Look, don\u2019t touch! Stand up any time.')}
+function lapTick(e,dt,now){if(e.talk>0)e.talk-=dt;const home={x:BAR.X(11.6),z:BAR.Z(3.3)},spot={x:LSEAT.x,z:LSEAT.z+.85},seated=me.seat&&me.seat.k==='lap';
+const mv=(t,sp)=>{const dx=t.x-e.x,dz=t.z-e.z,d=Math.hypot(dx,dz);if(d<.05){e.spd=0;return true}const s=Math.min(d,sp*dt);e.x+=dx/d*s;e.z+=dz/d*s;e.yaw+=na(Math.atan2(dz,dx)-e.yaw)*Math.min(1,dt*8);e.spd=sp;return false};
+if(e.ls!=='idle'&&e.ls!=='back'&&!seated){e.ls='back';e.pose=null;say(e,'Okay ka, bye bye! \uD83D\uDC4B',2.5)}
+if(e.ls==='idle'){e.spd=0;e.pose=null;const d=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((d<6?Math.atan2(me.z-e.z,me.x-e.x):e.hy)-e.yaw)*Math.min(1,dt*4);return}
+if(e.ls==='go'){e.pose=null;if(mv(spot,1.3)){e.ls='dance';e.lt=0}return}
+if(e.ls==='dance'){e.lt+=dt;e.spd=0;const k=Math.floor(e.lt/10);e.pose='dance'+(1+k%3);e.yaw=Math.atan2(me.z-e.z,me.x-e.x)+Math.sin(now*.9)*.35;e.x=spot.x+Math.sin(now*.8)*.12;e.z=spot.z;
+if(e.lt>3&&e.lt<3.1)say(e,'You like this song ka? \uD83C\uDFB6',2.5);if(e.lt>30){e.ls='back';e.pose=null;e.emo='heart';e.emoT=now+3;say(e,'Khob khun ka! Come back again \u2764\uFE0F',3.5)}return}
+if(e.ls==='back'){e.pose=null;if(mv(home,1.2)){e.ls='idle';e.yaw=e.hy}}}
 function ladyDrink(e){e.talk=0;if(WAL.b<180){sfx('nope');say(e,'Lady drink is 180 baht ka\u2026 ATM at 24/7 ka!',4);return}
 WAL.b-=180;saveW();sfx('cash');say(e,['Khob khun ka! Chok dee \uD83E\uDD42','You are very kind ka! \u2764\uFE0F','Chok dee! I come say hi after my dance ka.'][Math.floor(Math.random()*3)],4.5);e.emo='heart';e.emoT=NOW()+3.5}
 /* club beat: kick, hats, bass and a synth stab at 126 bpm, muffled outside */
@@ -2321,7 +2337,7 @@ if(WAL.b<199){sfx('nope');say(daeng,'Buffet is 199 baht ka\u2026 the ATM is at t
 WAL.b-=199;saveW();sfx('cash');let s=null,bd=1e9;MOO.ST4[MOO.PT].forEach(o=>{const d=Math.hypot(o.x-me.x,o.z-me.z);if(d<bd){bd=d;s=o}});
 me.seat=s;me.x=s.x;me.z=s.z;me.yaw=s.yaw;me.vx=me.vz=me.vy=me.y=0;me.spd=0;me.pose='sit';cy=s.yaw;mooFood=MOO.lit[MOO.PT];mooT=NOW()+(mooFood?.4:2.5);
 say(mek,'Hot coals coming krub!',3)}
-function standUp(){const s=me.seat;if(!s)return;if(s.k==='bkd'){me.seat=null;me.pose=null;return}if(s.k==='pool'){me.seat=null;me.pose=null;me.x=s.x-.6;me.z=s.z;wall(me);return}me.seat=null;me.pose=null;me.x=s.x-Math.cos(s.yaw)*.75;me.z=s.z-Math.sin(s.yaw)*.75;wall(me)}
+function standUp(){const s=me.seat;if(!s)return;if(s.k==='lap'){me.seat=null;me.pose=null;me.x=s.x-.9;me.z=s.z+1.1;wall(me);return}if(s.k==='bkd'){me.seat=null;me.pose=null;return}if(s.k==='pool'){me.seat=null;me.pose=null;me.x=s.x-.6;me.z=s.z;wall(me);return}me.seat=null;me.pose=null;me.x=s.x-Math.cos(s.yaw)*.75;me.z=s.z-Math.sin(s.yaw)*.75;wall(me)}
 function mooTick(dt,now){const d=Math.hypot(me.x-MOO.cx,me.z-MOO.cz);
 if(me.seat&&now>mooT&&me.pose==='sit'){MOO.light(MOO.PT,true);me.pose='siteat';egg('mookata');say(daeng,'Aroi mak mak ka! Eat all you can!',4);
 if(!seenMoo){seenMoo=true;try{localStorage.setItem('nc.moo','1')}catch(_){}toast('\uD83D\uDD25 Mookata! Grill the pork on the dome and cook the veggies in the soup around it. Press '+(touchUI?'Stand up':'E')+' when you are full.')}}
@@ -2468,7 +2484,7 @@ const MENU={open:false,keys:[],pick:null};
 function openMenu(h,keys,pick){const el=document.getElementById('gtx');el.innerHTML=h;el.hidden=false;MENU.open=true;MENU.keys=keys;MENU.pick=pick;try{if(document.pointerLockElement)document.exitPointerLock()}catch(_){}}
 function closeMenu(){MENU.open=false;document.getElementById('gtx').hidden=true}
 /* ---------- SOI 6: hostesses, mamasans, security and tourists; the bar tab, the bell, pool, and what happens if you walk out ---------- */
-const HST={};let hReq=false;
+const HST={gl:'h5'};let hReq=false;
 function loadHostesses(){if(hReq||!tpl||!THREE.GLTFLoader||!THREE.SkeletonUtils)return;hReq=true;const L=new THREE.GLTFLoader(),ids=['h1','h2','h3','h4','h5','h6','h7','h8'];let left=ids.length;
 const done=()=>{if(--left)return;Object.keys(HST).forEach(id=>{const g=meshes.get(id);if(g){sc.remove(g);meshes.delete(id)}})};
 ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
@@ -2484,7 +2500,7 @@ const host=SB.map((B,b)=>{const s=B.FS[b%2];s.taken=1;const id='sh'+b;HST[id]='h
 /* street beer bars all over town: a counter against a shopfront, a neon canopy, girls on the stools and one at the kerb calling you in */
 const SBR=[];(function(){const NBR=mob?7:14,NM=['LUCKY BAR','HAPPY BAR','SWEETHEART BAR','COCONUT BAR','BUTTERFLY BAR','SUNSET BAR','HONEY BAR','LOVE BOAT BAR','MOONLIGHT BAR','ORCHID BAR','LADYBIRD BAR','GOLDEN BAR','STARLIGHT BAR','PARADISE BAR','CANDY BAR','JASMINE BAR'],NCOL=['#ff2a8a','#00e8ff','#ffd21a','#ff7a1a','#a06bff','#39ff88','#ff5ad0'];
 const wd=new THREE.MeshStandardMaterial({color:LC(0x4a2a18),roughness:.6}),wl=new THREE.MeshStandardMaterial({color:LC(0x9a6a3a),roughness:.35}),dk=new THREE.MeshStandardMaterial({color:0x141418,roughness:.5,metalness:.4}),ch=new THREE.MeshStandardMaterial({color:0xc0c4cc,metalness:.85,roughness:.25});
-const tp=Object.values(TXD),C=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar||b===MOOB||b===TCB)continue;[[0,1],[1,0],[0,-1],[-1,0]].forEach(n=>{if((n[0]?b.d:b.w)<30||(n[0]<0&&b.x<20)||(n[0]>0&&b.x+b.w>W-20)||(n[1]<0&&b.z<20))return;C.push([b,n])})}
+const tp=Object.values(TXD),C=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar||b===MOOB||b===TCB||b.wsf)continue;[[0,1],[1,0],[0,-1],[-1,0]].forEach(n=>{if((n[0]?b.d:b.w)<30||(n[0]<0&&b.x<20)||(n[0]>0&&b.x+b.w>W-20)||(n[1]<0&&b.z<20))return;C.push([b,n])})}
 for(let k=0,tries=0;k<NBR&&tries<300&&C.length;tries++){const[b,n]=C.splice(Math.floor(Math.random()*C.length),1)[0],len=n[0]?b.d:b.w,rx=n[1],rz=-n[0],o=(Math.random()-.5)*(len-14),
 cx=b.x+b.w/2+n[0]*b.w/2+rx*o,cz=b.z+b.d/2+n[1]*b.d/2+rz*o;if(tp.some(D=>Math.hypot(D.x-cx,D.z-cz)<14)||SBR.some(S=>Math.hypot(S.x-cx,S.z-cz)<40))continue;
 const P=(lx,lz)=>({x:cx+rx*lx+n[0]*lz,z:cz+rz*lx+n[1]*lz}),g=new THREE.Group();g.position.set(cx,.14,cz);g.rotation.y=Math.atan2(n[0],n[1]);sc.add(g);
@@ -2500,6 +2516,47 @@ const yawOut=Math.atan2(n[1],n[0]),S={x:cx+n[0]*1,z:cz+n[1]*1,g:[],nm,call:0};
 [0,2].forEach((si,j)=>{const id='sbg'+k+'_'+j;HST[id]='h'+(1+(k*3+j)%8);const e=mk(id,HN[(k*3+j)%HN.length],0xff3ab8,'fixed');Object.assign(e,{x:st[si].x,z:st[si].z,yaw:yawOut,hy:yawOut,sbg:1,amb:true,vd:70,pose:Math.random()<.5?'stool':'stooldrink',sit:1,sl:HTALK});ents.push(e);S.g.push(e)});
 {const id='sbg'+k+'_2',q=P(Math.random()<.5?-3.3:3.3,1.5);HST[id]='h'+(1+(k*3+2)%8);const e=mk(id,HN[(k*3+2)%HN.length],0xff3ab8,'fixed');Object.assign(e,{x:q.x,z:q.z,yaw:yawOut,hy:yawOut,sbg:1,amb:true,vd:70,beck:1,sl:HTALK});ents.push(e);S.g.push(e)}
 SL.push({x:cx+n[0]*2,y:2.6,z:cz+n[1]*2,c:LC(parseInt(col.slice(1),16))});SBR.push(S);k++}})();
+/* ---- Walking Street south: a row of go-go fronts and BOLLYWOOD NIGHTS, an Indian club ---- */
+const WSF=[];(function(){const GN=[['PINK FLAMINGO','#ff4ab0'],['CRYSTAL','#7ae8ff'],['NEON KITTY','#ff3a8a'],['SAPPHIRE','#4a7aff'],['TOKYO NIGHTS','#ff5a3a'],['HEAVENLY','#ffe07a'],['RED LIPS','#ff2030']];
+const blk=new THREE.MeshStandardMaterial({color:0x0b0a10,roughness:.18,metalness:.6,envMapIntensity:1.4}),ch=new THREE.MeshStandardMaterial({color:0xd0d4dc,metalness:.9,roughness:.2});let gi=0;
+WSB.forEach((b,bi)=>{const n=bi?[-1,0]:[1,0],rx=n[1],rz=-n[0],cx=b.x+b.w/2+n[0]*b.w/2,cz=b.z+b.d/2,L=b.d,nu=4,uw=L/nu;
+for(let u=0;u<nu;u++){const o=-L/2+uw*(u+.5),ux=cx+rx*o,uz=cz+rz*o,ind=bi===1&&u===1,P=(lx,lz)=>({x:ux+rx*lx+n[0]*lz,z:uz+rz*lx+n[1]*lz}),g=new THREE.Group();
+g.position.set(ux,.14,uz);g.rotation.y=Math.atan2(n[0],n[1]);sc.add(g);
+const[nm,col]=ind?['BOLLYWOOD NIGHTS','#ffa020']:GN[gi++%GN.length],c3=parseInt(col.slice(1),16),nc=new THREE.MeshBasicMaterial({color:LC(c3,2.6)}),nc2=new THREE.MeshBasicMaterial({color:LC(ind?0x20e070:0xffffff,ind?2.4:1.8)});
+box(uw-.3,5.06,.12,blk,0,2.53,.07,g);box(uw-.3,.08,.08,nc,0,5.04,.16,g);[-1,1].forEach(sd=>box(.08,5,.08,nc,sd*(uw/2-.2),2.5,.16,g));
+const dr=new THREE.Mesh(new THREE.PlaneGeometry(1.9,2.6),new THREE.MeshBasicMaterial({color:LC(ind?0xff7a20:0xff1a50,1.4)}));dr.position.set(0,1.3,.14);g.add(dr);
+const cu=neonTex(128,128,(x,w,h)=>{for(let i=0;i<w;i+=6){x.fillStyle=i%12?'rgba(0,0,0,.55)':'rgba(0,0,0,.2)';x.fillRect(i,0,4,h)}});dr.material.map=cu;dr.material.needsUpdate=true;
+box(2.3,.12,.12,nc2,0,2.7,.17,g);[-1,1].forEach(sd=>box(.12,2.6,.12,nc2,sd*1.1,1.3,.17,g));
+const t=neonTex(512,160,(x,w,h)=>{x.fillStyle=ind?'#1a0828':'#07040c';x.fillRect(0,0,w,h);x.strokeStyle=col;x.lineWidth=6;x.shadowColor=col;x.shadowBlur=14;x.strokeRect(9,9,w-18,h-18);x.shadowBlur=0;
+if(ind){glowText(x,'BOLLYWOOD NIGHTS',w/2,58,'#ffa020','900 50px sans-serif');x.font='700 30px sans-serif';x.textAlign='center';x.fillStyle='#40ff90';x.fillText('\u092c\u0949\u0932\u0940\u0935\u0941\u0921  \u2022  INDIAN CLUB  \u2022  LIVE DJ',w/2,118)}
+else{let f=64;x.font='900 '+f+'px sans-serif';while(x.measureText(nm).width>w-60){f-=4;x.font='900 '+f+'px sans-serif'}glowText(x,nm,w/2,62,col,'900 '+f+'px sans-serif');x.font='800 32px sans-serif';x.textAlign='center';x.fillStyle='#fff';x.fillText('\u2605 A GO-GO \u2605  SHOWTIME',w/2,122)}});
+const sg=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2),new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(1.7,1.7,1.7)}));sg.position.set(0,3.95,.2);g.add(sg);
+const bl=[];for(let k=0;k<28;k++){const a=k/28,px=-3.35+6.7*Math.min(1,Math.max(0,a<.5?a*2:2-a*2)),py=a<.5?2.88:5.02;bl.push(px,py,.24)}const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(bl,3));
+const bp=new THREE.Points(bg,new THREE.PointsMaterial({color:LC(ind?0x40ff90:0xffd080,3),size:.14}));g.add(bp);
+const vs=neonTex(128,512,(x,w,h)=>{x.fillStyle='#07040c';x.fillRect(0,0,w,h);x.strokeStyle=col;x.lineWidth=5;x.strokeRect(6,6,w-12,h-12);const ch2=ind?['\u0928','\u093e','\u091a']:[...'GOGO'];ch2.forEach((c,i)=>glowText(x,c,w/2,90+i*(ind?140:105),col,'900 84px sans-serif'))});
+const bs=new THREE.Mesh(new THREE.PlaneGeometry(.8,3.2),new THREE.MeshBasicMaterial({map:vs,color:new THREE.Color(1.6,1.6,1.6),side:THREE.DoubleSide}));bs.position.set(uw/2-.7,6.6,.9);bs.rotation.y=Math.PI/2;g.add(bs);box(.06,.06,.9,ch,uw/2-.7,8.25,.5,g);
+SL.push({x:P(0,2).x,y:3.6,z:P(0,2).z,c:LC(c3)});
+const F={x:P(0,1).x,z:P(0,1).z,nm,ind,bp,ph:Math.random()*6,g:[],call:0},yo=Math.atan2(n[1],n[0]);
+const dm=mk('wsd'+bi+u,'',0x222228,'fixed');GEN[dm.id]=ind?'m5':'m2';UNI[dm.id]=[GEN[dm.id],0x14141a];const dp=P(1.6,.75);Object.assign(dm,{x:dp.x,z:dp.z,yaw:yo,hy:yo,amb:true,vd:70,wsg:1,sl:ind?['Welcome, welcome! Best Bollywood music in Pattaya!','Tonight live DJ, bhangra till late!','Come inside, my friend, dance with us!']:['Showtime now sir, come in!','No cover charge, sir!','Inside, sir. Very good show!']});ents.push(dm);F.g.push(dm);
+const ng=ind?(mob?1:2):(mob?1:2);for(let j=0;j<ng;j++){const id='wsg'+bi+u+j,q=P(j?-2.6:-1.6+(j?0:-0),1.15+j*.1);let e;
+if(ind){e=mk(id,'',0xffffff,'fixed');GEN[id]=['f2','f3'][j%2];UNI[id]=[GEN[id],[0xff7a20,0x20c060][j%2]];e.sl=['Namaste! Come dance with us!','Bollywood night, very fun!','Ladies free entry, gentlemen welcome!']}
+else{e=mk(id,HN[(gi*2+j)%HN.length],0xff3ab8,'fixed');HST[id]='h'+(1+(gi*2+j+bi)%8);e.sl=HTALK}
+Object.assign(e,{x:q.x,z:q.z,yaw:yo,hy:yo,amb:true,vd:70,wsg:1,beck:!ind});ents.push(e);F.g.push(e)}
+WSF.push(F)}})})();
+function wsTick(dt,now){let nb=1e9,ni=1e9;for(const F of WSF){const d=Math.hypot(me.x-F.x,me.z-F.z);nb=Math.min(nb,d);if(F.ind)ni=d;
+if(d<90){const k=(Math.sin(now*6+F.ph)>0)?1:.35;F.bp.material.color.setScalar(k*3)}
+for(const e of F.g){if(e.talk>0)e.talk-=dt;e.spd=0;e.vx=e.vz=0;const dm=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((dm<8||e.talk>0?Math.atan2(me.z-e.z,me.x-e.x):e.hy)-e.yaw)*Math.min(1,dt*4);
+if(e.beck)e.pose=dm<14&&!me.seat&&!me.ride?'beckon':null;else if(F.ind&&e.id[0]==='w'&&e.id[2]==='g'&&d<45)e.pose='dance'+(1+(Math.floor(now/8)+e.id.length)%3)}
+if(d<10&&now>F.call&&!me.ride){F.call=now+6+Math.random()*5;const e=F.g[1+Math.floor(Math.random()*(F.g.length-1))]||F.g[0];say(e,F.ind?e.sl[Math.floor(Math.random()*e.sl.length)]:CALL[Math.floor(Math.random()*CALL.length)],3.5)}}
+if(nb<140){loadHostesses();loadDCL()}indMusic(ni,dt)}
+/* the Indian club's dhol and tabla groove, muffled from the street */
+const IM={g:null,f:null,next:0,i:0};
+function indMusic(d,dt){const want=st==='play'&&onScr&&d<38;if(!want){if(IM.g){IM.g.gain.value*=.8;if(IM.g.gain.value<.002){IM.g.disconnect();IM.g=null}}return}
+let ac;try{ac=getAC()}catch(_){return}if(!ac)return;if(!IM.g){IM.g=ac.createGain();IM.g.gain.value=0;IM.f=ac.createBiquadFilter();IM.f.type='lowpass';IM.f.frequency.value=900;IM.f.connect(IM.g);IM.g.connect(ac.destination)}
+IM.g.gain.value+=(.13*Math.max(0,1-d/38)-IM.g.gain.value)*Math.min(1,dt*3);const t0=ac.currentTime,SX=60/104/4;if(IM.next<t0)IM.next=t0+.05;
+const hit=(f,s,dur,v,ty,f2)=>{const g=ac.createGain(),x=ac.createOscillator();x.type=ty||'sine';x.frequency.setValueAtTime(f,s);if(f2)x.frequency.exponentialRampToValueAtTime(f2,s+dur*.6);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.004);g.gain.exponentialRampToValueAtTime(.0001,s+dur);x.connect(g);g.connect(IM.f);x.start(s);x.stop(s+dur+.05)};
+const DH=[1,0,0,1,0,0,1,0,1,0,0,1,0,1,0,0],TA=[0,1,1,0,1,1,0,1,0,1,1,0,1,0,1,1],MEL=[220,247,262,294,330,294,262,247];
+while(IM.next<t0+.15){const s=IM.next,i=IM.i%16;if(DH[i])hit(110,s,.35,.9,'sine',55);if(TA[i])hit(i%3?660:880,s,.09,.18,'triangle',i%3?520:700);if(i%4===0)hit(MEL[Math.floor(IM.i/4)%8],s,.4,.08,'sawtooth');IM.next+=SX;IM.i++}}
 function sbrTick(dt,now){let nb=1e9;for(const S of SBR){const d=Math.hypot(me.x-S.x,me.z-S.z);nb=Math.min(nb,d);
 for(const e of S.g){if(e.talk>0)e.talk-=dt;e.spd=0;e.vx=e.vz=0;const dm=Math.hypot(me.x-e.x,me.z-e.z),tw=dm<8||e.talk>0?Math.atan2(me.z-e.z,me.x-e.x):e.hy;
 if(e.sit){e.yaw+=na((dm<5?tw:e.hy)-e.yaw)*Math.min(1,dt*3)}else{e.yaw+=na(tw-e.yaw)*Math.min(1,dt*4);e.pose=e.cheerT>now?'cheer':dm<14&&!me.seat&&!me.ride?'beckon':null}}
@@ -2816,7 +2873,7 @@ const FTS=[],ARGA=['Oi! You spilled my beer!','What you looking at?','That was M
 (function(){const NP=mob?2:4;for(let j=0;j<NP;j++){const a=mk('fa'+j,'',0xcccccc,'fixed'),b=mk('fb'+j,'',0xcccccc,'fixed');
 [a,b].forEach((e,k)=>{GEN[e.id]=['m1','m2','m3','m4','m5','m6'][(j*2+k)%6];Object.assign(e,{fz:1,amb:true,vd:90,sl:['Not now!','Stay out of it!']});ents.push(e)});
 const F={a,b,st:'cool',t:4+j*9+Math.random()*8,x:0,z:0};fzPlace(F,true);FTS.push(F)}})();
-function fzPlace(F,any){const C=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar)continue;const d=Math.hypot(b.x+b.w/2-me.x,b.z+b.d/2-me.z);if(any||(d>45&&d<130))C.push(b)}
+function fzPlace(F,any){const C=[];for(let i=0;i<NB;i++){const b=B[i];if(b.soi||b.bk||b.shop||b.bar||b.wsf)continue;const d=Math.hypot(b.x+b.w/2-me.x,b.z+b.d/2-me.z);if(any||(d>45&&d<130))C.push(b)}
 const b=C.length?C[Math.floor(Math.random()*C.length)]:B[0],f=Math.floor(Math.random()*4),n=[[0,1],[1,0],[0,-1],[-1,0]][f],len=n[0]?b.d:b.w,rx=n[1],rz=-n[0],o=(Math.random()-.5)*(len-8);
 F.x=b.x+b.w/2+n[0]*(b.w/2+.95)+rx*o;F.z=b.z+b.d/2+n[1]*(b.d/2+.95)+rz*o;F.rx=rx;F.rz=rz;
 F.a.x=F.x-rx*.75;F.a.z=F.z-rz*.75;F.b.x=F.x+rx*.75;F.b.z=F.z+rz*.75;F.a.yaw=Math.atan2(rz,rx);F.b.yaw=Math.atan2(-rz,-rx);[F.a,F.b].forEach(e=>{e.pose=null;e.y=0;e.spd=0})}
@@ -2832,7 +2889,7 @@ if(F.t<=0){const L=Math.random()<.5?a:b,Wn=L===a?b:a,ux=L.x-Wn.x,uz=L.z-Wn.z,ul=
 if(d<110&&ragStart(L,ux/ul,uz/ul,3.8))F.rag=1;else F.rag=0;L.pose='ko';say(L,'\uD83D\uDCAB\uD83D\uDCAB',3);say(Wn,['And STAY down!','Who\u2019s next?!','Ha! Easy!'][Math.floor(Math.random()*3)],2.5);
 ents.forEach(o=>{if(o.amb&&!o.br&&!o.fz&&Math.hypot(o.x-F.x,o.z-F.z)<12&&Math.random()<.6){o.emo='laugh';o.emoT=now+3}});F.L=L;F.st='down';F.t=9}return}
 if(F.st==='down'){const{L}=F,Wn=L===a?b:a;if(Wn.pose==='cheer'&&now>Wn.pT)Wn.pose=null;if(F.t<=0){if(F.rag)ragStop(L,true);L.pose=null;L.y=0;say(L,['Ow\u2026 my head\u2026','I slipped, okay?','Mai pen rai\u2026'][Math.floor(Math.random()*3)],3);F.st='cool';F.t=25+Math.random()*35}}}
-function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now))}
+function cityTick(dt,now){PUKE.tick(dt);sbrTick(dt,now);wsTick(dt,now);FTS.forEach(F=>fzTick(F,dt,now))}
 /* the surf you hear near the beach, in step with the wash on the sand */
 const SURF={g:null};let seenBeach=false;try{seenBeach=!!localStorage.getItem('nc.beachrd')}catch(_){}
 function brTick(dt,now){if(me.z>PZ0-1&&!seenBeach){seenBeach=true;try{localStorage.setItem('nc.beachrd','1')}catch(_){}toast('\uD83C\uDFD6\uFE0F BEACH ROAD! Watch the scooters, walk down to the sand and listen to the waves.')}
@@ -2940,7 +2997,7 @@ function shopAnim(dt,now,list){const S=SHOP,d=S.door;let o=0;for(const e of list
 doorO+=(o-doorO)*Math.min(1,dt*(o?5:2.2));S.doors.forEach(D=>{D.g.position.x=S.X(D.c+(D.o-D.c)*doorO)});
 const nearS=Math.hypot(cam.position.x-d.x,cam.position.z-(d.z-7))<75;S.IP.visible=nearS;
 if(nearS){const g=S.dog;g.b.scale.y=.28*(1+Math.sin(now*1.6)*.05);g.t.rotation.x=dogWag>0?Math.sin(now*16)*.8:Math.sin(now*.7)*.1;if(dogWag>0)dogWag-=dt}}
-function iaPrompt(k,kb){const E=kb?'<b>E</b> ':'';if(k==='soi')return'<button data-a="talk">'+E+'Sit at '+esc(SOI.BARS[near.b].n)+'</button>';if(k==='sois')return'<button data-a="talk">'+E+'Bar menu'+(S6.tab?' \u2022 tab '+S6.tab.toLocaleString('en-US')+'\u0E3F':'')+'</button><button data-a="standup">Stand up</button>';if(k==='soip')return'<button data-a="standup">Give up the game</button>';if(k==='bkf')return'<button data-a="talk">'+E+'Order at '+esc(BK.V[near.v].n)+'</button>';if(k==='bkc')return'<button data-a="talk">'+E+'Sit at '+esc(BK.V[near.v].n)+'</button>';if(k==='bkcs')return'<button data-a="talk">'+E+'Order a drink</button><button data-a="standup">Stand up</button>';if(k==='bkd')return'<button data-a="talk">'+E+'Dance at '+esc(BK.V[near.v].n)+'</button>';if(k==='bkds')return'<button data-a="standup">Stop dancing</button>';if(k==='bkb')return'<button data-a="talk">'+E+'Club bar</button>';if(k==='tc')return'<button data-a="talk">'+E+'Sit at the bar</button>';if(k==='tcs')return'<button data-a="talk">'+E+'Order a cocktail</button><button data-a="standup">Stand up</button>';if(k==='moo')return me.seat?'<button data-a="talk">'+E+'Stand up</button>':'<button data-a="talk">'+E+'Sit down for mookata \u2022 199\u0E3F</button>';if(k==='gbeer')return'<button data-a="talk">'+E+'Buy a JUMBO \u2022 120\u0E3F</button>';if(k==='tip')return'<button data-a="talk">'+E+'Tip the dancers \u2022 100\u0E3F</button>';if(k==='atm')return'<button data-a="talk">'+E+'Withdraw 1,000\u0E3F</button>';if(k==='dog')return'<button data-a="talk">'+E+'Pet the soi dog</button>';
+function iaPrompt(k,kb){const E=kb?'<b>E</b> ':'';if(k==='soi')return'<button data-a="talk">'+E+'Sit at '+esc(SOI.BARS[near.b].n)+'</button>';if(k==='sois')return'<button data-a="talk">'+E+'Bar menu'+(S6.tab?' \u2022 tab '+S6.tab.toLocaleString('en-US')+'\u0E3F':'')+'</button><button data-a="standup">Stand up</button>';if(k==='soip')return'<button data-a="standup">Give up the game</button>';if(k==='bkf')return'<button data-a="talk">'+E+'Order at '+esc(BK.V[near.v].n)+'</button>';if(k==='bkc')return'<button data-a="talk">'+E+'Sit at '+esc(BK.V[near.v].n)+'</button>';if(k==='bkcs')return'<button data-a="talk">'+E+'Order a drink</button><button data-a="standup">Stand up</button>';if(k==='bkd')return'<button data-a="talk">'+E+'Dance at '+esc(BK.V[near.v].n)+'</button>';if(k==='bkds')return'<button data-a="standup">Stop dancing</button>';if(k==='bkb')return'<button data-a="talk">'+E+'Club bar</button>';if(k==='tc')return'<button data-a="talk">'+E+'Sit at the bar</button>';if(k==='tcs')return'<button data-a="talk">'+E+'Order a cocktail</button><button data-a="standup">Stand up</button>';if(k==='moo')return me.seat?'<button data-a="talk">'+E+'Stand up</button>':'<button data-a="talk">'+E+'Sit down for mookata \u2022 199\u0E3F</button>';if(k==='gbeer')return'<button data-a="talk">'+E+'Buy a JUMBO \u2022 120\u0E3F</button>';if(k==='vip')return'<button data-a="talk">'+E+'Private dance in the VIP booth \u2022 500\u0E3F</button>';if(k==='laps')return(LAPG.ls==='idle'?'<button data-a="talk">'+E+'Another private dance \u2022 500\u0E3F</button>':'')+'<button data-a="standup">Stand up</button>';if(k==='tip')return'<button data-a="talk">'+E+'Tip the dancers \u2022 100\u0E3F</button>';if(k==='atm')return'<button data-a="talk">'+E+'Withdraw 1,000\u0E3F</button>';if(k==='dog')return'<button data-a="talk">'+E+'Pet the soi dog</button>';
 const it=ITEMS[k];return'<button data-a="talk">'+E+(k==='toastie'?'Order a toastie':'Take a '+it.n)+' \u2022 '+it.p+'\u0E3F</button>'}
 let invSig='';
 function invUI(top){const ins=inRoom(me.x,me.z)||inBar(me.x,me.z),it=Object.keys(WAL.i).filter(k=>WAL.i[k]>0),show=st==='play'&&(ins||it.length||basket.length||boostT>0||S6.tab>0||S6.st==='fight');
@@ -3081,7 +3138,7 @@ function say(e,t,s){e.bub=t;e.bubT=NOW()+(s||5)}
 let reactT=0,near=null;
 function simstep(dt){const now=NOW();
 ents.forEach(e=>{if(e===me)return;
-if(e.s6){s6Ent(e,dt,now);return}if(e.fz||e.sbg)return;if(e.bk){bkEnt(e,dt,now);return}if(e.br){brEnt(e,dt,now);return}if(e.taxi)return;if(e.dancer){danceTick(e,dt,now);return}
+if(e.s6){s6Ent(e,dt,now);return}if(e.fz||e.sbg||e.wsg)return;if(e.lp){lapTick(e,dt,now);return}if(e.bk){bkEnt(e,dt,now);return}if(e.br){brEnt(e,dt,now);return}if(e.taxi)return;if(e.dancer){danceTick(e,dt,now);return}
 if(e.kind==='fixed'){const d=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((d<6&&!e.stay?Math.atan2(me.z-e.z,me.x-e.x):e.hy)-e.yaw)*Math.min(1,dt*4);e.spd=0;return}
 if(e.talk>0){e.talk-=dt;e.in.ix=e.in.iz=0;step(e,dt);e.yaw+=na(Math.atan2(me.z-e.z,me.x-e.x)-e.yaw)*Math.min(1,dt*6);return}
 if(e.kind==='shopper'){shopWalk(e,dt);step(e,dt);return}
@@ -3095,10 +3152,10 @@ if(me.ride||me.seat||me.ko){const m=myInput();jumpReq=false;if(me.seat&&Math.hyp
 if(!me.ride&&!me.seat&&!me.ko){const m=myInput();me.in.ix=m.ix;me.in.iz=m.iz;me.in.sp=m.sp;if(jumpReq){me.in.j=1;jumpReq=false;
 if(now>reactT){const r=ents.filter(e=>e.kind!=='me'&&Math.hypot(e.x-me.x,e.z-me.z)<3.5);if(r.length){say(r[0],['Whoa!','Nice jump!','Easy there!','Show-off \uD83D\uDE04'][Math.floor(Math.random()*4)],2.5);reactT=now+4}}}
 step(me,dt)}phyTick(dt);eggCheck();shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);cityTick(dt,now);brTick(dt,now);
-if(me.ride||me.ko){near=null;return}if(me.seat){near=me.seat.k==='tc'?TCS:me.seat.k==='soi'?SOIS:me.seat.k==='pool'?SOIP:me.seat.k==='bkc'?BKS:me.seat.k==='bkd'?BKDS:MOO.IA[0];return}
+if(me.ride||me.ko){near=null;return}if(me.seat){near=me.seat.k==='lap'?LAPS:me.seat.k==='tc'?TCS:me.seat.k==='soi'?SOIS:me.seat.k==='pool'?SOIP:me.seat.k==='bkc'?BKS:me.seat.k==='bkd'?BKDS:MOO.IA[0];return}
 
 let best=null,bd=3.4;ents.concat([...others.values()]).forEach(e=>{if(e===me)return;const d=Math.hypot(e.x-me.x,e.z-me.z);if(d<bd){bd=d;best=e}});for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA)){const d0=Math.hypot(a.x-me.x,a.z-me.z),d=d0-(a.pr||0);if(d0<a.r&&d<bd){bd=d;best=a}}if(basket.length&&(!best||best.amb)){const c=clerks.find(c=>Math.hypot(c.x-me.x,c.z-me.z)<3.4);if(c)best=c}near=best}
-function interact(){const e=near;if(!e||st!=='play')return;if(e.ia){if(e.ia==='gbeer'||e.ia==='tip')barAct(e.ia);else if(e.ia==='moo')mooAct();else if(e.ia==='tc')tcSit();else if(e.ia==='tcs')ckMenu();else if(e.ia==='soi')s6Sit(e.b);else if(e.ia==='sois')s6Menu();else if(e.ia==='soip')standUp();else if(e.ia==='bkf')bkFood(e.v);else if(e.ia==='bkc')bkSit(e.v);else if(e.ia==='bkcs')bkMenu();else if(e.ia==='bkd')bkDance(e.v);else if(e.ia==='bkds')standUp();else if(e.ia==='bkb')bkBar(e.v);else shopAct(e.ia);return}if(e.taxi){if(TX.st==='waiting')txBoard();else{say(e,e.lines[e.li++%e.lines.length],3)}return}if(e.clerk){clerkTalk(e);return}if(e.dancer){ladyDrink(e);return}if(e.s6){s6Talk(e);return}if(e.bk){bkTalk(e);return}
+function interact(){const e=near;if(!e||st!=='play')return;if(e.ia){if(e.ia==='gbeer'||e.ia==='tip')barAct(e.ia);else if(e.ia==='vip'||e.ia==='laps')lapAsk();else if(e.ia==='moo')mooAct();else if(e.ia==='tc')tcSit();else if(e.ia==='tcs')ckMenu();else if(e.ia==='soi')s6Sit(e.b);else if(e.ia==='sois')s6Menu();else if(e.ia==='soip')standUp();else if(e.ia==='bkf')bkFood(e.v);else if(e.ia==='bkc')bkSit(e.v);else if(e.ia==='bkcs')bkMenu();else if(e.ia==='bkd')bkDance(e.v);else if(e.ia==='bkds')standUp();else if(e.ia==='bkb')bkBar(e.v);else shopAct(e.ia);return}if(e.taxi){if(TX.st==='waiting')txBoard();else{say(e,e.lines[e.li++%e.lines.length],3)}return}if(e.clerk){clerkTalk(e);return}if(e.dancer){ladyDrink(e);return}if(e.s6){s6Talk(e);return}if(e.bk){bkTalk(e);return}
 if(e.net){emote('wave',e.uid);return}
 e.talk=e.amb?4:6.5;if(e.fol)e.talk=0;
 if(e.amb){const L=e.sl||CROWDL;say(e,L[Math.floor(Math.random()*L.length)],4)}else{say(e,e.lines[e.li%e.lines.length],6);e.li++}
@@ -3111,7 +3168,7 @@ function emote(k,to){const now=NOW();me.emo=k;me.emoT=now+(k==='dance'?6:3);me.n
 if(k==='dance')ents.forEach(e=>{if(e.npc&&e.kind==='npc'&&Math.hypot(e.x-me.x,e.z-me.z)<7){e.emo='dance';e.emoT=now+6;e.talk=6}});
 if(k==='wave'&&!to&&near&&!near.net&&!near.amb&&!near.ia){say(near,near===noi?'Sawasdee ka! \uD83D\uDE4F':'Hey! \uD83D\uDC4B',3)}sendState(true)}
 const toasts=[];function toast(m){toasts.push({m,t0:0})}
-const EGGS={beachrd:'the sand on Beach Road',walk:'Walking Street',beach:'Pattaya Beach',bus:'the baht bus to Jomtien',mango:'mango sticky rice',sign:'the PATTAYA CITY sign',ferry:'the ferry to Koh Larn',sawasdee:'Sawasdee!',dog:'the sleepy soi dog',gogo:'a Walking Street a-go-go',mookata:'a mookata feast',moto:'a motorbike taxi ride',cocktail:'a cocktail at TREE CORNER',soi6:'SOI 6',bell:'ringing the bell on Soi 6',fight:'knocking out Soi 6 security',buakhao:'Soi Buakhao',bugs:'eating fried bugs on Soi Buakhao',club:'dancing at a Soi Buakhao street club'},NEGG=19;
+const EGGS={lapdance:'a private dance at LUCKY STAR',beachrd:'the sand on Beach Road',walk:'Walking Street',beach:'Pattaya Beach',bus:'the baht bus to Jomtien',mango:'mango sticky rice',sign:'the PATTAYA CITY sign',ferry:'the ferry to Koh Larn',sawasdee:'Sawasdee!',dog:'the sleepy soi dog',gogo:'a Walking Street a-go-go',mookata:'a mookata feast',moto:'a motorbike taxi ride',cocktail:'a cocktail at TREE CORNER',soi6:'SOI 6',bell:'ringing the bell on Soi 6',fight:'knocking out Soi 6 security',buakhao:'Soi Buakhao',bugs:'eating fried bugs on Soi Buakhao',club:'dancing at a Soi Buakhao street club'},NEGG=20;
 let found=new Set();try{found=new Set(JSON.parse(localStorage.getItem('nc.eggs')||'[]').filter(k=>EGGS[k]))}catch(_){}
 function egg(k){if(found.has(k))return;found.add(k);try{localStorage.setItem('nc.eggs',JSON.stringify([...found]))}catch(_){}
 toast('\uD83C\uDF34 Pattaya secret found: '+EGGS[k]+' ('+found.size+'/'+NEGG+')');if(found.size===NEGG)toast('You found every Pattaya secret! Khob khun krub \uD83D\uDE4F')}
