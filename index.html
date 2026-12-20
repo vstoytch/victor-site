@@ -269,6 +269,7 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 
 <section id="game" class="reveal">
 <h2>Game</h2>
+<p class="mut small"><b>18+</b> · NEON CITY shows bars, nightlife and alcohol, and is meant for adults.</p>
 <p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. No goals, just explore. Talk to the locals, chat and wave with other visitors (sign in under Talk to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi. Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
 <div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div></div>
 <div class="ctl"><button class="btn" id="glive">Sign in to meet people</button><button class="btn" id="gfx">Graphics: High</button><a class="btn" id="gdon" href="https://donate.stripe.com/5kQcMY9UG9le7XAdlT9ws00" target="_blank" rel="noopener">💛 Donate 1 CHF to expand the game</a><span id="gst" class="mut"></span></div>
@@ -303,10 +304,10 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 <div id="tkOwner" class="row" hidden><label class="chk"><input type="checkbox" id="tkAvail"> Show me as online (keep this page open to get calls)</label><button class="btn" id="tkNotif" type="button">🔔 Enable alerts</button></div>
 </div>
 </div>
-<p class="mut small">Your name and email are stored with Google Firebase so I can reply to you. Calls go directly between our browsers and are never recorded.</p>
+<p class="mut small">Your name and email are stored with Google Firebase so I can reply to you. Calls go directly between our browsers and are never recorded. <a href="privacy.html">Privacy</a></p>
 </section>
 
-<footer>© 2026 · Built with Claude</footer>
+<footer>© 2026 · Built with Claude · <a href="privacy.html">Privacy</a></footer>
 <div id="lView" hidden role="dialog" aria-modal="true" aria-labelledby="vName">
 <div class="vbar"><strong id="vName"></strong><button class="btn" id="vClose">✕ Close</button></div>
 <div class="vbar"><label>BPM <input id="vBpm" type="number" min="30" max="300" inputmode="numeric" style="width:80px"></label><button class="btn" id="vMet">▶ Metronome</button><button class="btn" id="vScroll">Auto-scroll</button><button class="btn" id="vEdit">✎ Edit</button><button class="btn" id="vOpen">Open file ↗</button></div>
@@ -1107,8 +1108,8 @@ const hd=[['WATER','\u0E19\u0E49\u0E33\u0E14\u0E37\u0E48\u0E21'],['GREEN TEA','\
 hd.forEach((h,i)=>{const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,i===5?'#1f6b3a':i===4?'#173a8a':'#0a7e8c');g.addColorStop(1,i===5?'#124a26':i===4?'#0d2560':'#06525c');x.fillStyle=g;x.fillRect(i*128,0,128,64);x.fillStyle='#ffc21a';x.fillRect(i*128,58,128,6);T(h[0],i*128+64,24,'900 21px sans-serif','#fff');T(h[1],i*128+64,45,'600 14px sans-serif','#cfe')});
 x.fillStyle='#fff7e0';x.fillRect(0,128,512,128);x.strokeStyle='#c8202a';x.lineWidth=8;x.strokeRect(6,134,500,116);T('ALCOHOL SALES ONLY',256,160,'900 30px sans-serif','#c8202a');T('11:00\u201314:00  &  17:00\u201324:00',256,196,'900 32px sans-serif','#111');T('\u0E08\u0E33\u0E2B\u0E19\u0E48\u0E32\u0E22 11.00-14.00 \u0E19. \u0E41\u0E25\u0E30 17.00-24.00 \u0E19.  \u2022  20+ ONLY',256,230,'600 17px sans-serif','#333');
 /* posters */
-let g=x.createLinearGradient(512,128,512,512);g.addColorStop(0,'#0d2a7a');g.addColorStop(1,'#071640');x.fillStyle=g;x.fillRect(512,128,256,384);T('GOLD BULL',640,175,'900 38px sans-serif','#ffc21a');T('ENERGY DRINK',640,208,'700 18px sans-serif','#fff');
-x.fillStyle='#d9a520';x.fillRect(605,250,70,150);x.fillStyle='#173a8a';x.fillRect(605,300,70,46);x.fillStyle='#ccc';x.fillRect(605,246,70,8);T('GOLD',640,315,'900 15px sans-serif','#ffc21a');T('BULL',640,333,'900 15px sans-serif','#ffc21a');
+let g=x.createLinearGradient(512,128,512,512);g.addColorStop(0,'#0b3d2a');g.addColorStop(1,'#05200f');x.fillStyle=g;x.fillRect(512,128,256,384);T('VOLT',640,175,'900 38px sans-serif','#7dff4a');T('ENERGY DRINK',640,208,'700 18px sans-serif','#fff');
+x.fillStyle='#1f2a24';x.fillRect(605,250,70,150);x.fillStyle='#7dff4a';x.fillRect(605,300,70,46);x.fillStyle='#ccc';x.fillRect(605,246,70,8);T('VOLT',640,323,'900 17px sans-serif','#0b3d2a');
 x.fillStyle='#c8202a';x.beginPath();x.arc(712,430,40,0,7);x.fill();T('12\u0E3F',712,432,'900 30px sans-serif','#fff');T('\u0E40\u0E15\u0E47\u0E21\u0E1E\u0E25\u0E31\u0E07!',590,440,'800 24px sans-serif','#fff');
 g=x.createLinearGradient(768,128,768,512);g.addColorStop(0,'#2a8a4a');g.addColorStop(1,'#0e3a20');x.fillStyle=g;x.fillRect(768,128,256,384);T('JUMBO',896,180,'900 50px serif','#f2d27a');T('LAGER BEER',896,216,'700 18px sans-serif','#fff');
 x.fillStyle='#1a5a2e';x.fillRect(860,250,40,40);x.fillRect(850,290,60,150);x.fillStyle='#f2efe0';x.fillRect(850,330,60,60);T('JUMBO',880,360,'900 13px serif','#1a5a2e');x.fillStyle='#e8c060';x.fillRect(862,240,36,14);
@@ -1192,7 +1193,7 @@ const lab=(draw)=>neonTex(256,256,(x,w,h)=>draw(x,w,h));
 const twice=(x,f)=>{f(64);f(192)};
 const L={
 energy:lab((x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);for(let i=0;i<=8;i++)g.addColorStop(i/8,i%2?'#f0c040':'#b8861a');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#173a8a';x.fillRect(0,92,w,80);x.fillStyle='#c8c8cc';x.fillRect(0,0,w,14);x.fillRect(0,h-12,w,12);
-twice(x,c=>{x.font='900 30px sans-serif';x.textAlign='center';x.fillStyle='#ffc21a';x.fillText('GOLD',c,124);x.fillText('BULL',c,156);x.fillStyle='#c8202a';x.beginPath();x.moveTo(c-24,70);x.quadraticCurveTo(c-30,48,c-14,44);x.lineTo(c-14,58);x.lineTo(c+14,58);x.lineTo(c+14,44);x.quadraticCurveTo(c+30,48,c+24,70);x.lineTo(c+10,72);x.lineTo(c,84);x.lineTo(c-10,72);x.fill();x.font='700 14px sans-serif';x.fillStyle='#222';x.fillText('ENERGY',c,206)})}),
+twice(x,c=>{x.font='900 30px sans-serif';x.textAlign='center';x.fillStyle='#7dff4a';x.fillText('VOLT',c,140);x.beginPath();x.moveTo(c+6,40);x.lineTo(c-16,74);x.lineTo(c-2,74);x.lineTo(c-8,104);x.lineTo(c+16,66);x.lineTo(c+2,66);x.lineTo(c+8,40);x.closePath();x.fill();x.font='700 14px sans-serif';x.fillStyle='#222';x.fillText('ENERGY',c,206)})}),
 beer:lab((x,w,h)=>{x.fillStyle='#1f6b3a';x.fillRect(0,0,w,h);x.fillStyle='#c8c8cc';x.fillRect(0,0,w,14);x.fillRect(0,h-12,w,12);x.fillStyle='#e8c060';x.fillRect(0,60,w,4);x.fillRect(0,196,w,4);
 twice(x,c=>{x.fillStyle='#f2efe0';x.beginPath();x.ellipse(c,100,26,16,0,0,7);x.fill();x.beginPath();x.arc(c-24,92,11,0,7);x.fill();x.fillRect(c-36,92,6,26);x.fillRect(c-14,108,6,12);x.fillRect(c+12,108,6,12);x.font='900 30px serif';x.textAlign='center';x.fillStyle='#f2d27a';x.fillText('JUMBO',c,160);x.font='700 13px sans-serif';x.fillStyle='#fff';x.fillText('LAGER BEER',c,182)})}),
 beerB:lab((x,w,h)=>{x.fillStyle='#0f3a1e';x.fillRect(0,0,w,h);x.fillStyle='#e8c060';x.fillRect(0,0,w,60);x.fillStyle='#f2efe0';x.fillRect(0,150,w,70);x.fillStyle='#1f6b3a';x.fillRect(0,150,w,6);
@@ -2075,7 +2076,7 @@ const LOCALS=[['NYX',COLS[1],['Hey, I\u2019m Nyx. I know every neon sign in this
 ['KADE',COLS[2],['Kade. I fix flying cars for a living.','I miss the beach. People say there\u2019s sand hidden somewhere between the towers.','Ever had mango sticky rice? Auntie Noi makes the best in town.']],
 ['ROOK',COLS[3],['Rook here. I drive at night.','See a blue pickup with benches in the back? That\u2019s a baht bus. 10 baht, anywhere!','The ferry to Koh Larn leaves from the south edge of the city, by the sea.']],
 ['VEX',COLS[4],['I\u2019m Vex. I paint the shutters you see around here.','Look up at the rooftops in the north. One of them spells the name of a city by the sea.','Say \u201Csawasdee\u201D in the chat. People here love it.']],
-['ION',COLS[5],['Ion. I just moved here.','There\u2019s a 24/7 MART on a corner downtown. Cold Gold Bull and the best toasties.','Mai pen rai, it\u2019s only rain.','Have you met the host? They built this whole city.']]];
+['ION',COLS[5],['Ion. I just moved here.','There\u2019s a 24/7 MART on a corner downtown. Cold Volt and the best toasties.','Mai pen rai, it\u2019s only rain.','Have you met the host? They built this whole city.']]];
 LOCALS.forEach((l,i)=>{const e=mk('n'+i,l[0],l[1],'npc');e.lines=l[2];ents.push(e)});
 const noi=mk('noi','Auntie Noi',0xffb347,'fixed');noi.hy=CART.yaw;noi.lines=['Sawasdee ka! Mango sticky rice, 60 baht!','Sweet mango, sticky rice, warm coconut cream. Same same, but different!','Come back any time, I\u2019m always here.'];ents.push(noi);
 const CROWDL=['Nice night for a walk.','Mind the puddles!','Sawasdee krub!','The rain never stops here.','Have you tried the noodles on the corner?','Sorry, I\u2019m late!','Same same, but different.','Mai pen rai.','Watch out for the flying cars.','Did you see the blue baht bus?','Love your jacket.','I think I\u2019m lost\u2026'];
@@ -2086,10 +2087,10 @@ const ginv=document.getElementById('ginv');
 const SN=[];[1.75,5.25,8.75,12.6].forEach((u,c)=>[2,5.8,10].forEach((v,r)=>SN.push({x:SHOP.X(u),z:SHOP.Z(v),c,r})));SN.push({x:SHOP.X(13.55),z:SHOP.Z(10.9),c:4,r:3});
 const ADJ=SN.map((a,i)=>SN.map((b,j)=>j).filter(j=>{const b=SN[j];if(i===j)return false;if(a.c===4||b.c===4)return(a.c===4&&b.c===3&&b.r===2)||(b.c===4&&a.c===3&&a.r===2);return(a.c===b.c&&Math.abs(a.r-b.r)===1)||(a.r===b.r&&a.r!==1&&Math.abs(a.c-b.c)===1)}));
 const CLERKL=['Sawasdee ka! Welcome to 24/7 ka.','Member card ka? No? Mai pen rai ka.','Toastie? I heat it up for you ka.','Beer only 11 to 2 and 5 to midnight ka. Thai law.','Cold drinks are in the fridges at the back ka.'];
-const SHOPL=['Ham and cheese toastie. Every single night.','It\u2019s so cold in here. I love it.','Two Gold Bulls. It\u2019s going to be a long night\u2026','Have you seen the soi dog outside? He lives here.','The ATM fee is 220 baht?! Every time\u2026','I only came in for water. Now I have six things.'];
+const SHOPL=['Ham and cheese toastie. Every single night.','It\u2019s so cold in here. I love it.','Two Volts. It\u2019s going to be a long night\u2026','Have you seen the soi dog outside? He lives here.','The ATM fee is 220 baht?! Every time\u2026','I only came in for water. Now I have six things.'];
 function addFixed(id,n,col,u,v,hy,lines,ex){const e=mk(id,n,col,'fixed');e.x=SHOP.X(u);e.z=SHOP.Z(v);e.hy=hy;e.yaw=hy;e.lines=lines;Object.assign(e,ex||{});ents.push(e);return e}
 const clerks=[addFixed('k1','Ploy',0x15a39c,15.9,8.2,Math.PI,CLERKL,{clerk:1}),addFixed('k2','Beam',0x15a39c,15.9,10.9,Math.PI,CLERKL.slice(1).concat(CLERKL[0]),{clerk:1})];
-addFixed('k3','Toon',0x15a39c,5.6,6.2,0,['Restocking the noodles. Again.','The Gold Bull is in the fridges at the back.','Want a toastie? Ask at the counter.']);
+addFixed('k3','Toon',0x15a39c,5.6,6.2,0,['Restocking the noodles. Again.','The Volt is in the fridges at the back.','Want a toastie? Ask at the counter.']);
 addFixed('tx','Somchai',0xff7a1a,15.9,15,Math.PI/2,['Motorbike taxi? Beach Road, 40 baht!','Walking Street? 60 baht, very fast!','Jomtien is far. Take the baht bus, cheaper.','No need to walk! Tap the scooter button or press B, and a motorbike taxi comes to you.']);
 [0xe8d0a0,0x5a7ab0,0xc05070].forEach((c,i)=>{const e=mk('s'+i,'',c,'shopper');e.amb=true;e.sl=SHOPL;e.sn=[1,7,11][i];e.sp=-1;e.pt=Math.random()*3;e.fy=0;e.x=SN[e.sn].x;e.z=SN[e.sn].z;ents.push(e)});
 /* ---------- LUCKY STAR A GO-GO: dancers, staff, music ---------- */
@@ -2607,7 +2608,7 @@ if(e.pt>0){e.pt-=dt;e.in.ix=e.in.iz=0;e.yaw+=na(e.fy-e.yaw)*Math.min(1,dt*4);if(
 else if(d<.35){e.pt=Math.random()<.65?1.5+Math.random()*4:.05;e.fy=t.r===0?-Math.PI/2:t.r===1?(Math.random()<.5?0:Math.PI):t.c===4?0:e.yaw;
 if(t.c===4&&inRoom(me.x,me.z)){e.pt=4;const c=clerks[0];setTimeout(()=>{say(c,['Sawasdee ka!','That\u2019s 47 baht ka.','Member card ka?','Heat it up ka?'][Math.floor(Math.random()*4)],3);sfx('scan')},600)}}
 else{e.in.ix=dx/d;e.in.iz=dz/d}}
-const ITEMS={energy:{n:'Gold Bull',p:12,ic:'\u26A1'},beer:{n:'JUMBO beer',p:45,ic:'\uD83C\uDF7A'},water:{n:'water',p:7,ic:'\uD83D\uDCA7'},toastie:{n:'toastie',p:35,ic:'\uD83E\uDD6A'}},KEYN={energy:5,beer:6,water:7,toastie:8};
+const ITEMS={energy:{n:'Volt',p:12,ic:'\u26A1'},beer:{n:'JUMBO beer',p:45,ic:'\uD83C\uDF7A'},water:{n:'water',p:7,ic:'\uD83D\uDCA7'},toastie:{n:'toastie',p:35,ic:'\uD83E\uDD6A'}},KEYN={energy:5,beer:6,water:7,toastie:8};
 let WAL={b:500,i:{}};try{const o=JSON.parse(localStorage.getItem('nc.shop')||'null');if(o&&typeof o.b==='number'){WAL.b=Math.max(0,Math.min(1e6,Math.floor(o.b)));for(const k in ITEMS)if(o.i&&o.i[k]>0)WAL.i[k]=Math.min(99,Math.floor(o.i[k]))}}catch(_){}
 const saveW=()=>{try{localStorage.setItem('nc.shop',JSON.stringify(WAL))}catch(_){}};
 let basket=[],wasIn=false,boostT=0,tipsy=0,hicT=0,doorO=0,chimeT=0,dogWag=0,payHint=false,beerHint=false,seenMart=false;try{seenMart=!!localStorage.getItem('nc.mart')}catch(_){}
@@ -2641,7 +2642,7 @@ sfx('cash');WAL.b-=t;basket.forEach(k=>{WAL.i[k]=(WAL.i[k]||0)+1});const hot=bas
 say(e,msg+t+' baht ka. '+(hot?'Toastie is hot, careful ka! ':'')+['Khob khun ka! \uD83D\uDE4F','Member card ka? Mai pen rai. Khob khun ka!','No more plastic bags ka. Khob khun ka! \uD83D\uDE4F'][Math.floor(Math.random()*3)],6);
 toast('Paid '+t+'\u0E3F for '+n+' item'+(n>1?'s':'')+'. Use '+(touchUI?'the buttons on the right':'keys 5\u20138')+' to drink or eat.')}
 function useItem(k){if(!ITEMS[k]||!(WAL.i[k]>0))return;if(st!=='play')start();WAL.i[k]--;if(!WAL.i[k])delete WAL.i[k];saveW();
-if(k==='energy'){boostT=45;sfx('can');say(me,'\u26A1 Gold Bull! Let\u2019s go!',2.5);emote('energy')}
+if(k==='energy'){boostT=45;sfx('can');say(me,'\u26A1 Volt! Let\u2019s go!',2.5);emote('energy')}
 else if(k==='beer'){tipsy=Math.min(3,tipsy+1);sfx('can');say(me,['Chok dee! \uD83C\uDF7B','Cheers!','Ahh, a cold JUMBO.'][Math.floor(Math.random()*3)],3);emote('beer');
 ents.forEach(e=>{if(e.npc&&!e.clerk&&Math.hypot(e.x-me.x,e.z-me.z)<8)setTimeout(()=>say(e,'Chok dee! \uD83C\uDF7B',3),400+Math.random()*700)})}
 else if(k==='water'){tipsy=Math.max(0,tipsy-1);say(me,'Ahh, much better.',2.5);emote('water')}
@@ -2651,7 +2652,7 @@ if(ins&&!wasIn){if(NOW()>chimeT){sfx('chime');chimeT=NOW()+5}say(clerks[Math.ran
 if(!seenMart){seenMart=true;try{localStorage.setItem('nc.mart','1')}catch(_){}toast('Welcome to 24/7 MART! Take drinks from the fridges, then pay at the counter.')}}
 if(!ins&&wasIn&&basket.length){sfx('alarm');say(clerks[0],'Hey! You forgot to pay ka!',4);toast('Beep beep! The alarm went off, so you put '+(basket.length>1?'the '+basket.length+' items':'it')+' back.');basket=[]}
 wasIn=ins;
-if(boostT>0){boostT-=dt;me.walk=5.8;me.max=9.8;me.jv=9;if(boostT<=0){me.walk=0;me.jv=0;me.max=me.base;toast('The Gold Bull wore off.')}}
+if(boostT>0){boostT-=dt;me.walk=5.8;me.max=9.8;me.jv=9;if(boostT<=0){me.walk=0;me.jv=0;me.max=me.base;toast('The Volt wore off.')}}
 if(tipsy>0){tipsy=Math.max(0,tipsy-dt/60);if(tipsy>1.4&&NOW()>hicT){hicT=NOW()+10+Math.random()*12;say(me,'*hic*',1.5)}}}
 function shopAnim(dt,now,list){const S=SHOP,d=S.door;let o=0;for(const e of list){if(Math.abs(e.x-d.x)<2.2&&Math.abs(e.z-d.z)<2.6){o=1;break}}
 doorO+=(o-doorO)*Math.min(1,dt*(o?5:2.2));S.doors.forEach(D=>{D.g.position.x=S.X(D.c+(D.o-D.c)*doorO)});
@@ -2666,7 +2667,8 @@ if(!show){ginv.innerHTML='';return}
 let h='<span>\uD83D\uDCB0 '+WAL.b.toLocaleString('en-US')+'\u0E3F</span>';if(basket.length)h+='<span>\uD83E\uDDFA '+basket.length+' \u2022 '+bTotal()+'\u0E3F to pay</span>';if(S6.tab>0)h+='<span>\uD83E\uDDFE Tab '+S6.tab.toLocaleString('en-US')+'\u0E3F</span>';if(S6.st==='chase')h+='<span>\uD83D\uDEA8 Security!</span>';if(S6.st==='fight')h+='<span>\uD83E\uDD4A '+'\u2764\uFE0F'.repeat(S6.php)+'</span>';if(boostT>0)h+='<span>\u26A1 Energy boost</span>';if(tipsy>.5)h+='<span>\uD83C\uDF7B Tipsy</span>';
 it.forEach(k=>{h+='<button data-a="use:'+k+'" title="'+(k==='toastie'?'Eat':'Drink')+' '+ITEMS[k].n+(touchUI?'':' ('+KEYN[k]+')')+'" aria-label="'+(k==='toastie'?'Eat':'Drink')+' '+ITEMS[k].n+'">'+ITEMS[k].ic+' \u00D7'+WAL.i[k]+'</button>'});ginv.innerHTML=h}
 function openYaw(e){let best=cy,bd=-1;for(let k=0;k<8;k++){const a=k*Math.PI/4;let d=0;while(d<70&&free(e.x+Math.cos(a)*d,e.z+Math.sin(a)*d,.5))d+=1;if(d>bd){bd=d;best=a}}return best}
-function start(){st='play';cy=openYaw(me);gui.classList.add('on');netSync()}
+function adultOk(){try{if(localStorage.getItem('nc.18')==='1')return true}catch(_){}if(!confirm('NEON CITY is for adults (18+). It shows bars, nightlife and alcohol.\n\nAre you 18 or older?'))return false;try{localStorage.setItem('nc.18','1')}catch(_){}return true}
+function start(){if(!adultOk())return;st='play';cy=openYaw(me);gui.classList.add('on');netSync()}
 function wall(e){B.forEach(b=>{const nx=cl(e.x,b.x,b.x+b.w),nz=cl(e.z,b.z,b.z+b.d);let dx=e.x-nx,dz=e.z-nz,d=Math.hypot(dx,dz);if(d<.5){if(d<.001){dx=1;dz=0;d=1}e.x+=dx/d*(.5-d);e.z+=dz/d*(.5-d)}});e.x=cl(e.x,.5,W-.5);e.z=cl(e.z,.5,H-.5)}
 function step(e,dt){const i=e.in;let ix=i.ix,iz=i.iz;const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m}
 const sp=m>.05?(i.sp?e.max:(e.walk||4.2)):0,k=Math.min(1,dt*10);e.vx+=(ix*sp-e.vx)*k;e.vz+=(iz*sp-e.vz)*k;e.x+=e.vx*dt;e.z+=e.vz*dt;e.spd=Math.hypot(e.vx,e.vz);
