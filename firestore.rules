@@ -1,0 +1,60 @@
+rules_version = '2';
+// Security rules for the "Talk with me" chat.
+// Paste this into Firebase console > Firestore Database > Rules,
+// and replace OWNER_EMAIL_HERE with the email address you sign up with.
+// (Keep your real address out of this public file; the console copy is private.)
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner() {
+      return signedIn()
+        && request.auth.token.email == 'OWNER_EMAIL_HERE'
+        && request.auth.token.email_verified == true;
+    }
+    function mine(vid) { return signedIn() && request.auth.uid == vid; }
+    function blocked(vid) {
+      return get(/databases/$(db)/documents/conversations/$(vid)).data.get('blocked', false);
+    }
+
+    // The page reads this to find out whether the signed-in user is the owner.
+    match /owner/check { allow read: if isOwner(); }
+
+    // "Victor is online" indicator: anyone can see it, only the owner sets it.
+    match /status/owner {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // One conversation per registered visitor, keyed by their user id.
+    match /conversations/{vid} {
+      allow read: if mine(vid) || isOwner();
+      allow create: if mine(vid) && request.resource.data.get('blocked', false) == false;
+      allow update: if isOwner()
+        || (mine(vid) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['blocked']));
+      allow delete: if isOwner();
+
+      match /messages/{mid} {
+        allow read: if mine(vid) || isOwner();
+        allow create: if (isOwner() || (mine(vid) && !blocked(vid)))
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000;
+        allow delete: if isOwner();
+      }
+    }
+
+    // Call set-up (WebRTC signalling). Audio and video go directly between the browsers.
+    match /calls/{cid} {
+      allow read: if isOwner() || (signedIn() && resource.data.vid == request.auth.uid);
+      allow create: if isOwner()
+        || (mine(request.resource.data.vid) && request.resource.data.caller == 'v' && !blocked(request.resource.data.vid));
+      allow update: if isOwner()
+        || (signedIn() && resource.data.vid == request.auth.uid && request.resource.data.vid == resource.data.vid);
+      match /{side}/{x} {
+        allow read, create: if isOwner()
+          || (signedIn() && get(/databases/$(db)/documents/calls/$(cid)).data.vid == request.auth.uid);
+      }
+    }
+  }
+}

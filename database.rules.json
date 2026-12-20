@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "world": {
+      "p": {
+        ".read": true,
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['n', 'x', 'z', 't']) && newData.child('n').isString() && newData.child('n').val().length > 0 && newData.child('n').val().length <= 24 && newData.child('x').isNumber() && newData.child('z').isNumber() && newData.child('t').val() <= now && ((newData.child('o').val() !== true && !newData.child('n').val().toLowerCase().contains('victor')) || (newData.child('o').val() === true && auth.token.email === 'OWNER_EMAIL_HERE' && auth.token.email_verified === true))"
+        }
+      },
+      "chat": {
+        ".read": true,
+        ".indexOn": ["t"],
+        ".write": "auth != null && auth.token.email === 'OWNER_EMAIL_HERE' && auth.token.email_verified === true",
+        "$id": {
+          ".write": "auth != null && !data.exists() && newData.child('u').val() === auth.uid",
+          ".validate": "newData.hasChildren(['u', 'n', 'm', 't']) && newData.child('m').isString() && newData.child('m').val().length > 0 && newData.child('m').val().length <= 140 && newData.child('n').isString() && newData.child('n').val().length <= 24 && newData.child('t').val() === now && (newData.child('o').val() !== true || (auth.token.email === 'OWNER_EMAIL_HERE' && auth.token.email_verified === true))"
+        }
+      }
+    }
+  }
+}
