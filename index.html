@@ -2058,7 +2058,7 @@ g.userData={mixer:mx,acts,w,ring,k,m};sc.add(g);return g}
 // the hip bob is stored relative to the rest pose: make absolute clips once per body
 const PCL={};function pplClips(k,m,CL){if(PCL[k])return PCL[k];const p=m.getObjectByName('pelvis');if(!p||!CL)return[];
 return PCL[k]=CL.map(c=>{const n=c.clone();n.tracks.forEach(t=>{if(t.name==='pelvis.position'){t.values=t.values.slice();for(let i=0;i<t.values.length;i+=3){t.values[i]+=p.position.x;t.values[i+1]+=p.position.y;t.values[i+2]+=p.position.z}}});return n})}
-function animAny(g,spd,y,dt){const u=g.userData;if(u.pend){g.position.y=y;return}if(!u.mixer)return anim(g,spd,y,dt);
+function animAny(g,spd,y,dt){const u=g.userData;if(u.pend||u.rag){g.position.y=y;return}if(!u.mixer)return anim(g,spd,y,dt);
 if(u.dance){const k=Math.min(1,dt*3);for(const n in u.acts){u.w[n]+=((n===u.want?1:0)-u.w[n])*k;u.acts[n].setEffectiveWeight(u.w[n])}u.mixer.update(dt);g.position.y=y;return}
 if(u.pose&&u.pose.indexOf('dance')===0&&!u.acts[u.pose])addDance(u);
 const P=u.pose&&u.acts[u.pose]?u.pose:null,t=P?{[P]:1}:{idle:spd<.4?1:0,walk:spd>=.4&&spd<3?1:0,run:spd>=3?1:0},k=Math.min(1,dt*8);
@@ -2259,9 +2259,9 @@ const p=txAt(TX.s),k=1-Math.exp(-dt*6),ox=TX.x,oz=TX.z;TX.x+=(p[0]-TX.x)*k;TX.z+
 if(mx*mx+mz*mz>1e-6){const ny=TX.yaw+na(Math.atan2(mz,mx)-TX.yaw)*Math.min(1,dt*9);TX.yr=na(ny-TX.yaw)/Math.max(dt,1e-3);TX.yaw=ny}else TX.yr*=.8;
 TX.lean+=(cl(TX.yr*TX.v*.03,-.35,.35)-TX.lean)*Math.min(1,dt*5);
 if(rem<.05&&Math.hypot(p[0]-TX.x,p[1]-TX.z)<.2)txArrive();else if(TX.st==='leaving'&&(TX.wait+=dt)>14)txArrive()}
-if(TX.st==='off')return;
-const fx=Math.cos(TX.yaw),fz=Math.sin(TX.yaw);drv.x=TX.x-fx*.04;drv.z=TX.z-fz*.04;drv.yaw=TX.yaw;drv.lean=TX.lean;drv.spd=0;
-if(me.ride){me.x=TX.x-fx*.6;me.z=TX.z-fz*.6;me.yaw=TX.yaw;me.lean=TX.lean;me.spd=TX.v;me.y=0;cy+=na(TX.yaw-cy)*Math.min(1,dt*1.2)}
+txSusp(dt);phyBike(now);if(TX.st==='off')return;
+const fx=Math.cos(TX.yaw),fz=Math.sin(TX.yaw);drv.y=Math.max(0,TX.sy);drv.x=TX.x-fx*.04;drv.z=TX.z-fz*.04;drv.yaw=TX.yaw;drv.lean=TX.lean;drv.spd=0;
+if(me.ride){me.x=TX.x-fx*.6;me.z=TX.z-fz*.6;me.yaw=TX.yaw;me.lean=TX.lean;me.spd=TX.v;me.y=Math.max(0,TX.sy);cy+=na(TX.yaw-cy)*Math.min(1,dt*1.2)}
 txSound(dt)}
 const TXS={o:null,g:null};
 function txSound(dt){const d=Math.hypot(me.x-TX.x,me.z-TX.z),want=st==='play'&&onScr&&TX.st!=='off'&&d<45;
@@ -2269,7 +2269,7 @@ if(!want){if(TXS.g){TXS.g.gain.value*=.8;if(TXS.g.gain.value<.001){try{TXS.o.sto
 let ac;try{ac=getAC()}catch(_){return}if(!ac)return;
 if(!TXS.g){TXS.o=ac.createOscillator();TXS.o.type='sawtooth';const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;TXS.g=ac.createGain();TXS.g.gain.value=0;TXS.o.connect(f);f.connect(TXS.g);TXS.g.connect(ac.destination);TXS.o.start()}
 TXS.o.frequency.value=38+TX.v*5.5+Math.sin(NOW()*30)*2;const tv=(me.ride?.05:.05*Math.max(0,1-d/45))*(.45+TX.v/11.5*.55);TXS.g.gain.value+=(tv-TXS.g.gain.value)*Math.min(1,dt*4)}
-function txDraw(dt){const g=BIKE.g;if(TX.st==='off'){g.visible=false;return}g.visible=true;g.position.set(TX.x,0,TX.z);g.rotation.y=-TX.yaw;g.rotation.x=TX.lean;BIKE.W.forEach(w=>{w.rotation.z-=TX.v*dt/.24})}
+function txDraw(dt){const g=BIKE.g;if(TX.st==='off'){g.visible=false;return}g.visible=true;g.position.set(TX.x,TX.sy||0,TX.z);g.rotation.y=-TX.yaw;g.rotation.x=TX.lean;g.rotation.z=TX.pitch||0;BIKE.W.forEach(w=>{w.rotation.z-=TX.v*dt/.24})}
 /* ---------- TREE CORNER: bartenders, regulars and your cocktail ---------- */
 function addTC(id,n,col,x,z,hy,lines,ex){const e=mk(id,n,col,'fixed');e.x=x;e.z=z;e.hy=hy;e.yaw=hy;e.lines=lines;Object.assign(e,ex||{});ents.push(e);return e}
 const may=addTC('tc1','May',0xff3ab8,TC.BX,TC.BZ+1.65,Math.PI/2,['Sawasdee ka! Happy hour, two for one!','Pattaya Sunset is my special ka. Very strong!','Sit down at the bar, I make you something nice.','This tree is more than one hundred years old ka.']);
@@ -2412,17 +2412,18 @@ if(t>4.8){me.pose=null;me.ko=0;S6.php=0;S6.paid=0;S6.bar=-1;S6.g=null;s6CallOff(
 /* ---- every frame ---- */
 function s6Fight(e,now){e.mode='fight';e.atk=now+.6;e.hp=e.hp||3;if(S6.st!=='fight'){S6.st='fight';S6.php=6;toast('\uD83E\uDD4A Security caught you! Fight back with \uD83D\uDC4A (Q), or pay the mamasan.')}}
 function myPunch(){const now=NOW();if(st!=='play'||me.ko||me.seat||me.ride||now<(S6.pc||0))return;S6.pc=now+.45;me.pose='punch';S6.pp=now+.4;
-let t=null,bd=1.8;guards.forEach(g=>{if(g.mode==='down')return;const d=Math.hypot(g.x-me.x,g.z-me.z);if(d<bd){bd=d;t=g}});if(!t){sfx('nope');return}
-const a=Math.atan2(t.z-me.z,t.x-me.x);me.yaw=a;t.hp=(t.hp||3)-1;sfx('punch');t.stun=now+.7;t.pose=null;t.x+=Math.cos(a)*.4;t.z+=Math.sin(a)*.4;wall(t);
-if(t.hp<=0){t.mode='down';t.upT=now+12;t.pose='ko';say(t,'\uD83D\uDCAB\uD83D\uDCAB',3);say(me,'Down you go!',2)}else{say(t,['Oof!','Hey!','Ow! \uD83D\uDE20'][t.hp%3],1.2);if(t.mode!=='fight'){if(S6.st!=='fight'&&S6.st!=='beat'){if(S6.st==='idle'){say(t,'You want fight?! \uD83D\uDE20',2.5);guards.forEach(g=>{if(g!==t&&g.mode!=='down'){g.mode='chase';g.max=7.7}})}S6.chT=now}s6Fight(t,now)}}}
+let t=null,bd=1.8;guards.forEach(g=>{if(g.mode==='down')return;const d=Math.hypot(g.x-me.x,g.z-me.z);if(d<bd){bd=d;t=g}});if(!t){if(propHit(me.x,me.z,Math.cos(me.yaw),Math.sin(me.yaw),1.5,4.5))sfx('punch');else sfx('nope');return}
+const a=Math.atan2(t.z-me.z,t.x-me.x);me.yaw=a;t.hp=(t.hp||3)-1;sfx('punch');t.stun=now+.7;t.pose=null;if(PHY.ok){t.kb={x:Math.cos(a)*4.5,z:Math.sin(a)*4.5};propHit(t.x,t.z,Math.cos(a),Math.sin(a),1.2,2.5)}else{t.x+=Math.cos(a)*.4;t.z+=Math.sin(a)*.4;wall(t)}
+if(t.hp<=0){t.mode='down';t.upT=now+12;t.pose='ko';ragStart(t,Math.cos(a),Math.sin(a),4.2);say(t,'\uD83D\uDCAB\uD83D\uDCAB',3);say(me,'Down you go!',2)}else{say(t,['Oof!','Hey!','Ow! \uD83D\uDE20'][t.hp%3],1.2);if(t.mode!=='fight'){if(S6.st!=='fight'&&S6.st!=='beat'){if(S6.st==='idle'){say(t,'You want fight?! \uD83D\uDE20',2.5);guards.forEach(g=>{if(g!==t&&g.mode!=='down'){g.mode='chase';g.max=7.7}})}S6.chT=now}s6Fight(t,now)}}}
 function s6Ent(e,dt,now){if(e.talk>0)e.talk-=dt;const dme=Math.hypot(me.x-e.x,me.z-e.z);
 const face=(y,k)=>{e.yaw+=na(y-e.yaw)*Math.min(1,dt*(k||4))};
-if(e.mode==='down'){e.spd=0;e.vx=e.vz=0;e.in.ix=e.in.iz=0;e.pose='ko';if(now>e.upT){e.pose=null;e.hp=3;e.mode='back';say(e,'Ow\u2026 my head\u2026',3)}return}
+if(e.mode!=='down'&&PHY.rags.length)ragStop(e,false);
+if(e.mode==='down'){e.spd=0;e.vx=e.vz=0;e.in.ix=e.in.iz=0;e.pose='ko';if(now>e.upT){ragStop(e,true);e.pose=null;e.hp=3;e.mode='back';say(e,'Ow\u2026 my head\u2026',3)}return}
 if(e.mode==='fight'){const dx=me.x-e.x,dz=me.z-e.z,d=Math.hypot(dx,dz)||1;if(S6.st!=='fight'){e.mode='chase';e.pose=null;return}face(Math.atan2(dz,dx),10);
 if(d>1.2){const r=avoid(e,dx/d,dz/d,dt);e.in.ix=r[0];e.in.iz=r[1];e.in.sp=1;e.max=6;step(e,dt);if(d>5){e.mode='chase';e.pose=null;return}}else{e.in.ix=e.in.iz=0;step(e,dt)}
 if(e.stun>now){e.pose=null;e.hitT=0;return}
 if(now>e.atk){e.atk=now+1.2+Math.random()*.6;e.pose='punch';e.pT=now+.5;e.hitT=now+.28}
-if(e.hitT&&now>e.hitT){e.hitT=0;if(Math.hypot(me.x-e.x,me.z-e.z)<1.5&&!me.ko){S6.php--;sfx('punch');S6.shake=.35;S6.fl=.45;say(me,['Ouch!','Oof!','Hey!'][S6.php%3],.8);if(S6.php<=0){S6.php=0;startBeat(e,now);S6.t0=now-1.85;S6.hit=2;me.pose='ko';return}}}
+if(e.hitT&&now>e.hitT){e.hitT=0;if(Math.hypot(me.x-e.x,me.z-e.z)<1.5&&!me.ko){S6.php--;sfx('punch');if(PHY.ok){const a=Math.atan2(me.z-e.z,me.x-e.x);me.kb={x:Math.cos(a)*3.2,z:Math.sin(a)*3.2}}S6.shake=.35;S6.fl=.45;say(me,['Ouch!','Oof!','Hey!'][S6.php%3],.8);if(S6.php<=0){S6.php=0;startBeat(e,now);S6.t0=now-1.85;S6.hit=2;me.pose='ko';return}}}
 if(e.pT&&now>e.pT){e.pT=0;e.pose=null}return}
 if(e.mode==='sit'){e.spd=0;e.vx=e.vz=0;e.pose=e.cheerT>now?'cheer':e.sp;return}
 if(e.mode==='stand'){e.spd=0;e.vx=e.vz=0;face(dme<7||e.talk>0?Math.atan2(me.z-e.z,me.x-e.x):e.hy);e.pose=e.cheerT>now?'cheer':e.beck&&dme<15&&!me.seat?'beckon':null;return}
@@ -2666,11 +2667,121 @@ if(!show){ginv.innerHTML='';return}
 let h='<span>\uD83D\uDCB0 '+WAL.b.toLocaleString('en-US')+'\u0E3F</span>';if(basket.length)h+='<span>\uD83E\uDDFA '+basket.length+' \u2022 '+bTotal()+'\u0E3F to pay</span>';if(S6.tab>0)h+='<span>\uD83E\uDDFE Tab '+S6.tab.toLocaleString('en-US')+'\u0E3F</span>';if(S6.st==='chase')h+='<span>\uD83D\uDEA8 Security!</span>';if(S6.st==='fight')h+='<span>\uD83E\uDD4A '+'\u2764\uFE0F'.repeat(S6.php)+'</span>';if(boostT>0)h+='<span>\u26A1 Energy boost</span>';if(tipsy>.5)h+='<span>\uD83C\uDF7B Tipsy</span>';
 it.forEach(k=>{h+='<button data-a="use:'+k+'" title="'+(k==='toastie'?'Eat':'Drink')+' '+ITEMS[k].n+(touchUI?'':' ('+KEYN[k]+')')+'" aria-label="'+(k==='toastie'?'Eat':'Drink')+' '+ITEMS[k].n+'">'+ITEMS[k].ic+' \u00D7'+WAL.i[k]+'</button>'});ginv.innerHTML=h}
 function openYaw(e){let best=cy,bd=-1;for(let k=0;k<8;k++){const a=k*Math.PI/4;let d=0;while(d<70&&free(e.x+Math.cos(a)*d,e.z+Math.sin(a)*d,.5))d+=1;if(d>bd){bd=d;best=a}}return best}
-function start(){st='play';cy=openYaw(me);gui.classList.add('on');netSync()}
-function wall(e){B.forEach(b=>{const nx=cl(e.x,b.x,b.x+b.w),nz=cl(e.z,b.z,b.z+b.d);let dx=e.x-nx,dz=e.z-nz,d=Math.hypot(dx,dz);if(d<.5){if(d<.001){dx=1;dz=0;d=1}e.x+=dx/d*(.5-d);e.z+=dz/d*(.5-d)}});e.x=cl(e.x,.5,W-.5);e.z=cl(e.z,.5,H-.5)}
+function start(){st='play';phyLoad();cy=openYaw(me);gui.classList.add('on');netSync()}
+/* ---------- physics: Rapier, loaded in the background (the simple collisions run until it is ready) ---------- */
+const PHY={frame:0,R:null,w:null,kc:null,ok:false,req:false,acc:0,ch:new Map(),props:[],rags:[],bike:null,err:null};
+const G_ST=1,G_CH=2,G_PR=4,G_RG=8,PG=(m,f)=>(m<<16)|f;
+const RAPIER_URL='https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs';
+function phyLoad(){if(PHY.req)return;PHY.req=true;
+import(RAPIER_URL).then(async m=>{const R=m.default||m;await R.init();PHY.R=R;phyBuild()}).catch(e=>{PHY.err=String(e);console.warn('Physics not available, using simple collisions.',e)})}
+const flRect=i=>B[i]===SHOPB?SHOPR:B[i]===BARB?BARR:B[i]===MOOB?MOOR:B[i]===TCB?TCR:B[i].soi?SOIR:B[i].bk?BKR[B[i].bkj]:B[i];
+function phyBuild(){const R=PHY.R,w=PHY.w=new R.World({x:0,y:-22,z:0});w.timestep=1/60;
+const fix=(hx,hy,hz,x,y,z,f)=>w.createCollider(R.ColliderDesc.cuboid(hx,hy,hz).setTranslation(x,y,z).setFriction(f===undefined?.8:f).setCollisionGroups(PG(G_ST,0xffff)));
+fix(W,1,H,W/2,-1,H/2);
+/* pavements and venue floors are 14 cm up, like walkY */
+for(let i=0;i<NB;i++){const b=flRect(i);fix((b.w+3.2)/2,.07,(b.d+3.2)/2,b.x+b.w/2,.07,b.z+b.d/2)}
+/* every obstacle box, as tall as whatever is drawn on it (so you can jump onto tables but not pillars) */
+const rc=new THREE.Raycaster(),dn=new THREE.Vector3(0,-1,0),o3=new THREE.Vector3(),solid=[];rc.far=62;
+sc.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o===sky||o===gStd||o===refl||o===shCatch)return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&(m.transparent||m.depthWrite===false||m.blending===THREE.AdditiveBlending))return;solid.push(o)});
+B.forEach(b=>{let top=0;if(b.w*b.d>400)top=40;else{for(const u of [[.5,.5],[.2,.2],[.8,.8],[.2,.8],[.8,.2]]){rc.set(o3.set(b.x+b.w*u[0],60,b.z+b.d*u[1]),dn);const h=rc.intersectObjects(solid,false)[0];if(h&&h.point.y<40)top=Math.max(top,h.point.y)}if(top<.25)top=2.6}
+b.top=top;fix(b.w/2,top/2,b.d/2,b.x+b.w/2,top/2,b.z+b.d/2,.5)});
+const kc=PHY.kc=w.createCharacterController(.02);kc.enableAutostep(.32,.12,true);kc.enableSnapToGround(.32);kc.setMaxSlopeClimbAngle(50*Math.PI/180);kc.setMinSlopeSlideAngle(60*Math.PI/180);kc.setApplyImpulsesToDynamicBodies(true);kc.setCharacterMass(70);
+const bk=PHY.bike=w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased().setTranslation(0,-50,0));PHY.bc=w.createCollider(R.ColliderDesc.cuboid(.95,.5,.32).setTranslation(0,.55,0).setCollisionGroups(PG(G_ST,G_PR|G_RG)),bk);PHY.pc=new Map();
+phyProps();PHY.ok=true;ents.forEach(e=>{e.phx=undefined})}
+/* characters: capsules moved by the character controller (they slide along walls, step up kerbs, land on things) */
+const CAP_H=.55,CAP_R=.28,CAP_C=CAP_H+CAP_R+.02;
+function phyChar(e){let c=PHY.ch.get(e);if(c)return c;const R=PHY.R;
+c={col:PHY.w.createCollider(R.ColliderDesc.capsule(CAP_H,CAP_R).setTranslation(e.x,walkY(e.x,e.z)+CAP_C,e.z).setFriction(0).setCollisionGroups(PG(G_CH,G_PR)))};PHY.ch.set(e,c);return c}
+function phyMove(e,dt,dx,dz){const R=PHY.R,c=phyChar(e);
+c.f=PHY.frame;c.pk=false;const moved=e.phx===undefined||Math.abs(e.phx-e.x)>.001||Math.abs(e.phz-e.z)>.001,fy=moved?walkY(e.x,e.z)+(e.y||0):e.phyY;
+if(e.kb){const f=Math.max(0,1-Math.hypot(e.kb.x,e.kb.z)/3);dx*=f;dz*=f;dx+=e.kb.x*dt;dz+=e.kb.z*dt;const k=Math.exp(-dt*5);e.kb.x*=k;e.kb.z*=k;if(Math.hypot(e.kb.x,e.kb.z)<.25)e.kb=null}
+if(e===me)for(const o of ents){if(o===me||o.seat||o.taxi||o.kind==='fixed'||o.dancer||o.mode==='down')continue;const ox=e.x-o.x,oz=e.z-o.z,d=Math.hypot(ox,oz);if(d<.62&&d>.001){const p=(.62-d)*.5;dx+=ox/d*p;dz+=oz/d*p}}
+e.vy=(e.vy||0)-22*dt;const dy=e.vy*dt;
+c.col.setTranslation({x:e.x,y:fy+CAP_C,z:e.z});
+PHY.kc.computeColliderMovement(c.col,{x:dx,y:dy,z:dz},R.QueryFilterFlags.EXCLUDE_SENSORS,PG(G_CH,e===me?G_ST|G_PR:G_ST));
+const m=PHY.kc.computedMovement(),gr=PHY.kc.computedGrounded();let ny=fy+m.y;
+e.x=cl(e.x+m.x,.5,W-.5);e.z=cl(e.z+m.z,.5,H-.5);if(ny<0)ny=0;
+if((gr||ny<=0)&&e.vy<0)e.vy=0;if(dy>0&&m.y<dy*.5)e.vy=Math.min(e.vy,0);
+c.col.setTranslation({x:e.x,y:ny+CAP_C,z:e.z});
+const wy=walkY(e.x,e.z);e.phyY=ny;e.phx=e.x;e.phz=e.z;e.gr=gr||ny<=wy+.01;e.y=Math.max(0,ny-wy);
+const want=Math.hypot(dx,dz),got=Math.hypot(m.x,m.z);e.spd=Math.min(e.spd,got/Math.max(dt,1e-3));
+/* a person wedged in a gap the capsule cannot pass slips through the old way for a moment */
+if(e!==me){if(want>.002&&got<want*.15)e.stuckT=(e.stuckT||0)+dt;else e.stuckT=0;if(e.stuckT>.6){e.stuckT=0;e.nophy=NOW()+1.2}}}
+const onGround=e=>PHY.ok&&e.gr!==undefined?e.gr:!(e.y>0);
+function phyTick(dt){if(!PHY.ok)return;PHY.acc=Math.min(PHY.acc+dt,3/60);let n=0;while(PHY.acc>=1/60&&n<3){PHY.w.step();PHY.acc-=1/60;n++}
+propSync();ragSync();
+for(const [e,c] of PHY.ch)if(c.f!==PHY.frame&&!c.pk){c.col.setTranslation({x:e.x,y:-50,z:e.z});c.pk=true;e.phx=undefined}PHY.frame++}
+/* ---------- knockable street props ---------- */
+const PRT={
+stool:{n:'plastic stool',geo:()=>new THREE.CylinderGeometry(.16,.2,.44,14),sh:R=>R.ColliderDesc.cylinder(.22,.18),c:[0xd8282c,0x2a6ad8,0xe8c020],rough:.55,d:.35,y:.22},
+bin:{n:'bin',geo:()=>new THREE.CylinderGeometry(.27,.24,.86,16),sh:R=>R.ColliderDesc.cylinder(.43,.26),c:[0x2a7a3a,0x2a4a8a],rough:.6,d:.25,y:.43},
+cone:{n:'traffic cone',geo:()=>new THREE.ConeGeometry(.2,.56,14),sh:R=>R.ColliderDesc.cone(.28,.2),c:[0xff6a10],rough:.5,d:.5,y:.28},
+bucket:{n:'cocktail bucket',geo:()=>new THREE.CylinderGeometry(.13,.11,.2,12),sh:R=>R.ColliderDesc.cylinder(.1,.12),c:[0x30c8e8,0xff4aa8,0xffd23a],rough:.35,d:.4,y:.1},
+bottle:{n:'beer bottle',geo:()=>new THREE.CylinderGeometry(.033,.036,.24,8),sh:R=>R.ColliderDesc.cylinder(.12,.035),c:[0x2a6a22,0x5a3010],rough:.15,d:1.4,y:.12}};
+const PRM={};
+function propSpots(){const S=[],far=(x,z,r)=>{if(!free(x,z,.35))return false;for(const s of S)if(Math.hypot(s[1]-x,s[2]-z)<r)return false;
+for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA))if(Math.hypot(a.x-x,a.z-z)<1.6)return false;for(const e of ents)if(e.kind==='fixed'&&Math.hypot(e.x-x,e.z-z)<1.2)return false;return true};
+const add=(t,x,z,r)=>{if(far(x,z,r||1.1))S.push([t,x,z])};
+/* bins and cones on the pavement corners of every block */
+B.slice(0,NB).forEach((b,i)=>{const f=flRect(i);if(f!==b)return;const pts=[[b.x-.9,b.z-.9],[b.x+b.w+.9,b.z-.9],[b.x-.9,b.z+b.d+.9],[b.x+b.w+.9,b.z+b.d+.9]];pts.forEach((p,j)=>{if((i+j)%3===0)add('bin',p[0],p[1]);else if((i+j)%3===1)add('cone',p[0],p[1])})});
+/* Walking Street: cones and bottles */
+for(let k=-3;k<=3;k++){add(k%2?'cone':'bin',EGG.walk.x+k*6,EGG.walk.z+5.2);add('bottle',EGG.walk.x+k*5+2,EGG.walk.z-4.6,.6)}
+/* Soi Buakhao: plastic stools, buckets and bottles along the lane */
+for(let x=BKR[0].x+3;x<BKR[1].x+BKR[1].w-3;x+=4.2){add('stool',x,KZC-KLH+.7,.9);add('stool',x+1.6,KZC+KLH-.7,.9);if(Math.round(x)%3===0)add('bucket',x+.8,KZC-KLH+1.1,.6);else add('bottle',x+.4,KZC+KLH-1.2,.6)}
+/* Soi 6: bins and bottles at the lane edges */
+for(let x=SX0+2.5;x<SX1-2;x+=5){add('bottle',x,SZC-SLN+.5,.6);add(Math.round(x)%2?'bin':'stool',x+2,SZC+SLN-.5)}
+/* outside the 24/7 MART */
+add('bin',SHOPB.x+3,SHOPB.z+SHOPB.d+1.2);add('bin',SHOPB.x+SHOPB.w-3,SHOPB.z+SHOPB.d+1.2);
+return S}
+function phyProps(){const R=PHY.R,w=PHY.w;propSpots().forEach(([t,x,z],i)=>{const P=PRT[t];
+if(!PRM[t])PRM[t]={g:P.geo(),m:P.c.map(c=>new THREE.MeshStandardMaterial({color:LC(c),roughness:P.rough,metalness:t==='bottle'?.1:0}))};
+const mesh=new THREE.Mesh(PRM[t].g,PRM[t].m[i%P.c.length]);mesh.castShadow=true;mesh.receiveShadow=true;const y=walkY(x,z)+P.y;mesh.position.set(x,y,z);sc.add(mesh);
+const b=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(x,y,z).setLinearDamping(.15).setAngularDamping(.35).setCanSleep(true).setSleeping(true).setCcdEnabled(t==='bottle'));
+const pcol=w.createCollider(P.sh(R).setDensity(P.d*1000).setFriction(.7).setRestitution(t==='bottle'?.25:.15).setCollisionGroups(PG(G_PR,G_ST|G_CH|G_PR|G_RG)),b);b.sleep();
+const pr={t,b,mesh,hx:x,hy:y,hz:z,moved:false};PHY.props.push(pr);PHY.pc.set(pcol.handle,pr)})}
+const PQ=new THREE.Quaternion();
+function propSync(){for(const p of PHY.props){const b=p.b;if(b.isSleeping()&&!p.moved)continue;const t=b.translation(),r=b.rotation();
+p.mesh.position.set(t.x,t.y,t.z);p.mesh.quaternion.set(r.x,r.y,r.z,r.w);if(!p.moved&&Math.abs(t.x-p.hx)+Math.abs(t.z-p.hz)+Math.abs(t.y-p.hy)>.06)p.moved=true;
+if(t.y<-5||(p.moved&&Math.hypot(t.x-me.x,t.z-me.z)>55&&Math.hypot(t.x-p.hx,t.z-p.hz)>.3)){b.setTranslation({x:p.hx,y:p.hy,z:p.hz},false);b.setRotation({x:0,y:0,z:0,w:1},false);b.setLinvel({x:0,y:0,z:0},false);b.setAngvel({x:0,y:0,z:0},false);b.sleep();p.mesh.position.set(p.hx,p.hy,p.hz);p.mesh.quaternion.identity();p.moved=false}}}
+/* a punch or a kick sends nearby props flying */
+function propHit(x,z,ax,az,r,f){let hit=0;if(!PHY.ok)return 0;for(const p of PHY.props){const t=p.b.translation(),dx=t.x-x,dz=t.z-z,d=Math.hypot(dx,dz);if(d>r)continue;if(dx*ax+dz*az<-.2*d)continue;
+const m=p.b.mass(),k=f*m*(1-d/r*.5);p.b.applyImpulse({x:(ax*.8+dx/(d||1)*.2)*k,y:k*.35,z:(az*.8+dz/(d||1)*.2)*k},true);p.b.applyTorqueImpulse({x:(Math.random()-.5)*m*.3,y:(Math.random()-.5)*m*.3,z:(Math.random()-.5)*m*.3},true);hit++}return hit}
+/* ---------- ragdolls for knocked-out fighters ---------- */
+const RGB=[['pelvis',null,.15,'spine_02'],['spine_03','pelvis',.15,'neck_01'],['head','spine_03',.11,null],['upperarm_l','spine_03',.055,'lowerarm_l'],['lowerarm_l','upperarm_l',.045,'hand_l'],['upperarm_r','spine_03',.055,'lowerarm_r'],['lowerarm_r','upperarm_r',.045,'hand_r'],['thigh_l','pelvis',.075,'calf_l'],['calf_l','thigh_l',.06,'foot_l'],['thigh_r','pelvis',.075,'calf_r'],['calf_r','thigh_r',.06,'foot_r']];
+const RV=new THREE.Vector3(),RV2=new THREE.Vector3(),RQ=new THREE.Quaternion(),RQ2=new THREE.Quaternion(),UPY=new THREE.Vector3(0,1,0);
+function ragStart(e,ax,az,f){if(!PHY.ok)return false;const g=meshes.get(e.id);if(!g||!g.userData.m)return false;const c0=PHY.ch.get(e);if(c0){c0.col.setTranslation({x:e.x,y:-50,z:e.z});c0.pk=true}e.kb=null;const R=PHY.R,w=PHY.w,m=g.userData.m;g.updateMatrixWorld(true);
+const parts=[],by={};for(const [n,pn,r,en] of RGB){const bone=m.getObjectByName(n);if(!bone)return false;const p0=bone.getWorldPosition(new THREE.Vector3()),q0=bone.getWorldQuaternion(new THREE.Quaternion());
+let p1;if(en){const eb=m.getObjectByName(en);if(!eb)return false;p1=eb.getWorldPosition(new THREE.Vector3())}else p1=p0.clone().add(RV.set(0,.22,0));
+const dir=RV2.copy(p1).sub(p0),L=Math.max(dir.length(),r*2+.02);dir.normalize();const c=p0.clone().addScaledVector(dir,L/2),bq=new THREE.Quaternion().setFromUnitVectors(UPY,dir);
+const b=w.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(c.x,c.y,c.z).setRotation({x:bq.x,y:bq.y,z:bq.z,w:bq.w}).setLinearDamping(.4).setAngularDamping(1.6).setCcdEnabled(true));
+w.createCollider(R.ColliderDesc.capsule(Math.max(.01,L/2-r),r).setDensity(980).setFriction(.9).setRestitution(.05).setCollisionGroups(PG(G_RG,G_ST|G_PR)),b);
+const iq=bq.clone().invert(),part={n,bone,b,qo:iq.clone().multiply(q0),po:p0.clone().sub(c).applyQuaternion(iq),root:!pn};parts.push(part);by[n]={b,c,iq};
+if(pn){const P=by[pn],a1=p0.clone().sub(P.c).applyQuaternion(P.iq),a2=p0.clone().sub(c).applyQuaternion(iq);w.createImpulseJoint(R.JointData.spherical({x:a1.x,y:a1.y,z:a1.z},{x:a2.x,y:a2.y,z:a2.z}),P.b,b,true)}
+const v=f*(n==='head'||n==='spine_03'?1.25:n==='pelvis'?.9:.8);b.setLinvel({x:ax*v,y:1.4+Math.random()*.6,z:az*v},true);b.setAngvel({x:(Math.random()-.5)*3,y:(Math.random()-.5)*2,z:(Math.random()-.5)*3},true)}
+const rg={e,g,parts};g.userData.rag=rg;PHY.rags.push(rg);return true}
+function ragSync(){for(const rg of PHY.rags){rg.g.updateMatrixWorld(true);for(const p of rg.parts){const t=p.b.translation(),r=p.b.rotation();RQ.set(r.x,r.y,r.z,r.w);
+const wq=RQ2.copy(RQ).multiply(p.qo),par=p.bone.parent;par.updateWorldMatrix(true,false);
+if(p.root){RV.copy(p.po).applyQuaternion(RQ).add(RV2.set(t.x,t.y,t.z));p.bone.position.copy(par.worldToLocal(RV))}
+p.bone.quaternion.copy(par.getWorldQuaternion(RQ).invert().multiply(wq));p.bone.updateMatrixWorld(true)}}}
+function ragStop(e,fromBody){const g=meshes.get(e.id),rg=g&&g.userData.rag;if(!rg)return;const t=rg.parts[0].b.translation();
+for(const p of rg.parts)PHY.w.removeRigidBody(p.b);PHY.rags.splice(PHY.rags.indexOf(rg),1);g.userData.rag=null;
+e.phx=undefined;if(fromBody){e.x=cl(t.x,.5,W-.5);e.z=cl(t.z,.5,H-.5);e.y=0;wall(e)}}
+/* ---------- motorbike taxi: a solid bike that knocks things over, with suspension and pitch ---------- */
+const BQ=new THREE.Quaternion();
+function txSusp(dt){const a=(TX.v-(TX.pv||0))/Math.max(dt,1e-3);TX.pv=TX.v;TX.pitch=(TX.pitch||0)+(cl(a*.012,-.07,.05)-(TX.pitch||0))*Math.min(1,dt*6);
+TX.sv=(TX.sv||0)+(-(TX.sy||0)*260-TX.sv*14)*dt;if(TX.v>2&&Math.random()<dt*TX.v*.35)TX.sv+=(Math.random()-.5)*.25;TX.sy=cl((TX.sy||0)+TX.sv*dt,-.06,.08)}
+function phyBike(now){if(!PHY.ok)return;const b=PHY.bike;if(TX.st==='off'){b.setNextKinematicTranslation({x:0,y:-50,z:0});return}
+BQ.setFromAxisAngle(UPY,-TX.yaw);b.setNextKinematicTranslation({x:TX.x,y:0,z:TX.z});b.setNextKinematicRotation({x:BQ.x,y:BQ.y,z:BQ.z,w:BQ.w});
+if(TX.v>1.2){const fx=Math.cos(TX.yaw),fz=Math.sin(TX.yaw),hit=[];PHY.w.contactPairsWith(PHY.bc,c2=>{const p=PHY.pc.get(c2.handle);if(p)PHY.w.contactPair(PHY.bc,c2,m=>{if(m.numContacts()>0)hit.push(p)})});
+for(const p of PHY.props){if(hit.includes(p)&&!(p.bt>now)){p.bt=now+1.2;TX.v*=.85;TX.bumps=(TX.bumps||0)+1;TX.sv=(TX.sv||0)+.9+Math.random()*.5;continue}const t=p.b.translation(),rx=t.x-TX.x,rz=t.z-TX.z,f=rx*fx+rz*fz;
+if(f>-.9&&f<1.3&&Math.abs(-rx*fz+rz*fx)<.55&&t.y<.6&&!(p.bt>now)){p.bt=now+1.2;TX.v*=.85;TX.bumps=(TX.bumps||0)+1;TX.sv=(TX.sv||0)+.9+Math.random()*.5;p.b.wakeUp();p.b.applyImpulse({x:fx*TX.v*p.b.mass()*.6,y:p.b.mass()*1.2,z:fz*TX.v*p.b.mass()*.6},true)}}}}
+
+function wall(e){const fy=PHY.ok?walkY(e.x,e.z)+(e.y||0)+.05:-1;B.forEach(b=>{if(b.top!==undefined&&b.top<=fy)return;const nx=cl(e.x,b.x,b.x+b.w),nz=cl(e.z,b.z,b.z+b.d);let dx=e.x-nx,dz=e.z-nz,d=Math.hypot(dx,dz);if(d<.5){if(d<.001){dx=1;dz=0;d=1}e.x+=dx/d*(.5-d);e.z+=dz/d*(.5-d)}});e.x=cl(e.x,.5,W-.5);e.z=cl(e.z,.5,H-.5)}
 function step(e,dt){const i=e.in;let ix=i.ix,iz=i.iz;const m=Math.hypot(ix,iz);if(m>1){ix/=m;iz/=m}
-const sp=m>.05?(i.sp?e.max:(e.walk||4.2)):0,k=Math.min(1,dt*10);e.vx+=(ix*sp-e.vx)*k;e.vz+=(iz*sp-e.vz)*k;e.x+=e.vx*dt;e.z+=e.vz*dt;e.spd=Math.hypot(e.vx,e.vz);
+const sp=m>.05?(i.sp?e.max:(e.walk||4.2)):0,k=Math.min(1,dt*10);e.vx+=(ix*sp-e.vx)*k;e.vz+=(iz*sp-e.vz)*k;e.spd=Math.hypot(e.vx,e.vz);
 if(e.spd>.3)e.yaw+=na(Math.atan2(e.vz,e.vx)-e.yaw)*Math.min(1,dt*12);
+if(PHY.ok&&(e===me||!(e.nophy>NOW())&&Math.abs(e.x-me.x)+Math.abs(e.z-me.z)<55)){if(i.j&&onGround(e)){e.vy=e.jv||7;i.j=0}phyMove(e,dt,e.vx*dt,e.vz*dt);return}
+e.x+=e.vx*dt;e.z+=e.vz*dt;
 if(i.j&&e.y<=0){e.vy=e.jv||7;i.j=0}e.vy-=22*dt;e.y=Math.max(0,e.y+e.vy*dt);if(e.y===0&&e.vy<0)e.vy=0;wall(e)}
 function avoid(e,dx,dz,dt){if(e.rt>0){e.rt-=dt;return[e.rx,e.rz]}
 const fx=e.x+dx*2.4,fz=e.z+dz*2.4;let ox=dx,oz=dz;
@@ -2692,14 +2803,14 @@ if(e.kind==='fixed'){const d=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((d<6&&!e.st
 if(e.talk>0){e.talk-=dt;e.in.ix=e.in.iz=0;step(e,dt);e.yaw+=na(Math.atan2(me.z-e.z,me.x-e.x)-e.yaw)*Math.min(1,dt*6);return}
 if(e.kind==='shopper'){shopWalk(e,dt);step(e,dt);return}
 if(e.fol){const dx=me.x-e.x,dz=me.z-e.z,d=Math.hypot(dx,dz);if(d>60){e.x=me.x-Math.cos(me.yaw)*2;e.z=me.z-Math.sin(me.yaw)*2;wall(e)}
-if(d>2.8){const r=avoid(e,dx/d,dz/d,dt);e.in.ix=r[0];e.in.iz=r[1];e.in.sp=1;e.max=d>10?7:d>5?4.6:1.9}else{e.in.ix=e.in.iz=0}if(me.y>.6&&d<9&&e.y===0&&Math.random()<.1)e.in.j=1;step(e,dt);return}
+if(d>2.8){const r=avoid(e,dx/d,dz/d,dt);e.in.ix=r[0];e.in.iz=r[1];e.in.sp=1;e.max=d>10?7:d>5?4.6:1.9}else{e.in.ix=e.in.iz=0}if(me.y>.6&&d<9&&onGround(e)&&Math.random()<.1)e.in.j=1;step(e,dt);return}
 walk(e,dt);step(e,dt)});
 if(st!=='play')return;
 txTick(dt,now);
 if(me.ride||me.seat||me.ko){const m=myInput();jumpReq=false;if(me.seat&&Math.hypot(m.ix,m.iz)>.3)standUp();else{me.in.ix=me.in.iz=0;me.vx=me.vz=0;if(me.seat)me.spd=0}}
 if(!me.ride&&!me.seat&&!me.ko){const m=myInput();me.in.ix=m.ix;me.in.iz=m.iz;me.in.sp=m.sp;if(jumpReq){me.in.j=1;jumpReq=false;
 if(now>reactT){const r=ents.filter(e=>e.kind!=='me'&&Math.hypot(e.x-me.x,e.z-me.z)<3.5);if(r.length){say(r[0],['Whoa!','Nice jump!','Easy there!','Show-off \uD83D\uDE04'][Math.floor(Math.random()*4)],2.5);reactT=now+4}}}
-step(me,dt)}eggCheck();shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);
+step(me,dt)}phyTick(dt);eggCheck();shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);
 if(me.ride||me.ko){near=null;return}if(me.seat){near=me.seat.k==='tc'?TCS:me.seat.k==='soi'?SOIS:me.seat.k==='pool'?SOIP:me.seat.k==='bkc'?BKS:me.seat.k==='bkd'?BKDS:MOO.IA[0];return}
 
 let best=null,bd=3.4;ents.concat([...others.values()]).forEach(e=>{if(e===me)return;const d=Math.hypot(e.x-me.x,e.z-me.z);if(d<bd){bd=d;best=e}});for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA)){const d0=Math.hypot(a.x-me.x,a.z-me.z),d=d0-(a.pr||0);if(d0<a.r&&d<bd){bd=d;best=a}}if(basket.length&&(!best||best.amb)){const c=clerks.find(c=>Math.hypot(c.x-me.x,c.z-me.z)<3.4);if(c)best=c}near=best}
@@ -2712,7 +2823,7 @@ function follow(){const e=near;if(!e||e.kind!=='npc')return;e.fol=!e.fol;e.talk=
 /* ---------- emotes, chat, toasts ---------- */
 const EMO={wave:'\uD83D\uDC4B',dance:'\uD83D\uDC83',heart:'\u2764\uFE0F',laugh:'\uD83D\uDE02',energy:'\u26A1',beer:'\uD83C\uDF7A',water:'\uD83D\uDCA7',food:'\uD83E\uDD6A'};
 let emoSeq=0;
-function emote(k,to){const now=NOW();me.emo=k;me.emoT=now+(k==='dance'?6:3);me.ne={e:k,et:Date.now()+'-'+(++emoSeq),to:to||''};if(k==='wave'&&me.y===0)me.in.j=1;
+function emote(k,to){const now=NOW();me.emo=k;me.emoT=now+(k==='dance'?6:3);me.ne={e:k,et:Date.now()+'-'+(++emoSeq),to:to||''};if(k==='wave'&&onGround(me))me.in.j=1;
 if(k==='dance')ents.forEach(e=>{if(e.npc&&e.kind==='npc'&&Math.hypot(e.x-me.x,e.z-me.z)<7){e.emo='dance';e.emoT=now+6;e.talk=6}});
 if(k==='wave'&&!to&&near&&!near.net&&!near.amb&&!near.ia){say(near,near===noi?'Sawasdee ka! \uD83D\uDE4F':'Hey! \uD83D\uDC4B',3)}sendState(true)}
 const toasts=[];function toast(m){toasts.push({m,t0:0})}
