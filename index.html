@@ -2967,7 +2967,9 @@ const p=txPath(roadPt(TX.x,TX.z,true),TX.dest);TX.P=p.P;TX.S=p.S;TX.s=0;TX.v=0;T
 say(drv,['Hold on tight krub!','Pai! Let\u2019s go!','Two minutes, very fast krub!'][Math.floor(Math.random()*3)],3);sfx('horn')}
 function txArrive(){if(TX.st==='coming'){TX.st='waiting';TX.v=0;TX.wait=0;say(drv,'Sawasdee krub! Hop on!',5);sfx('horn');if(Math.hypot(me.x-TX.x,me.z-TX.z)>12)toast('\uD83D\uDEF5 Chai is waiting for you on the road.');return}
 if(TX.st==='riding'){const D=TX.dest,s=D.ax?Math.sign(D.x-D.line):Math.sign(D.z-D.line);me.ride=false;me.pose=null;me.lean=0;
-if(D.ax){me.x=TX.x+s*1.25;me.z=TX.z}else{me.x=TX.x;me.z=TX.z+s*1.25}wall(me);me.yaw=D.ax?(s>0?0:Math.PI):(s>0?Math.PI/2:-Math.PI/2);cy=me.yaw;
+if(D.ax){me.x=TX.x+s*1.25;me.z=TX.z}else{me.x=TX.x;me.z=TX.z+s*1.25}me.y=me.vy=me.vx=me.vz=me.spd=0;me.phx=undefined;me.kb=null;wall(me);me.yaw=D.ax?(s>0?0:Math.PI):(s>0?Math.PI/2:-Math.PI/2);
+/* the camera keeps looking down the road (no jump); it only swings round if you had it pointing at the bike */
+if(Math.abs(na(cy-TX.yaw))>1.2)cy=TX.yaw;
 WAL.b=Math.max(0,WAL.b-TX.fare);saveW();sfx('cash');say(drv,'Khob khun krub! \uD83D\uDE4F',4);toast('\uD83D\uDEF5 '+D.n+'! You paid Chai '+TX.fare+'\u0E3F.');egg('moto');txLeave();return}
 if(TX.st==='leaving'){TX.st='off';BIKE.g.visible=false;const i=ents.indexOf(drv);if(i>=0)ents.splice(i,1)}}
 function txTick(dt,now){if(TX.st==='off')return;
@@ -3677,7 +3679,7 @@ if(k==='q_song')return b('\uD83C\uDFB8 Request a song \u2022 100\u0E3F');if(k===
 if(k==='q_bd')return b('Hop on the '+(n.v.L.k==='tuk'?'tuk-tuk':'baht bus')+' \u2022 '+n.v.L.fare+'\u0E3F');if(k==='q_off')return b('\uD83D\uDE8F Get off here');if(k==='q_ride')return'<button data-a="talk" style="opacity:.6">\uD83D\uDE8F Riding\u2026 next stop</button>';return''}
 /* ---------- riding ---------- */
 function sync(){const s=me.seat;if(!s||s.k!=='bus')return;const c=s.v.c,co=Math.cos(c.yaw),si=Math.sin(c.yaw);me.x=c.px+s.lx*co-s.lz*si;me.z=c.pz+s.lx*si+s.lz*co;me.yaw=c.yaw+s.ya;me.y=s.y-walkY(me.x,me.z);me.spd=0}
-function up(force){const s=me.seat;if(!s)return;if(s.k!=='bus'){me.seat=null;me.pose=null;return}const c=s.v.c,S=c.atS;if(c.dw>0&&S){me.seat=null;me.pose=null;me.x=S.x;me.z=S.z;me.y=0;me.vy=0;me.phx=undefined;wall(me);return}
+function up(force){const s=me.seat;if(!s)return;if(s.k!=='bus'){me.seat=null;me.pose=null;return}const c=s.v.c,S=c.atS;if(c.dw>0&&S){me.seat=null;me.pose=null;const nx=S.ax?-S.dir:0,nz=S.ax?0:S.dir;me.x=S.x+nx*.9;me.z=S.z+nz*.9;me.y=me.vy=me.vx=me.vz=me.spd=0;me.phx=undefined;wall(me);return}
 if(!force){if(NOWf()>offT){offT=NOWf()+3;toast('\uD83D\uDE8F It only stops at the stops. Wait for the next one!')}return}
 const co=Math.cos(c.yaw),si=Math.sin(c.yaw);me.seat=null;me.pose=null;me.x=c.px-co*3.4;me.z=c.pz-si*3.4;me.y=0;me.vy=0;me.phx=undefined;wall(me)}
 const OFF={ia:'q_off',x:0,z:0,r:99},RIDE={ia:'q_ride',x:0,z:0,r:99};
