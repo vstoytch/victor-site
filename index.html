@@ -1597,7 +1597,7 @@ L.forEach(([d,v],k)=>{const c=v.col,D=DL[k+2];if(v.t==='club'){const h=(Math.flo
 if(Math.abs(px-SOI.cx)<36&&Math.abs(pz-SOI.cz)<26&&!inBar(px,pz,-.5)){let b0=null,b1=null,d0=1e9,d1=1e9;SOI.BARS.forEach(B=>{const d=Math.hypot(B.cx-px,B.Z(3)-pz);if(d<d0){d1=d0;b1=b0;d0=d;b0=B}else if(d<d1){d1=d;b1=B}});
 [b0,b1].forEach((B,k)=>{const c=B.col;DL[k+2].position.set(B.cx,3.05,B.Z(2.6));DL[k+2].color.setRGB(.78+.22*(c>>16&255)/255,.78+.22*(c>>8&255)/255,.78+.22*(c&255)/255);DL[k+2].intensity=gq?.85:0;DL[k+2].distance=9})}
 if(Math.hypot(px-TC.cx,pz-TC.cz)<38&&!inBar(px,pz,-.5)){DL[2].position.set(TC.BX,2.9,TC.BZ);DL[2].color.setRGB(1,.62,.45);DL[2].intensity=gq?1.4:0;DL[2].distance=16;DL[3].position.set(TC.cx-9,5,TC.cz);DL[3].color.setRGB(1,.78,.5);DL[3].intensity=gq?1.4:0;DL[3].distance=18}}}
-function applyQ(){const pr=[1,Math.min(devicePixelRatio||1,1.3),Math.min(devicePixelRatio||1,1.6)][gq]*DRS.f;rd.setPixelRatio(pr);if(comp&&comp.setPixelRatio)comp.setPixelRatio(pr);
+function applyQ(){if(gq===2)setTimeout(()=>{try{loadHD()}catch(_){}},0);const pr=[1,Math.min(devicePixelRatio||1,1.3),Math.min(devicePixelRatio||1,1.6)][gq]*DRS.f;rd.setPixelRatio(pr);if(comp&&comp.setPixelRatio)comp.setPixelRatio(pr);
 useComp=!!comp&&gq>0;rd.outputColorSpace=useComp?THREE.LinearSRGBColorSpace:THREE.SRGBColorSpace;
 const mir=!!refl&&gq===2;if(refl){refl.visible=mir;shCatch.visible=mir}gStd.visible=!mir;streaks.visible=!mir;
 FAC.near.value=[0,70,130][gq];sun.castShadow=gq>0;if(gtao)gtao.enabled=gq===2;const ms=gq===2?2048:1024;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
@@ -2716,9 +2716,18 @@ ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{pplPrep(gl.scene);TPL[id]=g
 let tpl=null,pplReq=false;const TPL={};let CLIPS=null;
 function loadPeople(){if(pplReq||!THREE.GLTFLoader||!THREE.SkeletonUtils)return;pplReq=true;
 const L=new THREE.GLTFLoader(),ids=Object.keys(PPL).filter(k=>k[0]!=='d'&&k[0]!=='h');let left=ids.length+1;
-const done=()=>{if(--left)return;if(CLIPS&&Object.keys(TPL).length){tpl=TPL;meshes.forEach(g=>sc.remove(g));meshes.clear()}};
+const done=()=>{if(--left)return;if(CLIPS&&Object.keys(TPL).length){tpl=TPL;meshes.forEach(g=>sc.remove(g));meshes.clear();setTimeout(loadHD,1500)}};
 fetch('people/anim.json').then(r=>r.json()).then(j=>{CLIPS=j.map(c=>THREE.AnimationClip.parse(c))}).catch(()=>{}).finally(done);
-let hd=gq===2&&!!THREE.KTX2Loader;if(hd)try{L.setKTX2Loader(new THREE.KTX2Loader().setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/').detectSupport(rd))}catch(_){hd=false}ids.forEach(id=>{const ld=u=>L.load(u,gl=>{pplPrep(gl.scene);TPL[id]=gl.scene;done()},undefined,()=>{if(u.indexOf('/hd/')>0)ld('people/'+id+'.glb');else done()});try{ld((hd?'people/hd/':'people/')+id+'.glb')}catch(_){done()}})}
+ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{pplPrep(gl.scene);TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
+/* High graphics: HD versions of the locals load after the regular ones and are used only for people near the camera (same skeleton, one mixer) */
+const TPLHD={};let hdReq=false,HDN=0;const HDR=10;
+function loadHD(){if(hdReq||gq!==2||!THREE.KTX2Loader||!tpl)return;hdReq=true;const L=new THREE.GLTFLoader();
+try{L.setKTX2Loader(new THREE.KTX2Loader().setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/').detectSupport(rd))}catch(_){return}
+Object.keys(PPL).filter(k=>k[0]==='m'||k[0]==='f').forEach(id=>{try{L.load('people/hd/'+id+'.glb',gl=>{pplPrep(gl.scene);TPLHD[id]=gl.scene;meshes.forEach(g=>{if(g.userData.k===id)addHD(g)})},undefined,()=>{})}catch(_){}})}
+function addHD(g){const u=g.userData;if(u.lod||!u.m||!TPLHD[u.k])return;let hs=null,ls=null;TPLHD[u.k].traverse(o=>{if(o.isSkinnedMesh&&!hs)hs=o});u.m.traverse(o=>{if(o.isSkinnedMesh&&!ls)ls=o});if(!hs||!ls)return;
+const bones=hs.skeleton.bones.map(b=>u.m.getObjectByName(b.name));if(bones.some(b=>!b))return;
+const hm=new THREE.SkinnedMesh(hs.geometry,u.uc?uniMat(hs.material,u.uc):hs.material);hm.position.copy(hs.position);hm.quaternion.copy(hs.quaternion);hm.scale.copy(hs.scale);hm.frustumCulled=false;hm.castShadow=ls.castShadow;hm.receiveShadow=true;
+ls.parent.add(hm);hm.bind(new THREE.Skeleton(bones,hs.skeleton.boneInverses),hs.bindMatrix.clone());hm.visible=false;u.lod={hi:hm,lo:ls,on:false}}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)loadPeople()},{rootMargin:'900px'}).observe(hud);
 // staff shirts: recolour the plain white tee in the clothes part of the texture atlas
 /* people shading: per-region materials read from the atlas layout (skin | clothes | shoes, eyes, brows | hair),
@@ -2758,7 +2767,7 @@ const mx=new THREE.AnimationMixer(m),acts={};
 pplClips(k,m,dn?DCLIPS:CLIPS).forEach(a=>{acts[a.name.toLowerCase()]=mx.clipAction(a)});
 if(dn){const w={};for(const n in acts){acts[n].play();w[n]=0;acts[n].time=(hs(id)%30)/10}g.userData={mixer:mx,acts,w,dance:1,want:null};sc.add(g);g.add(m);return g}
 const w={};for(const n in acts){const a=acts[n];a.play();a.setEffectiveWeight(n==='idle'?1:0);w[n]=n==='idle'?1:0;if(n!=='walk'&&n!=='run')a.time=(hs(id)%40)/10%a.getClip().duration}
-g.userData={mixer:mx,acts,w,ring,k,m};sc.add(g);return g}
+g.userData={mixer:mx,acts,w,ring,k,m,uc:u&&u[1]};if(TPLHD[k])addHD(g);sc.add(g);return g}
 // the hip bob is stored relative to the rest pose: make absolute clips once per body
 const PCL={};function pplClips(k,m,CL){if(PCL[k])return PCL[k];const p=m.getObjectByName('pelvis');if(!p||!CL)return[];
 return PCL[k]=CL.map(c=>{const n=c.clone();n.tracks.forEach(t=>{if(t.name==='pelvis.position'){t.values=t.values.slice();for(let i=0;i<t.values.length;i+=3){t.values[i]+=p.position.x;t.values[i+1]+=p.position.y;t.values[i+2]+=p.position.z}}});return n})}
@@ -4412,10 +4421,10 @@ q.fillStyle='#14101e';q.textAlign='center';L.forEach((l,i)=>q.fillText(l,bx+w/2,
 let lastPr='';
 function render(t,dt){const now=NOW();BEACH.u.t.value=now;
 if(st!=='play')cy+=dt*.12;
-const list=ents.concat([...others.values()]),alive=new Set();
+const list=ents.concat([...others.values()]),alive=new Set();HDN=0;
 list.forEach(e=>{alive.add(e.id);let g=meshes.get(e.id);if(!g||g.userData.col!==e.col){if(g)sc.remove(g);g=mkAny(e.col,e.id,e.amb||e.npc);g.userData.col=e.col;g.rotation.order='YXZ';meshes.set(e.id,g)}
 const dz=e.emo==='dance'&&e.emoT>now;g.position.x=e.x;g.position.z=e.z;g.rotation.y=-e.yaw+(dz?now*7:0);g.rotation.x=e.lean||0;g.userData.pose=e.pose;g.userData.bend=e.bend||0;
-const far=Math.hypot(e.x-cam.position.x,e.z-cam.position.z)>(e.vd||85);g.visible=!far;if(!far)animAny(g,dz?2.2:(e.spd||0),(e.y||0)+walkY(e.x,e.z)+(dz?Math.abs(Math.sin(now*9))*.22:0),dt)});
+const cd=Math.hypot(e.x-cam.position.x,e.z-cam.position.z),far=cd>(e.vd||85),ld=g.userData.lod;if(ld){const on=gq===2&&!far&&cd<(ld.on?HDR+1.5:HDR)&&HDN<8;if(on)HDN++;if(on!==ld.on){ld.on=on;ld.hi.visible=on;ld.lo.visible=!on}}g.visible=!far;if(!far)animAny(g,dz?2.2:(e.spd||0),(e.y||0)+walkY(e.x,e.z)+(dz?Math.abs(Math.sin(now*9))*.22:0),dt)});
 meshes.forEach((g,id)=>{if(!alive.has(id)){sc.remove(g);meshes.delete(id)}});
 camUpdate(me,dt);sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
 shopAnim(dt,now,list);barAnim(dt,now);barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);BUSG.forEach(o=>{o.g.position.set(o.c.px,0,o.c.pz);o.g.rotation.y=-o.c.yaw;const W=o.g.userData.W;if(W){const r=(o.c.v||0)*dt/(o.g.userData.R||.27);W.forEach(w=>w.rotation.z-=r)}});txDraw(dt);MOO.anim(dt,now);TC.anim(dt,now);SOI.anim(dt,now);BK.anim(dt,now);if(EGG.water)EGG.water.material.emissiveIntensity=.45+Math.sin(now*1.3)*.15;
