@@ -735,7 +735,7 @@ let comp=null,bloom=null,grade=null,gtao=null;
 try{const rt=new THREE.WebGLRenderTarget(4,4,{samples:4,type:THREE.HalfFloatType});
 comp=new THREE.EffectComposer(rd,rt);comp.addPass(new THREE.RenderPass(sc,cam));/* r187 tone-maps only on screen; flag the targets so materials tone-map as the scene was tuned for */[comp.renderTarget1,comp.renderTarget2].forEach(t=>{t.isXRRenderTarget=true;t.texture.colorSpace=THREE.LinearSRGBColorSpace});
 try{gtao=new THREE.GTAOPass(sc,cam,256,256);gtao.blendIntensity=1;gtao.updateGtaoMaterial({radius:1.3,distanceExponent:1.4,thickness:1.3,scale:1.15,samples:12,distanceFallOff:1});gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:5,rings:2,samples:12});comp.addPass(gtao)}catch(e){console.warn(e);gtao=null}
-bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.68,.5,.58);{const m=bloom.materialHighPassFilter;if(m)m.fragmentShader=m.fragmentShader.replace('vec4 texel = texture2D( tDiffuse, vUv );','vec4 texel = texture2D( tDiffuse, vUv );if(any(isnan(texel))||any(isinf(texel))||!(dot(texel,texel)<1e8))texel=vec4(0.);')}comp.addPass(bloom);grade=new THREE.ShaderPass(GRADE);comp.addPass(grade)}catch(_){comp=null}
+bloom=new THREE.UnrealBloomPass(new THREE.Vector2(256,256),.42,.4,.66);{const m=bloom.materialHighPassFilter;if(m)m.fragmentShader=m.fragmentShader.replace('vec4 texel = texture2D( tDiffuse, vUv );','vec4 texel = texture2D( tDiffuse, vUv );if(any(isnan(texel))||any(isinf(texel))||!(dot(texel,texel)<1e8))texel=vec4(0.);')}comp.addPass(bloom);grade=new THREE.ShaderPass(GRADE);comp.addPass(grade)}catch(_){comp=null}
 /* far outskirts: low hazy buildings with lit windows past the city edge */
 const avm=new THREE.PointsMaterial({color:LC(0xff2a20,3),size:3,sizeAttenuation:false,transparent:true,fog:false});
 (function(){const N=320,m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),new THREE.ShaderMaterial({fog:false,uniforms:{fc:{value:FOGC}},
@@ -796,6 +796,8 @@ vec3 c=a*amb*(1.-wet*.4)+r*mix(.1,.72,wet)*f;gl_FragColor=vec4(mix(fogColor,c,fo
 #include <colorspace_fragment>
 }`};
 refl=new THREE.Reflector(new THREE.PlaneGeometry(W,H),{shader:GS,textureWidth:512,textureHeight:512,clipBias:.003});refl.material.fog=true;{const t=refl.getRenderTarget();t.isXRRenderTarget=true;t.texture.colorSpace=THREE.LinearSRGBColorSpace}refl.rotation.x=-Math.PI/2;refl.position.set(W/2,0,H/2);sc.add(refl);
+/* the mirror leaves out the small, dull, far-off things the AO pass listed last frame (only those it hides itself are put back) */
+if(gtao){gtao.mirror=refl;const RB=refl.onBeforeRender,hid=[];refl.onBeforeRender=function(){for(const o of gtao.farDull)if(o.visible){o.visible=false;hid.push(o)}try{RB.apply(this,arguments)}finally{for(const o of hid)o.visible=true;hid.length=0}}}
 shCatch=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.ShadowMaterial({opacity:.55}));shCatch.rotation.x=-Math.PI/2;shCatch.position.set(W/2,.012,H/2);shCatch.receiveShadow=true;sc.add(shCatch)}catch(_){refl=null}}
 /* merged-geometry helpers */
 const GB=()=>({p:[],n:[],u:[],c:[]});
@@ -4323,7 +4325,8 @@ meshes.forEach((g,id)=>{if(!alive.has(id)){sc.remove(g);meshes.delete(id)}});
 camUpdate(me,dt);sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
 shopAnim(dt,now,list);barAnim(dt,now);barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);BUSG.forEach(o=>{o.g.position.set(o.c.px,0,o.c.pz);o.g.rotation.y=-o.c.yaw;const W=o.g.userData.W;if(W){const r=(o.c.v||0)*dt/(o.g.userData.R||.27);W.forEach(w=>w.rotation.z-=r)}});txDraw(dt);MOO.anim(dt,now);TC.anim(dt,now);SOI.anim(dt,now);BK.anim(dt,now);if(EGG.water)EGG.water.material.emissiveIntensity=.45+Math.sin(now*1.3)*.15;
 fxUpdate(t,dt,me,list);XT.draw();PKR.tick(cam.position.x,cam.position.z,now);STB.tick(now);
-if(useComp)comp.render(dt);else rd.render(sc,cam);
+/* world matrices are worked out once a frame: the mirror and the AO pass draw the same scene again and would redo it for every node */
+sc.updateMatrixWorld();sc.matrixWorldAutoUpdate=false;try{if(useComp)comp.render(dt);else rd.render(sc,cam)}finally{sc.matrixWorldAutoUpdate=true}
 q.clearRect(0,0,HW,HH);
 if(!useComp){const vg=q.createRadialGradient(HW/2,HH/2,HH*.35,HW/2,HH/2,HH*.95);vg.addColorStop(0,'rgba(5,2,15,0)');vg.addColorStop(1,'rgba(5,2,15,.55)');q.fillStyle=vg;q.fillRect(0,0,HW,HH)}
 if(S6.fl>0){q.fillStyle='rgba(255,40,30,'+Math.min(.42,S6.fl)+')';q.fillRect(0,0,HW,HH);S6.fl-=dt*1.6}
@@ -4454,9 +4457,33 @@ C.lights_pars_begin=C.lights_pars_begin.replace(/(float getDistanceAttenuation\(
  .replace('vec3 irradiance = ambientLightColor;','vec3 irradiance = ambientLightColor'+PI)
  .replace('vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight );','vec3 irradiance = mix( hemiLight.groundColor, hemiLight.skyColor, hemiDiffuseWeight )'+PI);
 for(const k of ['lights_lambert_pars_fragment','lights_phong_pars_fragment','lights_physical_pars_fragment'])C[k]=C[k].replace('vec3 irradiance = dotNL * directLight.color;','vec3 irradiance = dotNL * directLight.color'+PI);
-/* ambient occlusion that ignores see-through things (rain, glows, light cones, sky) */
-class GTAO extends GTAOPass{_overrideVisibility(){const c=this._visibilityCache;this.scene.traverse(o=>{if(!o.visible)return;const m=Array.isArray(o.material)?o.material[0]:o.material;
-if(o.isPoints||o.isLine||o.isLine2||o.isSprite||(m&&(m.transparent||m.depthWrite===false||m.blending===T.AdditiveBlending))){o.visible=false;c.push(o)}})}}
+/* neon tamer: glowing colours (signs, tubes, lamps) keep their hue but lose most of what they have above 0.8, so they glow in colour
+   instead of burning white */
+C.common+='\nvec3 nTame(vec3 c){float m=max(max(c.r,c.g),c.b);return m>.8?c*((.8+(m-.8)*.4)/m):c;}';
+C.emissivemap_fragment+='\n\ttotalEmissiveRadiance=nTame(totalEmissiveRadiance);';
+{const L0='vec3 outgoingLight = reflectedLight.indirectDiffuse;';if(T.ShaderLib.basic.fragmentShader.includes(L0))T.ShaderLib.basic.fragmentShader=T.ShaderLib.basic.fragmentShader.replace(L0,'vec3 outgoingLight = nTame(reflectedLight.indirectDiffuse);')}
+/* ambient occlusion that ignores see-through things (rain, glows, light cones, sky). It fades out between 100 and 160 m, where the haze
+   hides it anyway, so it only draws what lies closer; and it never re-renders the wet-road mirror or the sun's shadows, which the main
+   pass has just drawn. On the way it lists the small, dull things far off, which the mirror leaves out next frame: there they could
+   only show as a speck of fog. */
+const AON=100,AOF=160,NOP=()=>{},lum=c=>c.r*.3+c.g*.59+c.b*.11;
+const dullM=m=>!!m&&m.fog!==false&&!m.isShaderMaterial&&(m.isMeshBasicMaterial?!m.map&&lum(m.color)<.06:!!m.emissive&&!m.emissiveMap&&lum(m.emissive)*m.emissiveIntensity<.04);
+class GTAO extends GTAOPass{constructor(...a){super(...a);this.mirror=null;this.farDull=[];const g=this.gtaoMaterial,f0=g.fragmentShader;g.uniforms.aoFade={value:new T.Vector2(AON,AOF)};
+g.fragmentShader=f0.replace('void main() {','uniform vec2 aoFade;\nvoid main() {').replace('vec3 viewPos = getViewPosition(vUv, depth);','vec3 viewPos = getViewPosition(vUv, depth);float aoFar=smoothstep(aoFade.x,aoFade.y,length(viewPos));if(aoFar>=1.){gl_FragColor=vec4(1.);return;}').replace('ao = pow(ao, scale);','ao = mix(pow(ao, scale), 1., aoFar);');
+const ok=['uniform vec2 aoFade;','float aoFar','1., aoFar)'].every(k=>g.fragmentShader.includes(k));if(!ok){g.fragmentShader=f0;delete g.uniforms.aoFade}this.near=ok?AOF:1e9}
+_overrideVisibility(){const c=this._visibilityCache,fd=this.farDull,ce=this.camera.matrixWorld.elements,cx=ce[12],cy=ce[13],cz=ce[14],fg=this.scene.fog,rs=fg?.536/fg.density:1e9,nr=this.near;fd.length=0;
+/* walks only what can be drawn (a hidden branch draws nothing) */
+const walk=o=>{if(!o.visible)return;const m=Array.isArray(o.material)?o.material[0]:o.material;
+if(o.isPoints||o.isLine||o.isLine2||o.isSprite||(m&&(m.transparent||m.depthWrite===false||m.blending===T.AdditiveBlending))){o.visible=false;c.push(o);return}
+const ch=o.children;if(ch.length){for(let i=0;i<ch.length;i++)walk(ch[i]);return}
+if(!o.isMesh||o.isInstancedMesh||!o.frustumCulled||(o.parent&&o.parent.isLOD)||o.layers.mask===0)return;
+const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const s=g.boundingSphere,p=s.center,e=o.matrixWorld.elements,
+x=e[0]*p.x+e[4]*p.y+e[8]*p.z+e[12]-cx,y=e[1]*p.x+e[5]*p.y+e[9]*p.z+e[13]-cy,z=e[2]*p.x+e[6]*p.y+e[10]*p.z+e[14]-cz,
+r=s.radius*Math.sqrt(Math.max(e[0]*e[0]+e[1]*e[1]+e[2]*e[2],e[4]*e[4]+e[5]*e[5]+e[6]*e[6],e[8]*e[8]+e[9]*e[9]+e[10]*e[10])),d=Math.sqrt(x*x+y*y+z*z)-r;
+if(d>nr){o.visible=false;c.push(o)}if(d>rs&&r<1.5&&dullM(m))fd.push(o)};
+walk(this.scene)}
+render(r,...a){const mi=this.mirror,ob=mi&&mi.onBeforeRender,sa=r.shadowMap.autoUpdate;if(mi)mi.onBeforeRender=NOP;r.shadowMap.autoUpdate=false;
+try{super.render(r,...a)}finally{r.shadowMap.autoUpdate=sa;if(mi)mi.onBeforeRender=ob}}}
 window.THREE=Object.assign({},T,{GLTFLoader,SkeletonUtils,EffectComposer,RenderPass,ShaderPass,UnrealBloomPass,GTAOPass:GTAO,Reflector});
 for(const f of [window.__g3d,window.__game])try{f()}catch(e){console.error(e)}
 window.__g3d=window.__game=null;
