@@ -2712,18 +2712,41 @@ const DNC={g1:'d1',g2:'d2',g3:'d3',g4:'d4',g5:'d5',g6:'d6'};let dReq=false,DCLIP
 function loadDancers(){if(dReq||!THREE.GLTFLoader||!THREE.SkeletonUtils)return;dReq=true;const L=new THREE.GLTFLoader(),ids=Object.values(DNC);let left=ids.length+1;
 const done=()=>{if(--left)return;Object.keys(DNC).forEach(id=>{const g=meshes.get(id);if(g){sc.remove(g);meshes.delete(id)}})};
 fetch('people/dance.json').then(r=>r.json()).then(j=>{DCLIPS=j.map(c=>THREE.AnimationClip.parse(c))}).catch(()=>{}).finally(done);
-ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
+ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{pplPrep(gl.scene);TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
 let tpl=null,pplReq=false;const TPL={};let CLIPS=null;
 function loadPeople(){if(pplReq||!THREE.GLTFLoader||!THREE.SkeletonUtils)return;pplReq=true;
 const L=new THREE.GLTFLoader(),ids=Object.keys(PPL).filter(k=>k[0]!=='d'&&k[0]!=='h');let left=ids.length+1;
 const done=()=>{if(--left)return;if(CLIPS&&Object.keys(TPL).length){tpl=TPL;meshes.forEach(g=>sc.remove(g));meshes.clear()}};
 fetch('people/anim.json').then(r=>r.json()).then(j=>{CLIPS=j.map(c=>THREE.AnimationClip.parse(c))}).catch(()=>{}).finally(done);
-ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
+ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{pplPrep(gl.scene);TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
 new IntersectionObserver(es=>{if(es[0].isIntersecting)loadPeople()},{rootMargin:'900px'}).observe(hud);
 // staff shirts: recolour the plain white tee in the clothes part of the texture atlas
-function uniMat(mat,col){const m=mat.clone(),c=new THREE.Color(col).convertSRGBToLinear();
-m.onBeforeCompile=s=>{s.uniforms.uCol={value:c};s.fragmentShader='uniform vec3 uCol;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(vMapUv.x>.5&&vMapUv.x<.75&&vMapUv.y<.5){vec3 d=diffuseColor.rgb;float mx=max(d.r,max(d.g,d.b)),mn=min(d.r,min(d.g,d.b));if(mx-mn<.09&&mx>.18)diffuseColor.rgb=uCol*(.25+mx*.95);}')};
-m.customProgramCacheKey=()=>'uni'+col;return m}
+/* people shading: per-region materials read from the atlas layout (skin | clothes | shoes, eyes, brows | hair),
+   surface relief derived from the texture, soft character key/rim light, skin wrap and eye catchlights */
+const PSH={key:{value:new THREE.Color(1,.86,.74).multiplyScalar(.2)},rim:{value:new THREE.Color(.55,.58,.8).multiplyScalar(.26)}};
+const PPLF=`uniform vec3 pKey,pRim;float pSk=0.,pCl=0.,pEy=0.,pHr=0.,pSh=0.,pLp=0.;
+vec3 pPert(vec3 sp,vec3 sn,vec2 dH,float fd){vec3 sx=normalize(dFdx(sp)),sy=normalize(dFdy(sp)),r1=cross(sy,sn),r2=cross(sn,sx);float det=dot(sx,r1)*fd;return normalize(abs(det)*sn-sign(det)*(dH.x*r1+dH.y*r2));}`;
+function pplMat(mat,col){const m=mat.clone(),c=col!=null?new THREE.Color(col).convertSRGBToLinear():null;m.userData.src=mat.userData.src||mat;
+if(m.map)m.map.anisotropy=ANI;m.roughness=1;m.metalness=0;
+m.onBeforeCompile=sh=>{sh.uniforms.pKey=PSH.key;sh.uniforms.pRim=PSH.rim;if(c)sh.uniforms.uCol={value:c};
+sh.fragmentShader=(c?'uniform vec3 uCol;\n':'')+sh.fragmentShader.replace('void main() {',PPLF+'\nvoid main() {')
+.replace('#include <map_fragment>',`#include <map_fragment>
+{vec2 q=vMapUv;pHr=step(.75,q.x);pCl=step(.5,q.x)*(1.-pHr)*step(q.y,.5);pSh=step(.5,q.x)*step(q.x,.625)*step(.5,q.y)*step(q.y,.75);pEy=step(.625,q.x)*step(q.x,.6875)*step(.5,q.y)*step(q.y,.625);pSk=1.-step(.5,q.x);
+vec3 d=diffuseColor.rgb;pLp=pSk*smoothstep(.12,.3,d.r-max(d.g,d.b)*1.15);
+`+(c?`if(pCl>.5){float mx=max(d.r,max(d.g,d.b)),mn=min(d.r,min(d.g,d.b));if(mx-mn<.09&&mx>.18)diffuseColor.rgb=uCol*(.25+mx*.95);}`:'')+`
+if(pSk>.5){float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,.9);}}`)
+.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{vec2 dx=dFdx(vMapUv),dy=dFdy(vMapUv);vec3 W3=vec3(.3,.59,.11);float h0=dot(texture2D(map,vMapUv).rgb,W3),hx=dot(texture2D(map,vMapUv+dx).rgb,W3)-h0,hy=dot(texture2D(map,vMapUv+dy).rgb,W3)-h0;
+float bs=pCl*2.2+pSh*1.6+pHr*1.4+pSk*(1.-pLp)*.9;normal=pPert(-vViewPosition,normal,vec2(hx,hy)*bs,faceDirection);}`)
+.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=pEy>.5?.08:pLp>.5?.36:pSk>.5?.52:pHr>.5?.5:pSh>.5?.55:.9;')
+.replace('#include <lights_fragment_end>',`#include <lights_fragment_end>
+{vec3 Nn=normal,Vv=geometryViewDir,Lk=normalize(vec3(-.45,.6,.65));float ndl=dot(Nn,Lk),wr=pSk>.5?clamp((ndl+.4)/1.4,0.,1.):max(ndl,0.);
+vec3 dc=diffuseColor.rgb;reflectedLight.directDiffuse+=pKey*dc*wr;if(pSk>.5)reflectedLight.directDiffuse+=pKey*dc*vec3(.5,.12,.06)*clamp(1.-abs(ndl+.05)*3.,0.,1.);
+vec3 H=normalize(Lk+Vv);float nh=max(dot(Nn,H),0.),sp=pEy>.5?pow(nh,500.)*30.:pHr>.5?pow(nh,40.)*.35:pSk>.5?pow(nh,24.)*(pLp>.5?.45:.13):pSh>.5?pow(nh,30.)*.3:pow(nh,6.)*.03;
+reflectedLight.directSpecular+=pKey*sp*max(ndl,0.);float fr=pow(1.-clamp(dot(Nn,Vv),0.,1.),3.);reflectedLight.directSpecular+=pRim*fr*(pCl>.5?.8:pSk>.5?.45:pHr>.5?.4:.4)*(.55+.45*Nn.y);}`)};
+m.customProgramCacheKey=()=>'ppl'+(c?col:'');return m}
+const uniMat=(mat,col)=>pplMat(mat.userData.src||mat,col);
+const pplPrep=sc0=>sc0.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.material=pplMat(o.material,null)}});
 function mkAny(col,id,amb){const dn=DNC[id],hk=HST[id];if((dn&&!(TPL[dn]&&DCLIPS))||(hk&&!TPL[hk])){const g=new THREE.Group();g.userData={pend:1};sc.add(g);return g}
 if(!tpl&&!dn)return mkPerson(col);
 const u=UNI[id],ks=Object.keys(TPL).filter(k=>k[0]!=='d'&&k[0]!=='h');let k=dn||hk||(u&&TPL[u[0]]?u[0]:GEN[id]||CROWDP[hs(id)%CROWDP.length]);if(!TPL[k])k=ks[hs(id)%ks.length];
@@ -2996,7 +3019,7 @@ function closeMenu(){MENU.open=false;document.getElementById('gtx').hidden=true}
 const HST={gl:'h5'};let hReq=false;
 function loadHostesses(){if(hReq||!tpl||!THREE.GLTFLoader||!THREE.SkeletonUtils)return;hReq=true;const L=new THREE.GLTFLoader(),ids=['h1','h2','h3','h4','h5','h6','h7','h8'];let left=ids.length;
 const done=()=>{if(--left)return;Object.keys(HST).forEach(id=>{const g=meshes.get(id);if(g){sc.remove(g);meshes.delete(id)}})};
-ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{gl.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
+ids.forEach(id=>{try{L.load('people/'+id+'.glb',gl=>{pplPrep(gl.scene);TPL[id]=gl.scene;done()},undefined,done)}catch(_){done()}})}
 const S6={tab:0,bar:-1,st:'idle',t:0,t0:0,g:null,shake:0,fl:0,btl:null,lady:null,pg:null,ng:{},seen:false,callG:0,hit:0,chT:0,warnT:0};try{S6.seen=!!localStorage.getItem('nc.soi6')}catch(_){}
 const SB=SOI.BARS,SOIS={ia:'sois',x:0,z:0},SOIP={ia:'soip',x:0,z:0};
 function addS6(id,n,col,p,mode,ex){const e=mk(id,n,col,'fixed');e.x=p.x;e.z=p.z;e.hy=p.yaw;e.yaw=p.yaw;e.s6=1;e.vd=62;e.mode=mode;e.home={x:p.x,z:p.z,yaw:p.yaw,mode};e.walk=1.35;Object.assign(e,ex||{});ents.push(e);return e}
