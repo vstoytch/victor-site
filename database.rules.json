@@ -6,33 +6,71 @@
         "$uid": {
           ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true",
           ".validate": "newData.hasChildren(['n', 'x', 'z', 't'])",
-          "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24 && (newData.parent().child('o').val() === true || !newData.val().toLowerCase().matches(/.*v[^a-z0-9]*[i1l|!][^a-z0-9]*c[^a-z0-9]*t[^a-z0-9]*[o0][^a-z0-9]*r.*/))" },
-          "o": { ".validate": "newData.isBoolean() && (newData.val() === false || auth.token.email === 'OWNER_EMAIL_HERE')" },
-          "x": { ".validate": "newData.isNumber() && newData.val() >= -100 && newData.val() <= 1000" },
-          "z": { ".validate": "newData.isNumber() && newData.val() >= -100 && newData.val() <= 1000" },
-          "y": { ".validate": "newData.isNumber() && newData.val() >= -10 && newData.val() <= 100" },
-          "r": { ".validate": "newData.isNumber()" },
-          "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-          "e": { ".validate": "newData.isString() && newData.val().length <= 16" },
-          "et": { ".validate": "newData.isString() && newData.val().length <= 48" },
-          "to": { ".validate": "newData.isString() && newData.val().length <= 128" },
-          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
-          "$other": { ".validate": false }
+          "n": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24 && (newData.parent().child('o').val() === true || !newData.val().toLowerCase().matches(/.*v[^a-z0-9]*[i1l|!][^a-z0-9]*c[^a-z0-9]*t[^a-z0-9]*[o0][^a-z0-9]*r.*/))"
+          },
+          "o": {
+            ".validate": "newData.isBoolean() && (newData.val() === false || auth.token.email === 'OWNER_EMAIL_HERE')"
+          },
+          "x": {
+            ".validate": "newData.isNumber() && newData.val() >= -100 && newData.val() <= 1000"
+          },
+          "z": {
+            ".validate": "newData.isNumber() && newData.val() >= -100 && newData.val() <= 1000"
+          },
+          "y": {
+            ".validate": "newData.isNumber() && newData.val() >= -10 && newData.val() <= 100"
+          },
+          "r": {
+            ".validate": "newData.isNumber()"
+          },
+          "s": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "e": {
+            ".validate": "newData.isString() && newData.val().length <= 16"
+          },
+          "et": {
+            ".validate": "newData.isString() && newData.val().length <= 48"
+          },
+          "to": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          },
+          "t": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       },
       "chat": {
         ".read": true,
-        ".indexOn": ["t"],
+        ".indexOn": [
+          "t"
+        ],
         ".write": "auth != null && auth.token.email === 'OWNER_EMAIL_HERE' && auth.token.email_verified === true",
         "$id": {
           ".write": "auth != null && auth.token.email_verified === true && !data.exists() && newData.child('u').val() === auth.uid",
           ".validate": "newData.hasChildren(['u', 'n', 'm', 't'])",
-          "u": { ".validate": "newData.isString() && newData.val() === auth.uid" },
-          "n": { ".validate": "newData.isString() && newData.val() === root.child('world/p/' + auth.uid + '/n').val()" },
-          "o": { ".validate": "newData.isBoolean() && (newData.val() === false || auth.token.email === 'OWNER_EMAIL_HERE')" },
-          "m": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 140" },
-          "t": { ".validate": "newData.val() === now && newData.parent().parent().parent().child('lc/' + auth.uid).val() === now" },
-          "$other": { ".validate": false }
+          "u": {
+            ".validate": "newData.isString() && newData.val() === auth.uid"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val() === root.child('world/p/' + auth.uid + '/n').val()"
+          },
+          "o": {
+            ".validate": "newData.isBoolean() && (newData.val() === false || auth.token.email === 'OWNER_EMAIL_HERE')"
+          },
+          "m": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 140"
+          },
+          "t": {
+            ".validate": "newData.val() === now && newData.parent().parent().parent().child('lc/' + auth.uid).val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
         }
       },
       "lc": {
@@ -40,6 +78,41 @@
           ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && newData.exists()",
           ".validate": "newData.val() === now && (!data.exists() || now - data.val() >= 2000)"
         }
+      }
+    },
+    "visits": {
+      ".read": true,
+      "n": {
+        ".write": true,
+        ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      },
+      "u": {
+        ".write": true,
+        ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+      },
+      "c": {
+        "$k": {
+          ".write": true,
+          ".validate": "$k.matches(/^[a-z0-9-]{1,40}$/) && newData.hasChildren(['n', 'l', 'la', 'lo']) && newData.child('n').val() === (data.exists() ? data.child('n').val() : 0) + 1 && (!data.exists() || (newData.child('l').val() === data.child('l').val() && newData.child('la').val() === data.child('la').val() && newData.child('lo').val() === data.child('lo').val()))",
+          "n": {
+            ".validate": "newData.isNumber()"
+          },
+          "l": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60 && !newData.val().matches(/[<>{}]/)"
+          },
+          "la": {
+            ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+          },
+          "lo": {
+            ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "$other": {
+        ".validate": false
       }
     }
   }

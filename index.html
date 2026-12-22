@@ -137,6 +137,11 @@ button.chip{cursor:pointer;color:var(--fg)}button.chip:hover{border-color:var(--
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--acc2));z-index:60;pointer-events:none}
 nav a.on{background:var(--fg);color:var(--bg)}
 nav a.on:hover{background:var(--acc);color:#fff}
+@media (max-width:430px){nav{gap:2px;padding:10px 4px}nav a{padding:6px 10px}}
+.vstat{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}.vstat .card{flex:1;min-width:90px;margin:0;text-align:center;padding:14px 8px}@media (max-width:430px){.vstat{gap:8px}.vstat b{font-size:26px}}.vstat b{display:block;font-size:34px;line-height:1.1;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#vmap{position:relative;border-radius:16px;border:1px solid var(--line);background:#0b0d14;overflow:hidden;aspect-ratio:12/5}#vmap svg{display:block;width:100%;height:100%}#vmap .land{fill:#1e2434;stroke:#2c3448;stroke-width:.4}
+#vmap .dot{fill:#ff3d8b;fill-opacity:.55;stroke:#ff9ac4;stroke-width:.6}#vmap .core{fill:#fff}#vtip{position:absolute;pointer-events:none;background:rgba(0,0,0,.78);color:#fff;font:600 12px -apple-system,sans-serif;padding:4px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-130%)}
+#vlist{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px}#vlist li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0;font-size:14px}#vlist i{font-style:normal;color:var(--mut)}
 section{padding:110px 22px 20px}
 h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin-bottom:30px}
 .hero-wrap{height:200vh;height:200lvh;position:relative}
@@ -215,7 +220,7 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 </head>
 <body>
 <div id="prog"></div>
-<nav><a href="#top">Home</a><a href="#lab">Guitar</a><a href="#game">Game</a><a href="#talk">Talk</a></nav>
+<nav><a href="#top">Home</a><a href="#lab">Guitar</a><a href="#game">Game</a><a href="#talk">Talk</a><a href="#visits">Visitors</a></nav>
 
 <div class="hero-wrap" id="top">
 <header class="hero"><i class="blob a"></i><i class="blob b"></i>
@@ -313,6 +318,15 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 <p class="mut small">Your name and email are stored with Google Firebase so I can reply to you. Calls go directly between our browsers and are never recorded.</p>
 </section>
 
+<section id="visits" class="reveal">
+<h2>Visitors</h2>
+<p class="mut">How many times people have dropped by, and roughly where from. Only the nearest city is kept, never an IP address or anything that identifies anyone.</p>
+<div class="vstat"><div class="card"><b id="vN">–</b><span class="mut small">visits</span></div><div class="card"><b id="vU">–</b><span class="mut small">different visitors</span></div><div class="card"><b id="vC">–</b><span class="mut small">cities</span></div></div>
+<div id="vmap"><div id="vtip" hidden></div></div>
+<ul id="vlist"></ul>
+<p class="mut small" id="vnote" style="margin-top:12px"></p>
+</section>
+
 <footer>© 2026 · Built with Claude</footer>
 <div id="lView" hidden role="dialog" aria-modal="true" aria-labelledby="vName">
 <div class="vbar"><strong id="vName"></strong><button class="btn" id="vClose">✕ Close</button></div>
@@ -321,6 +335,43 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 <div id="vBody"></div>
 </div>
 
+<script>
+/* ---------- visitor counter: one count per browser session, the city from the visitor's IP (only the city is stored) ---------- */
+(function(){
+const $=id=>document.getElementById(id),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(_){}},ss=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(_){}};
+let started=false,counted=false,watching=false,data=null,land=null;
+addEventListener('ncnet',()=>{const N=window.NCNET;if(!N)return;
+/* your own visits are not counted: once you sign in as the host on a device, that device is never counted again */
+if(N.owner)ls('nc.host','1');
+if(!started){started=true;setTimeout(count,6000);if(vis)watch()}});
+async function geo(){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000);
+try{const r=await fetch('https://get.geojs.io/v1/ip/geo.json',{signal:ctl.signal});const j=await r.json();const la=+j.latitude,lo=+j.longitude;
+if(!isFinite(la)||!isFinite(lo))return null;const city=String(j.city||j.region||'').replace(/[<>{}]/g,'').trim(),cc=String(j.country_code||'').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,2),cn=String(j.country||cc).replace(/[<>{}]/g,'').trim();
+const l=((city?city+', ':'')+cn).slice(0,60);if(!l)return null;const k=(cc+'-'+(city||cn)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+return k?{k,l,la:Math.round(la*10)/10,lo:Math.round(lo*10)/10}:null}catch(_){return null}finally{clearTimeout(t)}}
+async function count(){const N=window.NCNET;if(counted||!N||N.owner||ls('nc.host')==='1'||ss('nc.seen'))return;counted=true;ss('nc.seen','1');
+const D=N.D,inc=p=>D.runTransaction(D.ref(N.rdb,'visits/'+p),v=>(typeof v==='number'?v:0)+1).catch(()=>{});
+inc('n');if(!ls('nc.v')){ls('nc.v','1');inc('u')}
+const g=await geo();if(!g)return;
+D.runTransaction(D.ref(N.rdb,'visits/c/'+g.k),c=>c&&typeof c.n==='number'?{n:c.n+1,l:c.l,la:c.la,lo:c.lo}:{n:1,l:g.l,la:g.la,lo:g.lo}).catch(()=>{})}
+/* the tab only listens while you look at it */
+let vis=false;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&started)watch()},{rootMargin:'200px'}).observe($('visits'));
+function watch(){if(watching||!window.NCNET)return;watching=true;const N=window.NCNET;
+if(!land)fetch('world.svg').then(r=>r.text()).then(t=>{const m=t.match(/ d="([^"]+)"/);land=m?m[1]:'';draw()}).catch(()=>{land='';draw()});
+N.D.onValue(N.D.ref(N.rdb,'visits'),s=>{data=s.val()||{};draw()},()=>{$('vnote').textContent='The counter could not load right now.'})}
+const fmt=n=>(n||0).toLocaleString();
+function draw(){if(!data||land===null)return;const C=Object.values(data.c||{}).filter(c=>c&&isFinite(c.la)&&isFinite(c.lo)&&c.n>0).sort((a,b)=>b.n-a.n);
+$('vN').textContent=fmt(data.n);$('vU').textContent=fmt(data.u);$('vC').textContent=fmt(C.length);
+const X=lo=>(lo+180)*2,Y=la=>(84-la)*2,max=C.length?C[0].n:1;
+let h='<svg viewBox="0 0 720 300" role="img" aria-label="Map of where visitors came from"><path class="land" d="'+land+'"/>';
+for(let i=C.length-1;i>=0;i--){const c=C[i],r=3+7*Math.sqrt(c.n/max);h+='<g data-i="'+i+'"><circle class="dot" cx="'+X(c.lo).toFixed(1)+'" cy="'+Y(c.la).toFixed(1)+'" r="'+r.toFixed(1)+'"/><circle class="core" cx="'+X(c.lo).toFixed(1)+'" cy="'+Y(c.la).toFixed(1)+'" r="1"/></g>'}
+const tip=$('vtip');$('vmap').innerHTML=h+'</svg>';$('vmap').appendChild(tip);
+const show=e=>{const g=e.target.closest&&e.target.closest('g[data-i]');if(!g){tip.hidden=true;return}const c=C[+g.dataset.i],b=$('vmap').getBoundingClientRect(),cb=g.getBoundingClientRect();tip.textContent=c.l+' \u2022 '+fmt(c.n);tip.style.left=(cb.left+cb.width/2-b.left)+'px';tip.style.top=(cb.top-b.top)+'px';tip.hidden=false};
+$('vmap').onpointermove=show;$('vmap').onclick=show;$('vmap').onpointerleave=()=>{tip.hidden=true};
+const ul=$('vlist');ul.textContent='';C.slice(0,12).forEach(c=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('i');a.textContent=c.l;b.textContent=fmt(c.n);li.append(a,b);ul.appendChild(li)});
+$('vnote').textContent=C.length?'Tap a dot to see the city. Each visit is counted once per browser session.':'No visits counted yet.'}
+})();
+</script>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
@@ -333,7 +384,7 @@ let raf=0,pinned=false,shift=0,lastW=0;
 const blocks=[...document.querySelectorAll('.words')].map(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');return{el,w:[...el.children],n:-1}});
 const links=[...document.querySelectorAll('nav a')];
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['top','lab','game','talk'].forEach(id=>{const el=document.getElementById(id);el&&io2.observe(el)});
+['top','lab','game','talk','visits'].forEach(id=>{const el=document.getElementById(id);el&&io2.observe(el)});
 function layout(force){if(rm||!track)return;if(force!==true&&innerWidth===lastW)return req();lastW=innerWidth;trav.classList.add('pinned');shift=track.scrollWidth-innerWidth;
 if(shift>40){pinned=true;trav.style.height=Math.round(document.documentElement.clientHeight+shift*1.15)+'px'}else{pinned=false;trav.classList.remove('pinned');trav.style.height=''}update()}
 function update(){raf=0;const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;prog.style.transform='scaleX('+(H>0?cl(y/H,0,1):0).toFixed(4)+')';
