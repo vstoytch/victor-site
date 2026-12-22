@@ -178,49 +178,17 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 .talk label.chk{flex-direction:row;align-items:center;margin:0}
 .talk .tabs{margin:0 0 16px}
 .tab2.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.tk-grid{display:grid;grid-template-columns:1fr}
-.tk-grid.owner{grid-template-columns:250px 1fr}
-#tkList{border-right:1px solid var(--line);max-height:560px;overflow:auto}
-#tkList .it{display:block;width:100%;text-align:left;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:15px -apple-system,"Segoe UI",sans-serif;cursor:pointer}
-#tkList .it:hover{background:color-mix(in srgb,var(--acc2) 8%,transparent)}
-#tkList .it.on{background:color-mix(in srgb,var(--acc2) 15%,transparent)}
-#tkList .it b{display:flex;gap:6px;align-items:center}
-#tkList .it span{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#tkList .badge{background:var(--acc);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
-#tkList .none{padding:18px;color:var(--mut);font:14px -apple-system,"Segoe UI",sans-serif}
-.tk-head{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-family:-apple-system,"Segoe UI",sans-serif;flex-wrap:wrap}
-.tk-head strong{font-size:16px}
-#tkMsgs{height:min(58vh,460px);overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--bg);-webkit-overflow-scrolling:touch}
-.msg{max-width:78%;padding:9px 13px;border-radius:18px;font:15px/1.4 -apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.me{align-self:flex-end;background:var(--acc2);color:#fff;border-bottom-right-radius:6px}
-.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
-.msg time{display:block;font-size:11px;opacity:.65;margin-top:2px}
-.msg.sys{align-self:center;background:none;color:var(--mut);font-size:13px;padding:4px}
-.tk-empty{margin:auto;text-align:center;color:var(--mut);font:15px -apple-system,"Segoe UI",sans-serif;max-width:300px}
-#tkSend{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 #tkText{flex:1}
 #tkOwner{padding:10px 14px;border-top:1px solid var(--line);margin:0}
 @media(max-width:640px){.tk-grid.owner{grid-template-columns:1fr}.tk-grid.owner.chatting #tkList{display:none}.tk-grid.owner:not(.chatting) .tk-chat{display:none}#tkList{border-right:0}}
-#callUI{position:fixed;inset:0;z-index:80;background:radial-gradient(circle at 50% 35%,#2a2440,#0b0b10);color:#fff;font-family:-apple-system,"Segoe UI",sans-serif}
-#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-#lv{position:absolute;right:16px;top:calc(16px + env(safe-area-inset-top,0px));width:min(28vw,170px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.6);transform:scaleX(-1);z-index:2;background:#222}
-#cAv{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:132px;height:132px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 56px -apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,var(--acc),var(--acc2))}
-#callUI.ringing #cAv{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
-.cinfo{position:absolute;top:calc(30px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;z-index:2;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-.cinfo strong{display:block;font-size:28px}
-.cinfo span{opacity:.85;font-size:15px}
-#callUI.video .cinfo{top:auto;bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-.cctl{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:18px;z-index:2}
-.cb{width:64px;height:64px;border-radius:50%;border:0;font-size:26px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.cb.off{background:#fff;color:#111}.cb.end{background:#e5484d}.cb.ok{background:#2ea44f}
 #gdon{text-decoration:none;display:inline-flex;align-items:center}
 #gbt button[hidden]{display:none}
 </style>
 </head>
 <body>
 <div id="prog"></div>
-<nav><a href="#top">Home</a><a href="#game">Game</a><a href="#talk">Talk</a><a href="#visits">Visitors</a></nav>
+<nav><a href="#top">Home</a><a href="#game">Game</a><a href="#visits">Visitors</a></nav>
 
 <div class="hero-wrap" id="top">
 <header class="hero"><i class="blob a"></i><i class="blob b"></i>
@@ -232,18 +200,12 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 
 <section id="game" class="reveal">
 <h2>Game</h2>
-<p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. No goals, just explore. Talk to the locals, chat and wave with other visitors (sign in under Talk to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi. Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
+<p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. No goals, just explore. Talk to the locals, chat and wave with other visitors (sign in below the game to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi. Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
 <div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button><button data-a="fs" title="Full screen" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div><div id="grot"><div style="font-size:44px">📱↻</div><div>Turn your phone sideways to play full screen</div><div style="font-weight:500;font-size:13px;opacity:.75">If it does not turn, switch off rotation lock. Tap to play upright.</div></div></div>
 <div class="ctl"><button class="btn" id="glive">Sign in to meet people</button><button class="btn" id="gfx">Graphics: High</button><button class="btn" id="gfsc"><svg width="15" height="15" style="vertical-align:-2px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button><a class="btn" id="gdon" href="https://donate.stripe.com/5kQcMY9UG9le7XAdlT9ws00" target="_blank" rel="noopener">💛 Donate 1 CHF to expand the game</a><span id="gst" class="mut"></span></div>
-</section>
-
-<section id="talk" class="reveal">
-<h2>Talk with me</h2>
-<p class="mut">Send me a message, or start a voice or video call when I’m online. Create a free account so I know who I’m talking to.</p>
-<div class="card talk" id="tk">
-<div class="tk-top"><span class="dot" id="tkDot"></span><span id="tkStatus">Checking whether I’m online…</span><span class="sp"></span><span id="tkWho" class="mut small"></span><button class="btn" id="tkOut" hidden>Sign out</button></div>
-<div id="tkOff" hidden><p class="mut" style="margin:0">The chat is being set up. Check back soon.</p></div>
-<div id="tkAuth" hidden>
+<div class="card talk" id="acct" hidden>
+<div class="tk-top"><span id="aWho" class="mut small">Sign in to show up for other visitors and chat with them in the city.</span><span class="sp"></span><button class="btn" id="tkOut" hidden>Sign out</button></div>
+<div id="tkAuth">
 <div class="tabs"><button class="btn tab2 on" data-m="in" type="button">Sign in</button><button class="btn tab2" data-m="up" type="button">Create account</button></div>
 <form id="tkForm" novalidate>
 <label id="fName" hidden>Your name <input id="aName" autocomplete="name" maxlength="40"></label>
@@ -253,22 +215,10 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 <p id="aMsg" class="mut small" style="margin:10px 0 0"></p>
 </form>
 </div>
-<div id="tkApp" hidden>
 <div id="tkVerify" hidden><span>Your email isn’t verified yet. We sent you a link.</span><button class="btn" id="vResend" type="button">Resend</button><button class="btn" id="vDone" type="button">I’ve verified it</button></div>
-<div class="tk-grid" id="tkGrid">
-<aside id="tkList" hidden></aside>
-<div class="tk-chat">
-<div class="tk-head"><button class="btn" id="tkBack" hidden type="button">←</button><strong id="tkPeer">Host</strong><span class="sp"></span><button class="btn" id="cAudio" type="button">📞 Voice</button><button class="btn" id="cVideo" type="button">🎥 Video</button><button class="btn" id="tkBlock" type="button" hidden>Block</button></div>
-<div id="tkMsgs"></div>
-<form id="tkSend"><input id="tkText" placeholder="Write a message…" maxlength="2000" autocomplete="off" aria-label="Message"><button class="btn pri" type="submit">Send</button></form>
+<p class="mut small" style="margin:0;padding:0 18px 18px">Your account is stored with Google Firebase. Other players only see your name.</p>
 </div>
-</div>
-<div id="tkOwner" class="row" hidden><label class="chk"><input type="checkbox" id="tkAvail"> Show me as online (keep this page open to get calls)</label><button class="btn" id="tkNotif" type="button">🔔 Enable alerts</button></div>
-</div>
-</div>
-<p class="mut small">Your name and email are stored with Google Firebase so I can reply to you. Calls go directly between our browsers and are never recorded.</p>
 </section>
-
 <section id="visits" class="reveal">
 <h2>Visitors</h2>
 <p class="mut">How many times people have dropped by, and roughly where from. Only the nearest city is kept, never an IP address or anything that identifies anyone.</p>
@@ -329,7 +279,7 @@ let raf=0,pinned=false,shift=0,lastW=0;
 const blocks=[...document.querySelectorAll('.words')].map(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>'<span>'+w+'</span>').join(' ');return{el,w:[...el.children],n:-1}});
 const links=[...document.querySelectorAll('nav a')];
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['top','game','talk','visits'].forEach(id=>{const el=document.getElementById(id);el&&io2.observe(el)});
+['top','game','visits'].forEach(id=>{const el=document.getElementById(id);el&&io2.observe(el)});
 function layout(force){if(rm||!track)return;if(force!==true&&innerWidth===lastW)return req();lastW=innerWidth;trav.classList.add('pinned');shift=track.scrollWidth-innerWidth;
 if(shift>40){pinned=true;trav.style.height=Math.round(document.documentElement.clientHeight+shift*1.15)+'px'}else{pinned=false;trav.classList.remove('pinned');trav.style.height=''}update()}
 function update(){raf=0;const y=scrollY,vh=innerHeight,H=document.documentElement.scrollHeight-vh;prog.style.transform='scaleX('+(H>0?cl(y/H,0,1):0).toFixed(4)+')';
@@ -343,6 +293,10 @@ layout(true);
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script>
+/* one shared audio context for the game's sounds (it was set up by the guitar lab before that was removed) */
+(function(){let AC=null;window.getAC=function(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();return AC}})();
+</script>
 <script>window.__game=function(){
 (function(){
 const hud=document.getElementById('gcv'),g3=document.getElementById('g3'),q=hud.getContext('2d'),btn=document.getElementById('glive'),gfxb=document.getElementById('gfx'),gst=document.getElementById('gst'),gui=document.getElementById('gui'),gpr=document.getElementById('gpr'),gchat=document.getElementById('gchat'),gin=document.getElementById('gin');
@@ -4071,7 +4025,7 @@ function openChat(){if(st!=='play')start();gchat.hidden=false;gin.focus();try{do
 gchat.onsubmit=ev=>{ev.preventDefault();const m=gin.value.replace(/\s+/g,' ').trim().slice(0,140);gin.value='';gchat.hidden=true;gin.blur();if(!m)return;
 say(me,m,6);chat.push({n:me.name,m,o:!!me.owner,me:1,at:NOW()});if(chat.length>30)chat.shift();
 if(SAWA.test(m)){egg('sawasdee');ents.forEach(e=>{if(e.npc&&Math.hypot(e.x-me.x,e.z-me.z)<18)setTimeout(()=>say(e,e===noi?'Sawasdee ka! \uD83D\uDE4F':'Sawasdee krub! \uD83D\uDE4F',4),300+Math.random()*900)})}
-if(joined)netChat(m);else if(!shownSignHint){shownSignHint=true;toast('Only you can see that. Sign in under Talk so others can read your messages.')}};
+if(joined)netChat(m);else if(!shownSignHint){shownSignHint=true;toast('Only you can see that. Sign in below the game so others can read your messages.')}};
 gin.addEventListener('keydown',e=>{if(e.key==='Escape'){gchat.hidden=true;gin.blur()}});
 gui.addEventListener('click',e=>{const a=e.target.closest('button');if(!a||!a.dataset.a)return;const k=a.dataset.a;if(k==='talk')interact();else if(k==='follow')follow();else if(k==='chat')openChat();else if(k==='dm')document.getElementById('talk').scrollIntoView({behavior:'smooth'});else if(k.indexOf('use:')===0)useItem(k.slice(4));else if(k==='taxi')txMenu();else if(k==='punch')myPunch();else if(k.indexOf('mn:')===0){if(MENU.pick)MENU.pick(k.slice(3))}else if(k==='standup')standUp();else if(k==='fs')fsToggle();else emote(k)});
 let shownSignHint=false;
@@ -4100,13 +4054,13 @@ function sendState(force){if(!joined)return;const sig=[me.x.toFixed(1),me.z.toFi
 D.set(joined.ref,{n:joined.n,o:joined.o,x:+me.x.toFixed(2),z:+me.z.toFixed(2),y:+me.y.toFixed(2),r:+me.yaw.toFixed(2),s:+me.spd.toFixed(1),e:e.e||'',et:e.et||'',to:e.to||'',t:D.serverTimestamp()}).catch(er=>{console.warn(er);if(!netErr){netErr=true;netStat()}})}
 let lastChat=0;function netChat(m){const D=N.D;if(Date.now()-lastChat<2100){toast('Slow down a little \u2014 one message every 2 seconds.');return}lastChat=Date.now();const k=D.push(D.ref(N.rdb,'world/chat')).key;D.update(D.ref(N.rdb,'world'),{['chat/'+k]:{u:joined.uid,n:joined.n,o:joined.o,m,t:D.serverTimestamp()},['lc/'+joined.uid]:D.serverTimestamp()}).catch(er=>{console.warn(er);toast('Message not sent. Try again in a moment.')});if(joined.o&&m==='/clear')D.remove(D.ref(N.rdb,'world/chat')).then(()=>{chat.length=0})}
 function netStat(){const n=others.size+(joined?1:0);
-if(!N){btn.textContent='Sign in to meet people';stat('Explore on your own, or sign in under Talk to meet other visitors.');return}
+if(!N){btn.textContent='Sign in to meet people';stat('Explore on your own, or sign in to meet other visitors.');return}
 if(netErr){btn.textContent=N.user?'Chat':'Sign in to meet people';stat('The online city isn\u2019t available right now. You can still explore.');return}
 if(joined){btn.textContent='Chat';stat('You\u2019re in the city as '+joined.n+'. '+(others.size?others.size+' other'+(others.size>1?'s':'')+' here now.':'Nobody else is here right now.'))}
-else if(N.user&&!verOk()){btn.textContent='Verify your email';stat('Verify your email under Talk to show up for other visitors.')}
+else if(N.user&&!verOk()){btn.textContent='Verify your email';stat('Verify your email (link in your inbox) to show up for other visitors.')}
 else if(N.user){btn.textContent='Enter the city';stat('Signed in. Tap the game to show up for others. '+(n?n+' online now.':''))}
-else{btn.textContent='Sign in to meet people';stat(n?n+(n>1?' people are':' person is')+' in the city now. Sign in under Talk to join them.':'Sign in under Talk to show up for other visitors.')}}
-btn.onclick=()=>{if(N&&N.user&&verOk()){if(st!=='play')start();else openChat()}else document.getElementById('talk').scrollIntoView({behavior:'smooth'})};
+else{btn.textContent='Sign in to meet people';stat(n?n+(n>1?' people are':' person is')+' in the city now. Sign in to join them.':'Sign in to show up for other visitors.')}}
+btn.onclick=()=>{if(N&&N.user&&verOk()){if(st!=='play')start();else openChat()}else{const a=document.getElementById('acct');a.hidden=false;a.scrollIntoView({behavior:'smooth',block:'center'})}};
 addEventListener('ncnet',netSync);
 /* ---------- camera & rendering ---------- */
 const cS={x:0,y:0,z:0,ok:false,d:1};
@@ -4305,16 +4259,8 @@ for(const f of [window.__game])try{f()}catch(e){console.error(e)}
 window.__game=null;
 </script>
 <script>addEventListener('load',()=>{if(window.THREE)return;for(const f of [window.__game])if(f)try{f()}catch(e){console.error(e)}})</script>
-<div id="callUI" hidden role="dialog" aria-modal="true" aria-labelledby="cName">
-<video id="rv" autoplay playsinline></video><audio id="ra" autoplay></audio>
-<video id="lv" autoplay playsinline muted></video>
-<div id="cAv"></div>
-<div class="cinfo"><strong id="cName"></strong><span id="cState"></span></div>
-<div class="cctl" id="cIn" hidden><button class="cb end" id="cDecline" aria-label="Decline">✕</button><button class="cb ok" id="cAccept" aria-label="Accept">✓</button></div>
-<div class="cctl" id="cOn"><button class="cb" id="cMute" aria-label="Mute">🎙️</button><button class="cb" id="cCam" aria-label="Camera on or off">📷</button><button class="cb end" id="cEnd" aria-label="Hang up">✕</button></div>
-</div>
 <script type="module">
-/* ---------- Talk with me: accounts, live chat, voice and video calls ---------- */
+/* ---------- accounts for the NEON CITY game (sign in to show up and chat in the shared city) ---------- */
 // Paste the config from Firebase console > Project settings > Your apps > Web app here.
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyB9iExKlk_kWOuX8sRpkGe2rF06uepjmxo",
@@ -4325,53 +4271,28 @@ const FIREBASE_CONFIG = {
   appId: "1:120012865372:web:446d301132b0f427094b99",
   databaseURL: "https://victor-site-fcc2d-default-rtdb.firebaseio.com"
 };
-// STUN finds a direct route between the two browsers. A TURN server can be added here for strict networks.
-const ICE = [{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
-
 const $ = id => document.getElementById(id);
 const cfg = window.TALK_CONFIG || FIREBASE_CONFIG;
-const status = t => { $('tkStatus').textContent = t };
-if (!cfg) { $('tkOff').hidden = false; status('Chat coming soon') }
-else start().catch(e => { console.error(e); status('The chat could not load. Check your connection and reload.') });
+if (cfg) start().catch(e => console.error(e));
 
 async function start() {
   const [A, F, Au, R] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js').catch(() => null)]);
   const app = A.initializeApp(cfg), db = F.getFirestore(app), auth = Au.getAuth(app);
   if (window.TALK_EMU) { Au.connectAuthEmulator(auth, 'http://127.0.0.1:9099', {disableWarnings: true}); F.connectFirestoreEmulator(db, '127.0.0.1', 8080) }
-  /* the NEON CITY game uses the same sign-in to put visitors in a shared city (Realtime Database) */
+  /* the game puts signed-in visitors in a shared city (Realtime Database) */
   if (R && cfg.databaseURL) try { const rdb = R.getDatabase(app); if (window.TALK_EMU) R.connectDatabaseEmulator(rdb, '127.0.0.1', 9000); window.NCNET = {D: R, rdb, user: null, owner: false}; dispatchEvent(new Event('ncnet')) } catch (e) { console.warn('city', e) }
   const city = (u, o) => { if (window.NCNET) { NCNET.user = u; NCNET.owner = o; dispatchEvent(new Event('ncnet')) } };
-  const {doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, limitToLast, limit, onSnapshot, serverTimestamp, increment} = F;
-  const baseTitle = document.title;
-
-  let me = null, owner = false, cur = null, curName = 'Host', subs = [], chatSub = null, convs = new Map(), ownerSeen = null, beatT = 0, firstList = true;
-  const off = () => { subs.forEach(u => u()); subs = []; if (chatSub) { chatSub(); chatSub = null } clearInterval(beatT) };
-
-  /* ----- presence ----- */
-  const ago = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago' };
-  const ownerOnline = () => !!(ownerSeen && ownerSeen.online && ownerSeen.at && Date.now() - ownerSeen.at.toMillis() < 90000);
-  function drawStatus() {
-    const on = ownerOnline(); $('tkDot').classList.toggle('on', on);
-    if (owner) status(on ? 'You are online. Visitors can call you.' : 'You are offline. Visitors can still leave messages.');
-    else status(on ? 'I’m online. Say hi or give me a call.' : 'I’m offline' + (ownerSeen && ownerSeen.at ? ', last seen ' + ago(Date.now() - ownerSeen.at.toMillis()) : '') + '. Leave a message and I’ll reply.');
-  }
-  onSnapshot(doc(db, 'status', 'owner'), s => { ownerSeen = s.data() || null; drawStatus() }, () => {});
-  setInterval(drawStatus, 30000);
-  function beat(on) { if (owner) setDoc(doc(db, 'status', 'owner'), {online: on !== false && $('tkAvail').checked, at: serverTimestamp()}).catch(() => {}) }
-  addEventListener('pagehide', () => beat(false));
-
-  /* ----- sign in / create account ----- */
-  let mode = 'in';
+  let me = null, mode = 'in', signing = null;
   document.querySelectorAll('.tab2').forEach(b => b.onclick = () => {
     mode = b.dataset.m; document.querySelectorAll('.tab2').forEach(x => x.classList.toggle('on', x === b));
     $('fName').hidden = mode !== 'up'; $('aGo').textContent = mode === 'up' ? 'Create account' : 'Sign in';
     $('aPass').autocomplete = mode === 'up' ? 'new-password' : 'current-password'; $('aMsg').textContent = '';
   });
-  const errText = e => ({'auth/invalid-credential': 'Wrong email or password.', 'auth/wrong-password': 'Wrong email or password.', 'auth/user-not-found': 'No account with that email. Create one instead.', 'auth/email-already-in-use': 'There is already an account with that email. Sign in instead.', 'auth/weak-password': 'Use at least 6 characters for the password.', 'auth/invalid-email': 'That email address doesn’t look right.', 'auth/too-many-requests': 'Too many attempts. Wait a minute and try again.', 'auth/network-request-failed': 'No connection. Check your internet and try again.'}[e.code] || 'Something went wrong (' + (e.code || e.message) + ').');
+  const errText = e => ({'auth/invalid-credential': 'Wrong email or password.', 'auth/wrong-password': 'Wrong email or password.', 'auth/user-not-found': 'No account with that email. Create one instead.', 'auth/email-already-in-use': 'There is already an account with that email. Sign in instead.', 'auth/weak-password': 'Use at least 6 characters for the password.', 'auth/invalid-email': 'That email address doesn’t look right.', 'auth/too-many-requests': 'Too many tries. Wait a minute and try again.', 'auth/network-request-failed': 'No connection. Check your internet and try again.'})[e.code] || 'Something went wrong. Please try again.';
   $('tkForm').onsubmit = async e => {
     e.preventDefault(); const email = $('aEmail').value.trim(), pass = $('aPass').value, name = $('aName').value.trim();
-    if (mode === 'up' && !name) { $('aMsg').textContent = 'Please tell me your name.'; return }
+    if (mode === 'up' && !name) { $('aMsg').textContent = 'Please choose a name.'; return }
     $('aGo').disabled = true; $('aMsg').textContent = mode === 'up' ? 'Creating your account…' : 'Signing in…';
     try {
       if (mode === 'up') { const c = await Au.createUserWithEmailAndPassword(auth, email, pass); await Au.updateProfile(c.user, {displayName: name}); Au.sendEmailVerification(c.user).catch(() => {}); await signedIn(c.user, true) }
@@ -4384,209 +4305,19 @@ async function start() {
     const email = $('aEmail').value.trim(); if (!email) { $('aMsg').textContent = 'Type your email above first, then tap “Forgot password?”.'; return }
     try { await Au.sendPasswordResetEmail(auth, email); $('aMsg').textContent = 'If that email has an account, a reset link is on its way.' } catch (er) { $('aMsg').textContent = errText(er) }
   };
-  $('tkOut').onclick = async () => { if (call) endCall(); beat(false); if (window.NCNET && NCNET.leave) await NCNET.leave(); await Au.signOut(auth) };
+  $('tkOut').onclick = async () => { if (window.NCNET && NCNET.leave) await NCNET.leave(); await Au.signOut(auth) };
   $('vResend').onclick = () => { if (me) Au.sendEmailVerification(me).then(() => $('vResend').textContent = 'Sent ✓', er => alert(errText(er))) };
   $('vDone').onclick = async () => { if (!me) return; await me.reload(); await me.getIdToken(true); signedIn(auth.currentUser, true) };
-
-  let signing = null;
   Au.onAuthStateChanged(auth, u => { if (u) signedIn(u); else signedOut() });
-  function signedOut() { off(); me = null; owner = false; city(null, false); document.querySelector('.tab2[data-m=in]').click(); $('tkAuth').hidden = false; $('tkApp').hidden = true; $('tkOut').hidden = true; $('tkWho').textContent = ''; document.title = baseTitle; drawStatus() }
+  function signedOut() { me = null; city(null, false); document.querySelector('.tab2[data-m=in]').click(); $('tkAuth').hidden = false; $('tkOut').hidden = true; $('tkVerify').hidden = true; $('aWho').textContent = 'Sign in to show up for other visitors and chat with them in the city.' }
   async function signedIn(u, force) {
     if (!force && signing === u.uid + u.emailVerified) return; signing = u.uid + u.emailVerified;
-    off(); me = u; owner = await getDoc(doc(db, 'owner', 'check')).then(() => true, () => false); city(u, owner);
-    $('tkAuth').hidden = true; $('tkApp').hidden = false; $('tkOut').hidden = false;
-    $('tkWho').textContent = owner ? 'Signed in as the owner' : 'Signed in as ' + (u.displayName || u.email);
-    $('tkVerify').hidden = owner || u.emailVerified; $('tkOwner').hidden = !owner; $('tkList').hidden = !owner; $('tkBlock').hidden = !owner;
-    $('tkGrid').classList.toggle('owner', owner); drawStatus();
-    if (owner) initOwner(); else await initVisitor();
+    me = u; const owner = await F.getDoc(F.doc(db, 'owner', 'check')).then(() => true, () => false); city(u, owner);
+    $('acct').hidden = false; $('tkAuth').hidden = true; $('tkOut').hidden = false;
+    const cu = auth.currentUser || u; $('tkVerify').hidden = owner || cu.emailVerified;
+    $('aWho').textContent = owner ? 'Signed in as the host' : 'Signed in as ' + (cu.displayName || cu.email);
     signing = null;
   }
-
-  /* ----- visitor ----- */
-  async function initVisitor() {
-    const name = (me.displayName || me.email.split('@')[0]).slice(0, 40);
-    try { await setDoc(doc(db, 'conversations', me.uid), {name, email: me.email}, {merge: true}) } catch (e) {}
-    openChat(me.uid, 'Host');
-    subs.push(onSnapshot(query(collection(db, 'calls'), where('vid', '==', me.uid), where('caller', '==', 'o'), where('state', '==', 'ringing')), ringing, () => {}));
-  }
-
-  /* ----- owner ----- */
-  function initOwner() {
-    $('tkAvail').checked = localStorage.getItem('tk.avail') !== '0';
-    $('tkAvail').onchange = () => { localStorage.setItem('tk.avail', $('tkAvail').checked ? '1' : '0'); beat() };
-    beat(); beatT = setInterval(beat, 25000);
-    $('tkNotif').hidden = !('Notification' in window) || Notification.permission === 'granted';
-    $('tkNotif').onclick = () => Notification.requestPermission().then(p => { $('tkNotif').hidden = p === 'granted' });
-    firstList = true;
-    subs.push(onSnapshot(query(collection(db, 'conversations'), orderBy('lastAt', 'desc'), limit(100)), snap => {
-      snap.docChanges().forEach(c => {
-        const d = c.doc.data();
-        if (!firstList && c.type !== 'removed' && d.lastFrom === 'v' && (d.unreadO || 0) > 0 && (document.hidden || cur !== c.doc.id)) alertNew(d.name || 'Someone', d.lastText || '');
-      });
-      firstList = false; convs = new Map(snap.docs.map(d => [d.id, d.data()])); drawList();
-    }, e => console.error(e)));
-    subs.push(onSnapshot(query(collection(db, 'calls'), where('caller', '==', 'v'), where('state', '==', 'ringing')), ringing, () => {}));
-    if (!cur) { $('tkPeer').textContent = 'Messages'; $('tkMsgs').innerHTML = '<div class="tk-empty">Pick a conversation on the left. New messages show up here as they arrive.</div>'; setCallBtns(false) }
-  }
-  function drawList() {
-    const L = $('tkList'); L.innerHTML = ''; let total = 0;
-    if (!convs.size) L.innerHTML = '<div class="none">No messages yet. When someone writes to you, they’ll appear here.</div>';
-    convs.forEach((d, id) => {
-      total += d.unreadO || 0;
-      const b = document.createElement('button'); b.className = 'it' + (id === cur ? ' on' : ''); b.type = 'button';
-      const t = document.createElement('b'); t.textContent = d.name || d.email || 'Visitor';
-      if (d.unreadO) { const s = document.createElement('i'); s.className = 'badge'; s.textContent = d.unreadO; t.appendChild(s) }
-      if (d.blocked) { const s = document.createElement('i'); s.className = 'badge'; s.style.background = '#666'; s.textContent = 'blocked'; t.appendChild(s) }
-      const p = document.createElement('span'); p.textContent = (d.lastFrom === 'o' ? 'You: ' : '') + (d.lastText || '') ;
-      const e = document.createElement('span'); e.textContent = d.email || '';
-      b.append(t, p, e); b.onclick = () => openChat(id, d.name || 'Visitor'); L.appendChild(b);
-    });
-    document.title = (total ? '(' + total + ') ' : '') + baseTitle;
-    if (cur && convs.has(cur)) $('tkBlock').textContent = convs.get(cur).blocked ? 'Unblock' : 'Block';
-  }
-  $('tkBack').onclick = () => { $('tkGrid').classList.remove('chatting'); cur = null; if (chatSub) { chatSub(); chatSub = null } drawList() };
-  $('tkBlock').onclick = async () => {
-    if (!cur) return; const b = !(convs.get(cur) || {}).blocked;
-    if (b && !confirm('Block ' + curName + '? They won’t be able to message or call you.')) return;
-    await updateDoc(doc(db, 'conversations', cur), {blocked: b}).catch(e => alert(e.message));
-  };
-
-  /* ----- chat ----- */
-  const setCallBtns = on => { $('cAudio').disabled = $('cVideo').disabled = !on };
-  function openChat(vid, name) {
-    cur = vid; curName = name; $('tkPeer').textContent = name; setCallBtns(true);
-    $('tkGrid').classList.add('chatting'); $('tkBack').hidden = !owner; if (owner) drawList();
-    if (chatSub) chatSub();
-    const box = $('tkMsgs'); box.innerHTML = '<div class="tk-empty">Loading…</div>'; let first = true;
-    chatSub = onSnapshot(query(collection(db, 'conversations', vid, 'messages'), orderBy('at'), limitToLast(200)), snap => {
-      if (!first) snap.docChanges().forEach(c => { const d = c.doc.data(); if (c.type === 'added' && d.from !== me.uid && !owner && document.hidden) alertNew('Host', d.text) });
-      first = false; const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80; box.innerHTML = '';
-      if (!snap.size) box.innerHTML = owner ? '<div class="tk-empty">No messages yet.</div>' : '<div class="tk-empty">Say hi 👋<br>I usually reply within a day. If the dot above is green, I’m here right now.</div>';
-      snap.docs.forEach(s => {
-        const d = s.data({serverTimestamps: 'estimate'}), el = document.createElement('div'), mine = d.from === me.uid;
-        el.className = 'msg ' + (d.kind === 'call' ? 'sys' : mine ? 'me' : 'them'); el.textContent = d.text;
-        if (d.at) { const t = document.createElement('time'), dt = d.at.toDate(); t.textContent = (dt.toDateString() === new Date().toDateString() ? '' : dt.toLocaleDateString(undefined, {day: 'numeric', month: 'short'}) + ' ') + dt.toLocaleTimeString(undefined, {hour: '2-digit', minute: '2-digit'}); el.appendChild(t) }
-        box.appendChild(el);
-      });
-      if (atBottom || first || snap.docChanges().some(c => c.doc.data().from === me.uid)) box.scrollTop = box.scrollHeight;
-      if (!document.hidden) updateDoc(doc(db, 'conversations', vid), owner ? {unreadO: 0} : {unreadV: 0}).catch(() => {});
-    }, e => { box.innerHTML = '<div class="tk-empty">Could not load messages.</div>'; console.error(e) });
-    setTimeout(() => { box.scrollTop = box.scrollHeight }, 300);
-  }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && me && cur) updateDoc(doc(db, 'conversations', cur), owner ? {unreadO: 0} : {unreadV: 0}).catch(() => {}) });
-  async function post(vid, text, kind) {
-    const m = {from: me.uid, text, at: serverTimestamp()}; if (kind) m.kind = kind;
-    await addDoc(collection(db, 'conversations', vid, 'messages'), m);
-    await updateDoc(doc(db, 'conversations', vid), {lastText: text.slice(0, 120), lastAt: serverTimestamp(), lastFrom: owner ? 'o' : 'v', [owner ? 'unreadV' : 'unreadO']: increment(1)}).catch(() => {});
-  }
-  $('tkSend').onsubmit = async e => {
-    e.preventDefault(); const t = $('tkText').value.trim(); if (!t || !cur) return; if (needVerify()) return; $('tkText').value = '';
-    try { await post(cur, t) } catch (er) { $('tkText').value = t; alert(er.code === 'permission-denied' ? 'This message could not be sent.' : 'Could not send. Check your connection.') }
-  };
-  function alertNew(who, text) {
-    ping(); if (document.hidden) document.title = '💬 ' + who + ' · ' + baseTitle;
-    try { if (owner && 'Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(who, {body: text}) } catch (e) {}
-  }
-  function tone(f, t, d, v) { try { const ac = window.getAC ? getAC() : null; if (!ac) return; const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .05) } catch (e) {} }
-  function ping() { try { const t = getAC().currentTime; tone(880, t, .15, .15); tone(1320, t + .12, .25, .12) } catch (e) {} }
-
-  /* ----- calls ----- */
-  let call = null, incoming = null, ringT = 0, tickT = 0;
-  const UI = $('callUI');
-  $('cAudio').onclick = () => cur && startCall(cur, 'audio');
-  $('cVideo').onclick = () => cur && startCall(cur, 'video');
-  function showCall(name, type, state) {
-    UI.hidden = false; UI.className = type === 'video' ? 'video' : ''; $('cName').textContent = name; $('cState').textContent = state;
-    $('cAv').textContent = (name || '?').trim().charAt(0).toUpperCase(); $('cAv').hidden = type === 'video';
-    $('rv').hidden = type !== 'video'; $('lv').hidden = type !== 'video'; $('cCam').hidden = type !== 'video';
-    $('cMute').classList.remove('off'); $('cCam').classList.remove('off'); document.body.style.overflow = 'hidden';
-  }
-  function ringtone(on) { clearInterval(ringT); if (!on) return; const r = () => { try { const t = getAC().currentTime; tone(620, t, .35, .18); tone(780, t + .4, .45, .18) } catch (e) {} }; r(); ringT = setInterval(r, 2200) }
-  async function media(type) {
-    try { navigator.audioSession && (navigator.audioSession.type = 'play-and-record') } catch (e) {}
-    try { return await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}, video: type === 'video' ? {facingMode: 'user', width: {ideal: 1280}, height: {ideal: 720}} : false}) }
-    catch (e) { alert(e.name === 'NotAllowedError' ? 'Please allow ' + (type === 'video' ? 'camera and microphone' : 'microphone') + ' access for this site, then try again.' : 'Could not start your ' + (type === 'video' ? 'camera' : 'microphone') + ' (' + e.name + ').'); return null }
-  }
-  function newPC(c) {
-    const pc = new RTCPeerConnection({iceServers: ICE}); c.pending = [];
-    pc.ontrack = e => { const s = e.streams[0] || new MediaStream([e.track]); if (c.type === 'video') $('rv').srcObject = s; $('ra').srcObject = c.type === 'video' ? null : s };
-    pc.onconnectionstatechange = () => {
-      if (call !== c) return; const s = pc.connectionState;
-      if (s === 'connected') { if (!c.t0) { c.t0 = Date.now(); clearInterval(tickT); tickT = setInterval(() => { const x = Math.floor((Date.now() - c.t0) / 1000); $('cState').textContent = Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0') }, 1000) } }
-      else if (s === 'disconnected') $('cState').textContent = 'Reconnecting…';
-      else if (s === 'failed') endCall('Could not connect. One of the networks blocks direct calls.');
-    };
-    c.pc = pc; return pc;
-  }
-  function listenCandidates(c, side) {
-    c.unsubs.push(onSnapshot(collection(c.ref, side), snap => snap.docChanges().forEach(ch => {
-      if (ch.type !== 'added') return; const cand = new RTCIceCandidate(ch.doc.data());
-      if (c.pc.remoteDescription) c.pc.addIceCandidate(cand).catch(() => {}); else c.pending.push(cand);
-    }), () => {}));
-  }
-  const flush = c => { c.pending.forEach(x => c.pc.addIceCandidate(x).catch(() => {})); c.pending = [] };
-  function watchCall(c) {
-    c.unsubs.push(onSnapshot(c.ref, async s => {
-      const d = s.data(); if (!d || call !== c) return;
-      if (d.answer && !c.pc.currentRemoteDescription && c.role === c.caller) { await c.pc.setRemoteDescription(d.answer); flush(c); $('cState').textContent = 'Connecting…' }
-      if (['declined', 'ended', 'missed', 'busy'].includes(d.state)) endCall({declined: (c.peer) + ' declined the call.', busy: c.peer + ' is on another call.', ended: c.t0 ? 'Call ended.' : 'Call cancelled.', missed: 'No answer.'}[d.state], true);
-    }, () => {}));
-  }
-  const needVerify = () => { if (owner || !me || me.emailVerified) return false; alert('Please verify your email first: tap the link we sent you, then “I’ve verified it”.'); return true };
-  async function startCall(vid, type) {
-    if (call || incoming) return; if (needVerify()) return;
-    if (!owner && !ownerOnline() && !confirm('I seem to be offline right now. Ring anyway?')) return;
-    const ls = await media(type); if (!ls) return;
-    const role = owner ? 'o' : 'v', ref = doc(collection(db, 'calls'));
-    const c = call = {ref, type, role, caller: role, vid, peer: owner ? curName : 'Host', ls, unsubs: []};
-    showCall(c.peer, type, 'Calling…'); UI.classList.add('ringing'); $('lv').srcObject = ls;
-    const pc = newPC(c); ls.getTracks().forEach(t => pc.addTrack(t, ls));
-    pc.onicecandidate = e => { if (e.candidate && call === c) addDoc(collection(ref, 'c_' + role), e.candidate.toJSON()).catch(() => {}) };
-    try {
-      const offer = await pc.createOffer();
-      await setDoc(ref, {vid, caller: role, type, state: 'ringing', name: owner ? 'Host' : (me.displayName || me.email), offer: {type: offer.type, sdp: offer.sdp}, at: serverTimestamp()});
-      await pc.setLocalDescription(offer);
-    } catch (e) { endCall(e.code === 'permission-denied' ? 'You can’t call right now.' : 'Could not start the call.', true); return }
-    watchCall(c); listenCandidates(c, 'c_' + (role === 'o' ? 'v' : 'o'));
-    c.timeout = setTimeout(() => { if (call === c && !c.t0 && !c.pc.currentRemoteDescription) { updateDoc(ref, {state: 'missed'}).catch(() => {}); post(vid, '📞 Missed ' + (type === 'video' ? 'video' : 'voice') + ' call', 'call').catch(() => {}) } }, 45000);
-  }
-  function ringing(snap) {
-    const fresh = snap.docs.filter(s => { const d = s.data(); return d.at && Date.now() - d.at.toMillis() < 60000 });
-    if (incoming && !snap.docs.some(s => s.id === incoming.id)) { incoming = null; ringtone(false); if (!call) closeUI() }
-    if (incoming || !fresh.length) return;
-    const s = fresh[0], d = s.data();
-    if (call) { updateDoc(s.ref, {state: 'busy'}).catch(() => {}); return }
-    incoming = {id: s.id, ref: s.ref, ...d};
-    showCall(d.name || 'Someone', d.type, 'Incoming ' + (d.type === 'video' ? 'video' : 'voice') + ' call…'); UI.classList.add('ringing');
-    $('cIn').hidden = false; $('cOn').hidden = true; $('lv').hidden = true; ringtone(true); alertNew(d.name || 'Someone', 'is calling you');
-  }
-  $('cDecline').onclick = () => { if (!incoming) return; updateDoc(incoming.ref, {state: 'declined'}).catch(() => {}); incoming = null; ringtone(false); closeUI() };
-  $('cAccept').onclick = async () => {
-    const inc = incoming; if (!inc) return; incoming = null; ringtone(false); $('cIn').hidden = true; $('cOn').hidden = false; $('cState').textContent = 'Connecting…';
-    const ls = await media(inc.type); if (!ls) { updateDoc(inc.ref, {state: 'declined'}).catch(() => {}); closeUI(); return }
-    const role = owner ? 'o' : 'v', c = call = {ref: inc.ref, type: inc.type, role, caller: inc.caller, vid: inc.vid, peer: inc.name || 'Visitor', ls, unsubs: []};
-    UI.classList.remove('ringing'); $('lv').hidden = inc.type !== 'video'; $('lv').srcObject = ls;
-    const pc = newPC(c); ls.getTracks().forEach(t => pc.addTrack(t, ls));
-    pc.onicecandidate = e => { if (e.candidate && call === c) addDoc(collection(c.ref, 'c_' + role), e.candidate.toJSON()).catch(() => {}) };
-    try {
-      await pc.setRemoteDescription(inc.offer); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans);
-      await updateDoc(c.ref, {answer: {type: ans.type, sdp: ans.sdp}, state: 'accepted'});
-    } catch (e) { endCall('Could not answer the call.'); return }
-    watchCall(c); listenCandidates(c, 'c_' + inc.caller);
-  };
-  $('cMute').onclick = () => { if (!call) return; const t = call.ls.getAudioTracks()[0]; if (t) { t.enabled = !t.enabled; $('cMute').classList.toggle('off', !t.enabled) } };
-  $('cCam').onclick = () => { if (!call) return; const t = call.ls.getVideoTracks()[0]; if (t) { t.enabled = !t.enabled; $('cCam').classList.toggle('off', !t.enabled) } };
-  $('cEnd').onclick = () => endCall();
-  function endCall(msg, remote) {
-    const c = call; if (!c) { closeUI(); return } call = null;
-    if (!remote) updateDoc(c.ref, {state: 'ended'}).catch(() => {});
-    clearTimeout(c.timeout); clearInterval(tickT); c.unsubs.forEach(u => u());
-    try { c.pc && c.pc.close() } catch (e) {} c.ls && c.ls.getTracks().forEach(t => t.stop());
-    $('rv').srcObject = $('lv').srcObject = $('ra').srcObject = null;
-    if (msg) { $('cState').textContent = msg; $('cOn').hidden = true; UI.classList.remove('ringing'); setTimeout(() => { if (!call && !incoming) closeUI() }, 1800) } else closeUI();
-  }
-  function closeUI() { UI.hidden = true; UI.className = ''; $('cIn').hidden = true; $('cOn').hidden = false; document.body.style.overflow = '' }
-  addEventListener('pagehide', () => { if (call) updateDoc(call.ref, {state: 'ended'}).catch(() => {}) });
 }
 </script>
 </body>
