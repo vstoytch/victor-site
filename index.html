@@ -690,6 +690,12 @@ const cam=new THREE.PerspectiveCamera(62,4/3,.2,1500);
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const ANI=Math.min(8,rd.capabilities.getMaxAnisotropy());
 const tex=(c,srgb,rep)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANI;return t};
+/* once a texture is on the GPU its CPU copy (canvas backing store, decoded image, compressed mip data) is dropped:
+   phones reload a page that holds too much memory. Textures that get redrawn later are marked userData.live. */
+const texFree=t=>{if(!t||t.userData.live||t.userData.freed||t.isRenderTargetTexture)return;const im=t.image;try{if(t.isCompressedTexture){if(!t.mipmaps||!t.mipmaps.length||!t.mipmaps[0].data)return;t.mipmaps=t.mipmaps.map(m=>({width:m.width,height:m.height,data:null}))}
+else if(im&&typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap)im.close();else if(im&&im.getContext&&im.width>1)im.width=im.height=1;else return;t.userData.freed=1}catch(_){}};
+function texSweep(){const seen=new Set(),add=v=>{if(v&&v.isTexture&&!seen.has(v)){seen.add(v);if(rd.properties.get(v).__webglInit)texFree(v);else if(!v.onUpdate)v.onUpdate=texFree}};
+sc.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){for(const k in m)add(m[k]);if(m.uniforms)for(const k in m.uniforms)add(m.uniforms[k].value)}})}
 const glowT=(()=>{const[c,x]=cv(128,128),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.22,'rgba(255,255,255,.5)');g.addColorStop(.55,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return tex(c)})();
 const fadeT=(()=>{const[c,x]=cv(4,128),g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.5,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,4,128);return tex(c)})();
 const addM=o=>new THREE.MeshBasicMaterial(Object.assign({map:glowT,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false},o));
@@ -1041,7 +1047,7 @@ const BBS=[];(function(){const tall=B.slice(0,NB).filter(b=>b.tb&&b.tb[5]-b.tb[4
 tall.forEach((b,i)=>{const tb=b.tb,n=b.z+b.d<H-30?[0,1]:[0,-1],y=Math.min(tb[5]-8,Math.max(tb[4]+8,24)),[c,x]=cv(512,256),t=tex(c,1),cx=(tb[0]+tb[2])/2,cz=n[1]>0?tb[3]+.35:tb[1]-.35;
 const m=new THREE.Mesh(new THREE.PlaneGeometry(20,10),new THREE.MeshBasicMaterial({map:t,color:new THREE.Color(1.5,1.5,1.5)}));m.position.set(cx,y,cz);if(n[1]<0)m.rotation.y=Math.PI;sc.add(m);
 const fr=new THREE.Mesh(new THREE.BoxGeometry(21,11,.5),new THREE.MeshStandardMaterial({color:0x0c0c10,roughness:.5,metalness:.6}));fr.position.set(cx,y,cz-n[1]*.3);sc.add(fr);
-BBS.push({x,t,k:i%3});SL.push({x:cx,y,z:cz+n[1]*4,c:LC(0x9070ff)})})})();
+t.userData.live=1;BBS.push({x,t,k:i%3});SL.push({x:cx,y,z:cz+n[1]*4,c:LC(0x9070ff)})})})();
 function drawBB(o,t){const x=o.x,w=512,h=256;x.save();
 if(o.k===0){const hu=(t*18)%360,g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'hsl('+hu+',90%,22%)');g.addColorStop(1,'hsl('+(hu+80)+',90%,10%)');x.fillStyle=g;x.fillRect(0,0,w,h);
 x.font='900 84px sans-serif';x.textAlign='center';x.textBaseline='middle';const gl=Math.sin(t*5.3)>.96?(Math.random()*18-9):0;
@@ -2529,7 +2535,7 @@ const SHU=neonTex(512,256,(x,w,h)=>{x.fillStyle='#6a6e74';x.fillRect(0,0,w,h);x.
 for(let i=0;i<9;i++){x.fillStyle=['#e8d040','#e04050','#40a0e0','#f0f0f0','#40c070'][i%5];x.fillRect(R()*460,40+R()*150,26+R()*30,34+R()*30)}x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,w,14)});
 const TRP=neonTex(256,64,(x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#e8e8e0':['#d8282a','#1a5ad0','#e8a020','#1a9a4a'][Math.floor(i/2)%4];x.fillRect(i*32,0,32,h)}x.fillStyle='rgba(0,0,0,.15)';x.fillRect(0,h-6,w,6)});TRP.wrapS=THREE.RepeatWrapping;
 /* LED walls behind the DJs: redrawn a few times a second */
-const LED=V.filter(v=>v.t==='club').map(v=>{const[c,x]=cv(256,128),t=tex(c,1);return{v,c,x,t}});
+const LED=V.filter(v=>v.t==='club').map(v=>{const[c,x]=cv(256,128),t=tex(c,1);t.userData.live=1;return{v,c,x,t}});
 /* ---- the street: wet concrete over both blocks ---- */
 BKR.forEach(r=>{const g=GB(),e=1.6;top(g,r.x-e,r.z-e,r.x+r.w+e,r.z+r.d+e,FY,4);sides(g,r.x-e,r.z-e,r.x+r.w+e,r.z+r.d+e,0,FY,null,4,4);mesh(g,new THREE.MeshStandardMaterial({map:SOI.LNT,roughness:.42,metalness:.12,color:new THREE.Color(.6,.58,.6),envMapIntensity:.55}))});
 const RG=GB(),FA=GB(),OG=GB(),LT=GB(),FL=GB(),SG=GB(),BI=GB(),SH=GB(),SU=GB(),TP=GB();
@@ -2755,7 +2761,9 @@ vec3 H=normalize(Lk+Vv);float nh=max(dot(Nn,H),0.),sp=pEy>.5?pow(nh,500.)*30.:pH
 reflectedLight.directSpecular+=pKey*sp*max(ndl,0.);float fr=pow(1.-clamp(dot(Nn,Vv),0.,1.),3.);reflectedLight.directSpecular+=pRim*fr*(pCl>.5?.8:pSk>.5?.45:pHr>.5?.4:.4)*(.55+.45*Nn.y);}`)};
 m.customProgramCacheKey=()=>'ppl'+(c?col:'')+(m.normalMap?'n':'');return m}
 const uniMat=(mat,col)=>pplMat(mat.userData.src||mat,col);
-const pplPrep=sc0=>sc0.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;o.material=pplMat(o.material,null)}});
+/* on phones the people atlases go to the GPU at half size (2048 to 1024): a quarter of the memory, and a phone screen cannot show the difference */
+const pplHalf=t=>{const im=t&&t.image;if(!mob||!im||t.isCompressedTexture||!(im.width>1024)||t.userData.half)return;try{const c=document.createElement('canvas');c.width=im.width>>1;c.height=im.height>>1;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(im.close)im.close();t.image=c;t.userData.half=1;t.needsUpdate=true}catch(_){}};
+const pplPrep=sc0=>sc0.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const m0=o.material;if(m0){pplHalf(m0.map);pplHalf(m0.normalMap)}o.material=pplMat(o.material,null)}});
 function mkAny(col,id,amb){const dn=DNC[id],hk=HST[id];if((dn&&!(TPL[dn]&&DCLIPS))||(hk&&!TPL[hk])){const g=new THREE.Group();g.userData={pend:1};sc.add(g);return g}
 if(!tpl&&!dn)return mkPerson(col);
 const u=UNI[id],ks=Object.keys(TPL).filter(k=>k[0]!=='d'&&k[0]!=='h');let k=dn||hk||(u&&TPL[u[0]]?u[0]:GEN[id]||CROWDP[hs(id)%CROWDP.length]);if(!TPL[k])k=ks[hs(id)%ks.length];
@@ -3467,7 +3475,7 @@ const tile=(a,b2,n)=>ctex(256,256,(x,w,h)=>{const s=w/n;for(let i=0;i<n;i++)for(
 const nightWin=ctex(512,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#060a1c');g.addColorStop(.6,'#1a1430');g.addColorStop(1,'#3a2030');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#fff8e0';x.beginPath();x.arc(420,48,16,0,7);x.fill();
 for(let px=0;px<w;){const bw=18+Math.random()*40,bh=40+Math.random()*150;x.fillStyle='#0b0b14';x.fillRect(px,h-bh,bw,bh);for(let yy=h-bh+6;yy<h-4;yy+=9)for(let xx=px+4;xx<px+bw-4;xx+=7)if(Math.random()<.35){x.fillStyle=Math.random()<.2?'#ff5ad0':'#ffd890';x.fillRect(xx,yy,3,4)}px+=bw+2}
 x.fillStyle='#10131c';x.fillRect(0,0,w,8);x.fillRect(0,h-8,w,8);x.fillRect(0,0,8,h);x.fillRect(w-8,0,8,h);x.fillRect(w/2-4,0,8,h)});
-const signCanvas=(w,h)=>{const[c,x]=cv(w,h);const t=tex(c,1);return{c,x,t}};
+const signCanvas=(w,h)=>{const[c,x]=cv(w,h);const t=tex(c,1);t.userData.live=1;return{c,x,t}};
 /* ---------- the transit loops ---------- */
 const LA={x0:CELL,x1:9*CELL,z0:CELL,z1:6*CELL,k:'bus',fare:10,n:'baht bus',dwell:7,S:[],every:3},LB={x0:2*CELL,x1:7*CELL,z0:2*CELL,z1:5*CELL,k:'tuk',fare:40,n:'tuk-tuk',dwell:6,S:[],every:2},V=[];
 const DOORS=[];
@@ -4471,7 +4479,7 @@ let pr='';if(st==='play'&&near){const kb=!touchUI||padAct();if(near.ia)pr=iaProm
 else if(near.amb)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Say hi</button>';else pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Talk to '+esc(near.name)+'</button>'+(near.kind==='npc'?'<button data-a="follow">'+(kb?'<b>F</b> ':'')+(near.fol?'Stop following':'Follow me')+'</button>':'')}
 pr=padLbl(pr);if(pr!==lastPr){lastPr=pr;gpr.innerHTML=pr}}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function loop(t){const rdt=(t-last)/1000||0,dt=Math.min(rdt,.05);last=t;drsTick(rdt);padTick(dt);
+function loop(t){const rdt=(t-last)/1000||0,dt=Math.min(rdt,.05);last=t;if(t>(loop.sw||3000)){loop.sw=t+4000;try{texSweep()}catch(_){}}drsTick(rdt);padTick(dt);
 simstep(dt);const kk=1-Math.pow(.002,dt);others.forEach(o=>{if(Math.abs(o.tx-o.x)+Math.abs(o.tz-o.z)>25){o.x=o.tx;o.z=o.tz}o.x+=(o.tx-o.x)*kk;o.z+=(o.tz-o.z)*kk;o.yaw+=na(o.tyaw-o.yaw)*kk;o.y+=(o.ty-o.y)*kk});
 if(joined){netT+=dt;if(netT>=.1)sendState()}
 if(onScr)render(t,dt);requestAnimationFrame(loop)}
