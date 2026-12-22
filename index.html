@@ -689,11 +689,10 @@ const sc=new THREE.Scene();sc.fog=new THREE.FogExp2(FOGC,.0048);sc.background=FO
 const cam=new THREE.PerspectiveCamera(62,4/3,.2,1500);
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const ANI=Math.min(8,rd.capabilities.getMaxAnisotropy());
-const tex=(c,srgb,rep)=>{const t=new THREE.CanvasTexture(c);if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANI;return t};
-/* once a texture is on the GPU its CPU copy (canvas backing store, decoded image, compressed mip data) is dropped:
+const tex=(c,srgb,rep)=>{const t=new THREE.CanvasTexture(c);t.userData.own=1;if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=ANI;return t};
+/* once one of the city's own canvas textures is on the GPU its canvas is shrunk (people and model textures are never touched):
    phones reload a page that holds too much memory. Textures that get redrawn later are marked userData.live. */
-const texFree=t=>{if(!t||t.userData.live||t.userData.freed||t.isRenderTargetTexture)return;const im=t.image;try{if(t.isCompressedTexture){if(!t.mipmaps||!t.mipmaps.length||!t.mipmaps[0].data)return;t.mipmaps=t.mipmaps.map(m=>({width:m.width,height:m.height,data:null}))}
-else if(im&&typeof ImageBitmap!=='undefined'&&im instanceof ImageBitmap)im.close();else if(im&&im.getContext&&im.width>1)im.width=im.height=1;else return;t.userData.freed=1}catch(_){}};
+const texFree=t=>{if(!t||!t.userData.own||t.userData.live||t.userData.freed)return;const im=t.image;try{if(im&&im.getContext&&im.width>1){im.width=im.height=1;t.userData.freed=1}}catch(_){}};
 function texSweep(){const seen=new Set(),add=v=>{if(v&&v.isTexture&&!seen.has(v)){seen.add(v);if(rd.properties.get(v).__webglInit)texFree(v);else if(!v.onUpdate)v.onUpdate=texFree}};
 sc.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){for(const k in m)add(m[k]);if(m.uniforms)for(const k in m.uniforms)add(m.uniforms[k].value)}})}
 const glowT=(()=>{const[c,x]=cv(128,128),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.22,'rgba(255,255,255,.5)');g.addColorStop(.55,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return tex(c)})();
@@ -2762,7 +2761,9 @@ reflectedLight.directSpecular+=pKey*sp*max(ndl,0.);float fr=pow(1.-clamp(dot(Nn,
 m.customProgramCacheKey=()=>'ppl'+(c?col:'')+(m.normalMap?'n':'');return m}
 const uniMat=(mat,col)=>pplMat(mat.userData.src||mat,col);
 /* on phones the people atlases go to the GPU at half size (2048 to 1024): a quarter of the memory, and a phone screen cannot show the difference */
-const pplHalf=t=>{const im=t&&t.image;if(!mob||!im||t.isCompressedTexture||!(im.width>1024)||t.userData.half)return;try{const c=document.createElement('canvas');c.width=im.width>>1;c.height=im.height>>1;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(im.close)im.close();t.image=c;t.userData.half=1;t.needsUpdate=true}catch(_){}};
+/* the copy is checked (an iPhone can hand back a blank canvas when its canvas memory is full, and a blank atlas makes people invisible) */
+const pplHalf=t=>{const im=t&&t.image;if(!mob||!im||t.isCompressedTexture||!(im.width>1024)||t.userData.half)return;try{const c=document.createElement('canvas');c.width=im.width>>1;c.height=im.height>>1;const x=c.getContext('2d');if(!x)return;x.drawImage(im,0,0,c.width,c.height);
+const a=x.getImageData(c.width>>2,c.height>>1,1,1).data[3],b=x.getImageData(c.width>>3,c.height>>2,1,1).data[3];if(!a&&!b){c.width=c.height=0;return}t.image=c;t.userData.half=1;t.needsUpdate=true}catch(_){}};
 const pplPrep=sc0=>sc0.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;const m0=o.material;if(m0){pplHalf(m0.map);pplHalf(m0.normalMap)}o.material=pplMat(o.material,null)}});
 function mkAny(col,id,amb){const dn=DNC[id],hk=HST[id];if((dn&&!(TPL[dn]&&DCLIPS))||(hk&&!TPL[hk])){const g=new THREE.Group();g.userData={pend:1};sc.add(g);return g}
 if(!tpl&&!dn)return mkPerson(col);
