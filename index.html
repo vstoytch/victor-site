@@ -1964,6 +1964,10 @@ x.fillStyle='#2a2c30';x.fillRect(wx+ww/2-1,wy,2,wh);x.strokeStyle='rgba(18,18,20
 x.fillStyle='rgba(28,30,18,.2)';x.fillRect(wx+8,wy+wh+3,ww-16,26+R()*44);
 if(R()<.6){const ax=wx+ww/2-19+(R()-.5)*34,ay=wy+wh+7;x.fillStyle='#e6e6e2';x.fillRect(ax,ay,38,25);x.fillStyle='#8e8e8c';for(let g=0;g<5;g++)x.fillRect(ax+4,ay+4+g*4,30,1.5);x.fillStyle='rgba(0,0,0,.3)';x.fillRect(ax,ay+25,38,3)}}
 if(R()<.55){x.fillStyle='rgba(28,28,32,.9)';const ry=py(y0+1.1);x.fillRect(ox+12,ry,232,3);for(let q=ox+14;q<ox+242;q+=7)x.fillRect(q,ry,2,py(y0+.3)-ry);if(R()<.5){for(let q=0;q<5;q++){x.fillStyle=['#e8e0d0','#d04050','#4060c0','#f0c040'][q%4];x.fillRect(ox+30+q*16+R()*8,ry+4,10,18+R()*10)}}}}
+/* tropical weathering: rain streaks running down from the roof and the sills, a mouldy band above the shutters */
+for(let q=0;q<34;q++){const sx=ox+4+R()*248,sy=q<12?py(14.2)+R()*10:py(3.3+Math.floor(R()*3)*3.65+1.05)+R()*6,sl=40+R()*150,sw=1.5+R()*6,g=x.createLinearGradient(0,sy,0,sy+sl);
+g.addColorStop(0,'rgba(24,26,20,'+(.16+R()*.18)+')');g.addColorStop(1,'rgba(24,26,20,0)');x.fillStyle=g;x.fillRect(sx,sy,sw,sl)}
+{const g=x.createLinearGradient(0,py(4.4),0,py(3.3));g.addColorStop(0,'rgba(40,46,30,0)');g.addColorStop(1,'rgba(40,46,30,.28)');x.fillStyle=g;x.fillRect(ox,py(4.4),256,py(3.3)-py(4.4))}
 x.fillStyle='rgba(0,0,0,.28)';x.fillRect(ox,0,256,py(14.25))}
 const t=tex(c,1),te=tex(e,1);return[t,te]})();
 const INT=(()=>{const[c,x]=cv(2048,1024),[e,y]=cv(2048,1024);y.fillStyle='#000';y.fillRect(0,0,2048,1024);
@@ -2006,7 +2010,28 @@ const FLT=neonTex(256,256,(x,w,h)=>{for(let j=0;j<4;j++)for(let i=0;i<4;i++){con
 x.fillStyle='#5a5652';for(let k=0;k<=4;k++){x.fillRect(k*64-1,0,3,h);x.fillRect(0,k*64-1,w,3)}});FLT.wrapS=FLT.wrapT=THREE.RepeatWrapping;
 const C4T=neonTex(64,64,(x)=>{x.fillStyle='#1a4ad0';x.fillRect(0,0,64,64);for(let j=0;j<6;j++)for(let i=0;i<7;i++){x.fillStyle=Math.random()<.45?(Math.random()<.5?'#e82a2a':'#f0d020'):'#0a1a40';x.beginPath();x.arc(5+i*9,6+j*10,3.4,0,7);x.fill()}});
 /* ---- the lane: wet concrete over the whole lot ---- */
-{const g=GB(),e=1.6;top(g,X0-e,SZ0-e,X1+e,SZ1+e,FY,4);sides(g,X0-e,SZ0-e,X1+e,SZ1+e,0,FY,null,4,4);old(mesh(g,new THREE.MeshStandardMaterial({map:LNT,roughness:.45,metalness:.12,color:new THREE.Color(.62,.6,.62),envMapIntensity:.55})))}
+{const g=GB(),e=1.6;top(g,X0-e,SZ0-e,X1+e,SZ1+e,FY,4);sides(g,X0-e,SZ0-e,X1+e,SZ1+e,0,FY,null,4,4);
+const lm=new THREE.MeshStandardMaterial({map:LNT,roughness:.45,metalness:.12,color:new THREE.Color(.62,.6,.62),envMapIntensity:.55}),lo=old(mesh(g,lm));
+/* wet lane: puddles everywhere (shinier, darker); on High it also reuses the street's mirror (no extra render) so the neon reflects in the puddles, with rain ripples */
+const LU={rTM:{value:refl?refl.material.uniforms.textureMatrix.value:new THREE.Matrix4()},rInv:{value:new THREE.Matrix4()},rTex:{value:refl?refl.getRenderTarget().texture:null},rOn:{value:0},rT:{value:0}};
+if(refl){refl.updateMatrixWorld(true);LU.rInv.value.copy(refl.matrixWorld).invert();
+/* the lane stays out of the mirror's own render (it would read the texture being drawn, and nothing it would add is visible) */
+const RB=refl.onBeforeRender;refl.onBeforeRender=function(){const v=lo.visible;lo.visible=false;try{RB.apply(this,arguments)}finally{lo.visible=v}}}
+lm.onBeforeCompile=sh=>{Object.assign(sh.uniforms,LU);
+sh.vertexShader=sh.vertexShader.replace('void main() {','uniform mat4 rTM,rInv;varying vec3 vWp;varying vec4 vR;\nvoid main() {').replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vR=rTM*rInv*vec4(vWp,1.);');
+sh.fragmentShader=sh.fragmentShader.replace('void main() {',`uniform sampler2D rTex;uniform float rOn,rT;varying vec3 vWp;varying vec4 vR;
+float lh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.545);}
+float ln(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(lh(i),lh(i+vec2(1,0)),f.x),mix(lh(i+vec2(0,1)),lh(i+vec2(1,1)),f.x),f.y);}
+void main() {
+float lwet=smoothstep(.48,.62,ln(vWp.xz*.33)*.65+ln(vWp.xz*1.1)*.35)*step(${FY.toFixed(3)}-.01,vWp.y);`)
+.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=1.-lwet*.45;')
+.replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.06,lwet);')
+.replace('#include <opaque_fragment>',`if(rOn>.5&&vWp.y>${FY.toFixed(3)}-.01){float rip=ln(vWp.xz*2.3+vec2(0.,rT*1.7))-.5+(ln(vWp.xz*5.1-vec2(rT*2.3,0.))-.5)*.6;
+vec2 ruv=vR.xy/vR.w+vec2(rip*mix(.014,.005,lwet),rip*.004);float bl=mix(.016,.003,lwet);
+vec3 rc=texture2D(rTex,ruv).rgb*.4+(texture2D(rTex,ruv+vec2(0.,bl)).rgb+texture2D(rTex,ruv-vec2(0.,bl)).rgb)*.3;
+vec3 V=normalize(cameraPosition-vWp);float fr=.22+.78*pow(1.-max(V.y,0.),5.);outgoingLight+=rc*mix(.12,.8,lwet)*fr;}
+#include <opaque_fragment>`)};
+lo.onBeforeRender=()=>{LU.rOn.value=refl&&refl.visible?1:0;LU.rT.value=performance.now()*.001%1000}}
 const RG=GB(),FA=GB(),FAI=GB(),IN=GB(),OG=GB(),LT=GB(),FL=GB(),SG=GB(),VS=GB();
 const U=(k,a,c)=>[k/4+3/1024,a/HT,(k+1)/4-3/1024,c/HT],UP=(k,a,c)=>[k/4+1/1024,a/HT,k/4+6/1024,c/HT];
 const FLC=[0xf0e6d4,0xf4d8d8,0xe0d4c0,0xd8e4ea];
