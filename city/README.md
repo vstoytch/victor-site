@@ -10,4 +10,16 @@
 
 Raise `r=` in the import in `index.html` after changing `light.js`.
 
+# Soi Buakhao up close
+
+`buakhao.js` is the detailed Soi Buakhao, on Medium, High and Ultra. It is loaded the first time somebody walks through one of the gates, behind a loading screen; Low keeps the simple street.
+
+- While you are inside, only the soi runs: everything else is taken out of the scene and its simulation waits (`ZN` in `index.html`: `split`, `join`, `wants`). Walking out, riding off on a taxi or switching to Low brings the city back.
+- The bars, stalls and clubs are built from the same list as the simple street (`BK.V`), so seats, menus, collisions and other players keep their places. Change the layout there and both follow.
+- It draws with its own light, wet-road mirror, shading and film look. The dance floor, lasers, LED walls, bulbs, flags and people are the game's own.
+- If it cannot load, the simple street stays.
+- The building kit comes from Daybook's `worlds/soi/soi.js`.
+
+Raise `r=` in the import in `index.html` after changing `buakhao.js`.
+
 `ultra.js` and `soi6.json` belong to the detailed Soi 6, see `src/README.md`.

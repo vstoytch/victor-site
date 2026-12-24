@@ -59,6 +59,9 @@ footer{text-align:center;color:var(--mut);padding:60px 22px 40px;font:14px -appl
 #np{font:600 14px -apple-system,"Segoe UI",sans-serif;color:var(--mut)}
 #gbox{position:relative;width:100%;aspect-ratio:4/3;max-height:80vh;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0a0614;touch-action:none;cursor:pointer}
 #gbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gld{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 42%,#2a0e2c 0,#0d0714 62%,#07040c 100%);color:#fff;text-align:center;opacity:0;transition:opacity .2s;cursor:default}#gld.on{opacity:1}
+#gld b{font:italic 900 clamp(28px,7vw,54px)/1.05 -apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#ff8ad4;text-shadow:0 0 8px #ff3ab8,0 0 34px rgba(255,58,184,.6)}#gld em{font:700 clamp(16px,3.6vw,24px) -apple-system,"Segoe UI",sans-serif;font-style:normal;color:#ffd23a;text-shadow:0 0 14px rgba(255,176,42,.6)}
+#gld p{width:min(62%,320px);height:5px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden;margin:10px 0 0}#gld i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#ff3ab8,#ffb02a);transition:width .18s}#gld span{font:600 14px -apple-system,"Segoe UI",sans-serif;color:rgba(255,255,255,.75)}
 #gui{position:absolute;inset:0;pointer-events:none;font:600 13px -apple-system,"Segoe UI",sans-serif;display:none}#gui.on{display:block}
 #gui button{pointer-events:auto;cursor:pointer;border:1px solid rgba(0,232,255,.55);background:rgba(8,4,20,.78);color:#fff;border-radius:20px;font:inherit;-webkit-tap-highlight-color:transparent}
 #gpr{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);display:flex;gap:8px;white-space:nowrap}#gpr button{padding:7px 13px}#gpr b{color:#00e8ff;margin-right:3px}
@@ -201,7 +204,7 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 <section id="game" class="reveal">
 <h2>Game</h2>
 <p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. No goals, just explore. Talk to the locals, chat and wave with other visitors (sign in below the game to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi. Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
-<div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button><button data-a="fs" title="Full screen" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div><div id="grot"><div style="font-size:44px">📱↻</div><div>Turn your phone sideways to play full screen</div><div style="font-weight:500;font-size:13px;opacity:.75">If it does not turn, switch off rotation lock. Tap to play upright.</div></div></div>
+<div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gld" hidden aria-live="polite"><b>SOI BUAKHAO</b><em>ซอยบัวขาว</em><p><i></i></p><span></span></div><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button><button data-a="fs" title="Full screen" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div><div id="grot"><div style="font-size:44px">📱↻</div><div>Turn your phone sideways to play full screen</div><div style="font-weight:500;font-size:13px;opacity:.75">If it does not turn, switch off rotation lock. Tap to play upright.</div></div></div>
 <div class="ctl"><button class="btn" id="glive">Sign in to meet people</button><button class="btn" id="gfx">Graphics: High</button><button class="btn" id="gfsc"><svg width="15" height="15" style="vertical-align:-2px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button><a class="btn" id="gdon" href="https://donate.stripe.com/5kQcMY9UG9le7XAdlT9ws00" target="_blank" rel="noopener">💛 Donate 1 CHF to expand the game</a><span id="gst" class="mut"></span></div>
 <div class="card talk" id="acct" hidden>
 <div class="tk-top"><span id="aWho" class="mut small">Sign in to show up for other visitors and chat with them in the city.</span><span class="sp"></span><button class="btn" id="tkOut" hidden>Sign out</button></div>
@@ -1318,7 +1321,7 @@ function applyQ(){const g2=Math.min(gq,2);if(gq===3&&!ULT.m){if(comp&&gtao&&grad
 useComp=!!comp&&gq>0;rd.outputColorSpace=useComp?THREE.LinearSRGBColorSpace:THREE.SRGBColorSpace;
 const mir=!!refl&&gq>=2;if(refl){refl.visible=mir;shCatch.visible=mir}gStd.visible=!mir;streaks.visible=!mir;
 FAC.near.value=[0,70,130][g2];sun.castShadow=gq>0;SPL.visible=gq>=2;if(gtao)gtao.enabled=gq>=2;const ms=gq>=2?2048:1024;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}
-RN=0;ltT=0;if(gq===3&&!ULT.m){if(gfxb.textContent.indexOf('Loading')<0)gfxb.textContent='Loading Ultra\u2026'}else gfxb.textContent='Graphics: '+['Low','Medium','High','Ultra'][gq];size()}
+RN=0;ltT=0;if(gq===3&&!ULT.m){if(gfxb.textContent.indexOf('Loading')<0)gfxb.textContent='Loading Ultra\u2026'}else gfxb.textContent='Graphics: '+['Low','Medium','High','Ultra'][gq];if(ZN.m)ZN.m.quality(gq);size()}
 /* ---------- Pattaya secrets (scenery) ---------- */
 const EGG={};
 function neonTex(w,h,draw){const[c,x]=cv(w,h);draw(x,w,h);return tex(c,1)}
@@ -2365,7 +2368,7 @@ mesh(OG,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,metalnes
 {const m=new THREE.Mesh(geo(FL),new THREE.MeshStandardMaterial({map:SOI.FLT,vertexColors:true,roughness:.3,metalness:.05,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.receiveShadow=true;IG.add(m)}
 {const m=new THREE.Mesh(geo(SG),new THREE.MeshBasicMaterial({map:BNT,color:new THREE.Color(1.5,1.5,1.5)}));IG.add(m)}
 /* LED walls */
-LED.forEach(L=>{const v=L.v,m=new THREE.Mesh(new THREE.PlaneGeometry(L.v.LED.x1-L.v.LED.x0,3.2),new THREE.MeshBasicMaterial({map:L.t,color:new THREE.Color(1.3,1.3,1.3)}));m.position.set((v.LED.x0+v.LED.x1)/2,FY+1.3+1.6,v.zb+v.dz*.05);m.rotation.y=v.s<0?0:Math.PI;IG.add(m)});
+LED.forEach(L=>{const v=L.v,m=new THREE.Mesh(new THREE.PlaneGeometry(L.v.LED.x1-L.v.LED.x0,3.2),new THREE.MeshBasicMaterial({map:L.t,color:new THREE.Color(1.3,1.3,1.3)}));m.position.set((v.LED.x0+v.LED.x1)/2,FY+1.3+1.6,v.zb+v.dz*.05);m.rotation.y=v.s<0?0:Math.PI;IG.add(m);L.m=m});
 /* dance floor tiles, speakers, moving-head beams, lasers */
 const dfl=inst(new THREE.BoxGeometry(1,.02,1),new THREE.MeshBasicMaterial({color:0xffffff}),DFL.length);DFL.forEach((d,q)=>{put(dfl,q,d.x,FY+.012,d.z,0,[d.w,1,d.d]);dfl.setColorAt(q,new THREE.Color(0,0,0))});
 const spk=inst(new THREE.CylinderGeometry(.26,.26,.03,16),new THREE.MeshStandardMaterial({color:0x2a2a2e,roughness:.4,metalness:.4}),SPK.length);SPK.forEach((p,q)=>put(spk,q,p.x,p.y,p.z,0,1,Math.PI/2));
@@ -2434,7 +2437,7 @@ SMS.forEach(o=>{const u=o.userData;u.t+=dt*.35;if(u.t>1)u.t-=1;const t=u.t;o.pos
 const inLot=(x,z,m)=>inBk(x,z,m),venAt=(x,z)=>{if(!inBk(x,z))return -1;if(Math.abs(z-ZC)<KLH)return -1;const v=V.find(o=>x>=o.x0&&x<o.x1&&(o.s<0?z<L0:z>L1));return v?v.i:-1};
 const cov=(x,z,m)=>{const i=venAt(x,z);if(i<0)return false;const v=V[i];return !v.open&&x>v.x0+(m||0)&&x<v.x1-(m||0)};
 const IA=[];V.forEach(v=>{if(v.IA)IA.push(v.IA);if(v.BIA)IA.push(v.BIA)});
-return{IG,V,IA,anim,inLot,venAt,cov,ZC,L0,L1,cx,cz:ZC,X0:BKR[0].x,X1:BKR[1].x+BKR[1].w,GAP:[BKR[0].x+BKR[0].w,BKR[1].x],BPM}})();
+return{IG,V,IA,anim,inLot,venAt,cov,ZC,L0,L1,cx,cz:ZC,X0:BKR[0].x,X1:BKR[1].x+BKR[1].w,GAP:[BKR[0].x+BKR[0].w,BKR[1].x],BPM,WP,BP,DY:[dfl,bul,flg,...beams,...LAS.map(l=>l.o),...LED.map(L=>L.m)]}})();
 
 function mkPerson(col){const g=new THREE.Group(),jm=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.2,emissive:col,emissiveIntensity:.08}),pm=new THREE.MeshStandardMaterial({color:0x15131c,roughness:.7}),sk=new THREE.MeshStandardMaterial({color:0xc99a7a,roughness:.7}),gl=new THREE.MeshBasicMaterial({color:col});
 const add=(geo,mat,par,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m};
@@ -3077,8 +3080,8 @@ walkers.push(addBK(id,'',0xcccccc,{x,z,yaw:Math.random()*6},'walk',{amb:true,sl:
 /* scooters */
 const bkRiders=[0,1,2].map(j=>addBK('bs'+j,'',0xcccccc,{x:j%2?BK.X1-1.5:BK.X0+1.5,z:BK.ZC+(j%2?1.6:-1.6),yaw:j%2?Math.PI:0},'ride',{amb:true,pose:'ride',dir:j%2?-1:1,v:0,wait:j*5,bike:mkScoot([0xe8e8ec,0x1a1a1e,0xc81a2a][j]),sl:['Beep beep!','Sorry krub!']}));
 /* parked scooters along the street */
-BKR.forEach((r,j)=>{for(let q=0;q<7;q++){const s=q%2?1:-1,x=r.x+2+q*5.2+(j?1.3:0),z=s<0?BK.L0+.9:BK.L1-.9;if(BK.venAt(x,z+(s<0?-1.2:1.2))>=0&&BV[BK.venAt(x,z+(s<0?-1.2:1.2))].t==='club')continue;
-const g=mkScoot([0x1a1a1e,0xe8e8ec,0x1a3a9a,0xff5aa8,0x8a1a1a][(q+j)%5],1);g.position.set(x,.145,z);g.rotation.y=-(s<0?-Math.PI/2:Math.PI/2)+(q%3-1)*.25;B.push({x:x-.45,z:z-.45,w:.9,d:.9})}});
+const BKSC=[];BKR.forEach((r,j)=>{for(let q=0;q<7;q++){const s=q%2?1:-1,x=r.x+2+q*5.2+(j?1.3:0),z=s<0?BK.L0+.9:BK.L1-.9;if(BK.venAt(x,z+(s<0?-1.2:1.2))>=0&&BV[BK.venAt(x,z+(s<0?-1.2:1.2))].t==='club')continue;
+const sco=[0x1a1a1e,0xe8e8ec,0x1a3a9a,0xff5aa8,0x8a1a1a][(q+j)%5],g=mkScoot(sco,1);g.position.set(x,.145,z);g.rotation.y=-(s<0?-Math.PI/2:Math.PI/2)+(q%3-1)*.25;BKSC.push({x,z,ry:g.rotation.y,c:sco});B.push({x:x-.45,z:z-.45,w:.9,d:.9})}});
 /* ---- talking ---- */
 function bkTalk(e){e.talk=4;if(e.fv!==undefined){say(e,e.lines[(e.li=(e.li||0)+1)%e.lines.length],4);return}if(e.lines){say(e,e.lines[(e.li=(e.li||0)+1)%e.lines.length],5);return}const L=e.sl||CROWDL;say(e,L[Math.floor(Math.random()*L.length)],4)}
 /* ---- street food ---- */
@@ -3941,7 +3944,7 @@ const PHY={frame:0,R:null,w:null,kc:null,ok:false,req:false,acc:0,ch:new Map(),p
 const G_ST=1,G_CH=2,G_PR=4,G_RG=8,PG=(m,f)=>(m<<16)|f;
 const RAPIER_URL='https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs';
 function phyLoad(){if(PHY.req)return;PHY.req=true;
-import(RAPIER_URL).then(async m=>{const R=m.default||m;await R.init();PHY.R=R;phyBuild()}).catch(e=>{PHY.err=String(e);console.warn('Physics not available, using simple collisions.',e)})}
+import(RAPIER_URL).then(async m=>{const R=m.default||m;await R.init();PHY.R=R;ZN.city(phyBuild)}).catch(e=>{PHY.err=String(e);console.warn('Physics not available, using simple collisions.',e)})}
 const flRect=i=>B[i]===SHOPB?SHOPR:B[i]===BARB?BARR:B[i]===MOOB?MOOR:B[i]===TCB?TCR:B[i].soi?SOIR:B[i].bk?BKR[B[i].bkj]:B[i];
 function phyBuild(){const R=PHY.R,w=PHY.w=new R.World({x:0,y:-22,z:0});w.timestep=1/60;
 const fix=(hx,hy,hz,x,y,z,f)=>w.createCollider(R.ColliderDesc.cuboid(hx,hy,hz).setTranslation(x,y,z).setFriction(f===undefined?.8:f).setCollisionGroups(PG(G_ST,0xffff)));
@@ -3965,7 +3968,7 @@ c={col:PHY.w.createCollider(R.ColliderDesc.capsule(CAP_H,CAP_R).setTranslation(e
 function phyMove(e,dt,dx,dz){const R=PHY.R,c=phyChar(e);
 c.f=PHY.frame;c.pk=false;if(!isFinite(e.y))e.y=0;if(!isFinite(e.vy))e.vy=0;if(!isFinite(e.phyY))e.phx=undefined;const moved=e.phx===undefined||Math.abs(e.phx-e.x)>.001||Math.abs(e.phz-e.z)>.001,fy=moved?walkY(e.x,e.z)+(e.y||0):e.phyY;
 if(e.kb){const f=Math.max(0,1-Math.hypot(e.kb.x,e.kb.z)/3);dx*=f;dz*=f;dx+=e.kb.x*dt;dz+=e.kb.z*dt;const k=Math.exp(-dt*5);e.kb.x*=k;e.kb.z*=k;if(Math.hypot(e.kb.x,e.kb.z)<.25)e.kb=null}
-if(e===me)for(const o of ents){if(o===me||o.seat||o.taxi||o.kind==='fixed'||o.dancer||o.mode==='down')continue;const ox=e.x-o.x,oz=e.z-o.z,d=Math.hypot(ox,oz);if(d<.62&&d>.001){const p=(.62-d)*.5;dx+=ox/d*p;dz+=oz/d*p}}
+if(e===me)for(const o of ents){if(o===me||o.seat||o.taxi||o.kind==='fixed'||o.dancer||o.mode==='down'||(ZN.on&&!ZN.wants(o)))continue;const ox=e.x-o.x,oz=e.z-o.z,d=Math.hypot(ox,oz);if(d<.62&&d>.001){const p=(.62-d)*.5;dx+=ox/d*p;dz+=oz/d*p}}
 e.vy=(e.vy||0)-22*dt;const dy=e.vy*dt;
 c.col.setTranslation({x:e.x,y:fy+CAP_C,z:e.z});
 PHY.kc.computeColliderMovement(c.col,{x:dx,y:dy,z:dz},R.QueryFilterFlags.EXCLUDE_SENSORS,PG(G_CH,e===me?G_ST|G_PR:G_ST));
@@ -4068,7 +4071,7 @@ const NOW=()=>performance.now()/1000;
 function say(e,t,s){e.bub=t;e.bubT=NOW()+(s||5)}
 let reactT=0,near=null;
 function simstep(dt){const now=NOW();
-ents.forEach(e=>{if(e===me)return;
+ents.forEach(e=>{if(e===me||(ZN.on&&!ZN.wants(e)))return;
 if(e.s6){s6Ent(e,dt,now);return}if(e.fz||e.sbg||e.wsg)return;if(e.lp){lapTick(e,dt,now);return}if(e.bk){bkEnt(e,dt,now);return}if(e.br){brEnt(e,dt,now);return}if(e.taxi)return;if(e.dancer){danceTick(e,dt,now);return}
 if(e.kind==='fixed'){const d=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((d<6&&!e.stay?Math.atan2(me.z-e.z,me.x-e.x):e.hy)-e.yaw)*Math.min(1,dt*4);e.spd=0;return}
 if(e.talk>0){e.talk-=dt;e.in.ix=e.in.iz=0;step(e,dt);e.yaw+=na(Math.atan2(me.z-e.z,me.x-e.x)-e.yaw)*Math.min(1,dt*6);return}
@@ -4083,10 +4086,10 @@ txTick(dt,now);
 if(me.ride||me.seat||me.ko){const m=myInput();jumpReq=false;if(me.seat&&Math.hypot(m.ix,m.iz)>.3){if(me.seat.xk)XT.up(0);else standUp()}else{me.in.ix=me.in.iz=0;me.vx=me.vz=0;if(me.seat)me.spd=0}}
 if(!me.ride&&!me.seat&&!me.ko){const m=myInput();me.in.ix=m.ix;me.in.iz=m.iz;me.in.sp=m.sp;if(jumpReq){me.in.j=1;jumpReq=false;
 if(now>reactT){const r=ents.filter(e=>e.kind!=='me'&&Math.hypot(e.x-me.x,e.z-me.z)<3.5);if(r.length){say(r[0],['Whoa!','Nice jump!','Easy there!','Show-off \uD83D\uDE04'][Math.floor(Math.random()*4)],2.5);reactT=now+4}}}
-step(me,dt)}phyTick(dt);eggCheck();shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);cityTick(dt,now);brTick(dt,now);
+step(me,dt)}phyTick(dt);eggCheck();if(ZN.on){bkTick(dt,now);RL.tick(dt,now)}else{shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);cityTick(dt,now);brTick(dt,now)}
 if(me.ride||me.ko){near=null;return}if(me.seat){if(me.seat.xk){near=XT.sn();return}near=me.seat.k==='lap'?LAPS:me.seat.k==='tc'?TCS:me.seat.k==='soi'?SOIS:me.seat.k==='pool'?SOIP:me.seat.k==='bkc'?BKS:me.seat.k==='bkd'?BKDS:MOO.IA[0];return}
 
-let best=null,bd=3.4;ents.concat([...others.values()]).forEach(e=>{if(e===me)return;const d=Math.hypot(e.x-me.x,e.z-me.z);if(d<bd){bd=d;best=e}});for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA,XT.IA)){const d0=Math.hypot(a.x-me.x,a.z-me.z),d=d0-(a.pr||0);if(d0<a.r&&d<bd){bd=d;best=a}}if(basket.length&&(!best||best.amb)){const c=clerks.find(c=>Math.hypot(c.x-me.x,c.z-me.z)<3.4);if(c)best=c}near=best}
+let best=null,bd=3.4;ents.concat([...others.values()]).forEach(e=>{if(e===me||(ZN.on&&!ZN.wants(e)))return;const d=Math.hypot(e.x-me.x,e.z-me.z);if(d<bd){bd=d;best=e}});for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA,XT.IA)){const d0=Math.hypot(a.x-me.x,a.z-me.z),d=d0-(a.pr||0);if(d0<a.r&&d<bd){bd=d;best=a}}if(basket.length&&(!best||best.amb)){const c=clerks.find(c=>Math.hypot(c.x-me.x,c.z-me.z)<3.4);if(c)best=c}near=best}
 function interact(){const e=near;if(!e||st!=='play')return;if(e.ia){if(e.ia.startsWith('q_')){XT.act(e);return}if(e.ia==='gbeer'||e.ia==='tip')barAct(e.ia);else if(e.ia==='vip'||e.ia==='laps')lapAsk();else if(e.ia==='moo')mooAct();else if(e.ia==='tc')tcSit();else if(e.ia==='tcs')ckMenu();else if(e.ia==='soi')s6Sit(e.b);else if(e.ia==='sois')s6Menu();else if(e.ia==='soip')standUp();else if(e.ia==='bkf')bkFood(e.v);else if(e.ia==='bkc')bkSit(e.v);else if(e.ia==='bkcs')bkMenu();else if(e.ia==='bkd')bkDance(e.v);else if(e.ia==='bkds')standUp();else if(e.ia==='bkb')bkBar(e.v);else shopAct(e.ia);return}if(e.xq){XT.talk(e);return}if(e.taxi){if(TX.st==='waiting')txBoard();else{say(e,e.lines[e.li++%e.lines.length],3)}return}if(e.clerk){clerkTalk(e);return}if(e.dancer){ladyDrink(e);return}if(e.s6){s6Talk(e);return}if(e.bk){bkTalk(e);return}
 if(e.net){emote('wave',e.uid);return}
 e.talk=e.amb?4:6.5;if(e.fol)e.talk=0;
@@ -4182,19 +4185,19 @@ function pplAO(list){let n=0;const cx=cam.position.x,cz=cam.position.z;for(const
 const k=e.pose==='ko'?1.5:.95;PAM.makeScale(k,1,k).setPosition(e.x,(e.y||0)+walkY(e.x,e.z)+.03,e.z);PAO.setMatrixAt(n++,PAM)}PAO.count=n;PAO.instanceMatrix.needsUpdate=true}
 function render(t,dt){const now=NOW();BEACH.u.t.value=now;
 if(st!=='play')cy+=dt*.12;
-const list=ents.concat([...others.values()]),alive=new Set();HDN=0;
-list.forEach(e=>{alive.add(e.id);let g=meshes.get(e.id);if(!g||g.userData.col!==e.col){if(g)sc.remove(g);g=mkAny(e.col,e.id,e.amb||e.npc);g.userData.col=e.col;g.rotation.order='YXZ';meshes.set(e.id,g)}
+const all=ents.concat([...others.values()]),list=ZN.on?all.filter(ZN.wants):all,alive=new Set(all.map(e=>e.id));HDN=0;if(ZN.on)others.forEach(o=>{const g=meshes.get(o.id);if(g&&!ZN.wants(o))g.visible=false});
+list.forEach(e=>{let g=meshes.get(e.id);if(g&&g.userData.zst)ZN.show(g);if(!g||g.userData.col!==e.col){if(g)sc.remove(g);g=mkAny(e.col,e.id,e.amb||e.npc);g.userData.col=e.col;g.rotation.order='YXZ';meshes.set(e.id,g)}
 const dz=e.emo==='dance'&&e.emoT>now;g.position.x=e.x;g.position.z=e.z;g.rotation.y=-e.yaw+(dz?now*7:0);g.rotation.x=e.lean||0;g.userData.pose=e.pose;g.userData.bend=e.bend||0;
 const cd=Math.hypot(e.x-cam.position.x,e.z-cam.position.z),far=cd>(e.vd||85),ld=g.userData.lod;if(ld){const on=gq>=2&&!far&&cd<(ld.on?HDR+1.5:HDR)&&HDN<8;if(on)HDN++;if(on!==ld.on){ld.on=on;ld.hi.visible=on;ld.lo.visible=!on}}g.visible=!far;if(!far)animAny(g,dz?2.2:(e.spd||0),(e.y||0)+walkY(e.x,e.z)+(dz?Math.abs(Math.sin(now*9))*.22:0),dt)});
-meshes.forEach((g,id)=>{if(!alive.has(id)){sc.remove(g);meshes.delete(id)}});pplAO(list);
-camUpdate(me,dt);sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
+meshes.forEach((g,id)=>{if(!alive.has(id)){sc.remove(g);meshes.delete(id)}});if(!ZN.on)pplAO(list);
+camUpdate(me,dt);if(ZN.on){barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);txDraw(dt);BK.anim(dt,now);ZN.draw(dt,now,list)}else{sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
 shopAnim(dt,now,list);barAnim(dt,now);barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);BUSG.forEach(o=>{o.g.position.set(o.c.px,0,o.c.pz);o.g.rotation.y=-o.c.yaw;const W=o.g.userData.W;if(W){const r=(o.c.v||0)*dt/(o.g.userData.R||.27);W.forEach(w=>w.rotation.z-=r)}});txDraw(dt);MOO.anim(dt,now);TC.anim(dt,now);SOI.anim(dt,now);BK.anim(dt,now);if(EGG.water)EGG.water.material.emissiveIntensity=.45+Math.sin(now*1.3)*.15;
 fxUpdate(t,dt,me,list);XT.draw();PKR.tick(cam.position.x,cam.position.z,now);STB.tick(now);
 /* world matrices are worked out once a frame: the mirror and the AO pass draw the same scene again and would redo it for every node */
 if(ULT.m)ULT.m.tick(dt,now,list.concat(SPKS));
-sc.updateMatrixWorld();sc.matrixWorldAutoUpdate=false;try{if(useComp)comp.render(dt);else rd.render(sc,cam)}finally{sc.matrixWorldAutoUpdate=true}
+sc.updateMatrixWorld();sc.matrixWorldAutoUpdate=false;try{if(useComp)comp.render(dt);else rd.render(sc,cam)}finally{sc.matrixWorldAutoUpdate=true}}
 q.clearRect(0,0,HW,HH);
-if(!useComp){const vg=q.createRadialGradient(HW/2,HH/2,HH*.35,HW/2,HH/2,HH*.95);vg.addColorStop(0,'rgba(5,2,15,0)');vg.addColorStop(1,'rgba(5,2,15,.55)');q.fillStyle=vg;q.fillRect(0,0,HW,HH)}
+if(!useComp&&!ZN.on){const vg=q.createRadialGradient(HW/2,HH/2,HH*.35,HW/2,HH/2,HH*.95);vg.addColorStop(0,'rgba(5,2,15,0)');vg.addColorStop(1,'rgba(5,2,15,.55)');q.fillStyle=vg;q.fillRect(0,0,HW,HH)}
 if(S6.fl>0){q.fillStyle='rgba(255,40,30,'+Math.min(.42,S6.fl)+')';q.fillRect(0,0,HW,HH);S6.fl-=dt*1.6}
 /* name tags, emotes, speech bubbles */
 q.textAlign='center';q.lineJoin='round';
@@ -4230,8 +4233,44 @@ invUI(Math.round(8+H*k+8));
 let pr='';if(st==='play'&&near){const kb=!touchUI||padAct();if(near.ia)pr=iaPrompt(near.ia,kb);else if(near.xq)pr=XT.epr(near,kb?'<b>E</b> ':'');else if(near.taxi&&TX.st==='waiting')pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Hop on \u2022 '+esc(TX.dest.n)+' '+TX.fare+'\u0E3F</button>';else if(near.clerk&&basket.length)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Pay '+bTotal()+'\u0E3F to '+esc(near.name)+'</button>';else if(near.s6mm&&S6.tab>0&&S6.st!=='beat')pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Check bin \u2022 pay '+S6.tab.toLocaleString('en-US')+'\u0E3F</button>';else if(near.dancer)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Buy '+esc(near.name)+' a lady drink \u2022 180\u0E3F</button>';else if(near.net)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Wave at '+esc(near.name)+'</button>'+(near.owner&&!me.owner?'<button data-a="dm">Message privately</button>':'');
 else if(near.amb)pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Say hi</button>';else pr='<button data-a="talk">'+(kb?'<b>E</b> ':'')+'Talk to '+esc(near.name)+'</button>'+(near.kind==='npc'?'<button data-a="follow">'+(kb?'<b>F</b> ':'')+(near.fol?'Stop following':'Follow me')+'</button>':'')}
 pr=padLbl(pr);if(pr!==lastPr){lastPr=pr;gpr.innerHTML=pr}}
+/* ---------- Soi Buakhao up close: a loading screen at the gate, then only the soi runs (city/buakhao.js). Walking out, a taxi ride or Low graphics bring the city back ---------- */
+const ZN=(function(){const ov=document.getElementById('gld'),bar=ov.querySelector('i'),tt=ov.querySelector('b'),st2=ov.querySelector('span'),X0=BKR[0].x,X1=BKR[1].x+BKR[1].w,GA=BKR[0].x+BKR[0].w,GB2=BKR[1].x;
+const TIPS=['Pouring the first mojitos\u2026','Lighting the charcoal\u2026','Hanging up the neon\u2026','Untangling the power lines\u2026','Parking the scooters\u2026','Waking up the soi dogs\u2026'];
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,90)});
+let stash=null,order=null,igAll=null,masks=null,sv=null,beam=[];
+const Z={on:false,busy:false,m:null,off:0,
+/* past a gate, on either block; the way out is a few steps further, so nobody flips back and forth on the line */
+at:(x,z)=>Math.abs(z-KZC)<KLH+KVD&&((x>X0-.1&&x<GA+.1)||(x>GB2-.1&&x<X1+.1)),
+still:(x,z)=>x>X0-3.6&&x<X1+3.6&&(x>GA+.3&&x<GB2-.3?Math.abs(z-KZC)<14.5:Math.abs(z-KZC)<KLH+KVD+.6),
+wants:e=>e===me||!!e.bk||!!e.fol||!!e.taxi||(!!e.net&&e.x>X0-16&&e.x<X1+16&&Math.abs(e.z-KZC)<34),
+tick(){if(Z.busy||st!=='play'||!onScr)return;if(Z.on){if(me.ride||gq===0||!Z.still(me.x,me.z))leave()}else if(gq>0&&comp&&!me.ride&&NOW()>Z.off&&Z.at(me.x,me.z))enter()},
+show(g){const i=stash?stash.indexOf(g):-1;if(i>=0){stash.splice(i,1);sc.children.push(g)}g.userData.zst=0},
+/* something that has to see the whole city while we are inside (the physics being built) */
+city(f){if(!Z.on)return f();join();try{f()}finally{split()}},
+draw(dt,now,list){const mg=meshes.get('me'),hid=mg&&mg.userData.ring?[mg.userData.ring]:[];for(const e of list)if(e!==me&&Math.hypot(e.x-cam.position.x,e.z-cam.position.z)>16){const g=meshes.get(e.id);if(g)hid.push(g)}Z.m.draw(dt,now,list,bkRiders,hid)}};
+/* take everything that is not the soi out of the scene; it keeps its place and its state */
+function split(){const keep=new Set([Z.m.zone,Z.m.pl,BK.IG,BIKE.g]);ents.concat([...others.values()]).forEach(e=>{if(Z.wants(e)){const g=meshes.get(e.id);if(g)keep.add(g)}});PHY.props.forEach(p=>{if(p.hx>X0-4&&p.hx<X1+4&&Math.abs(p.hz-KZC)<KLH+KVD+1)keep.add(p.mesh)});
+[Z.m.zone,Z.m.pl].forEach(o=>{if(o.parent!==sc)sc.add(o)});order=sc.children.slice();stash=order.filter(o=>!keep.has(o));sc.children.length=0;order.forEach(o=>{if(keep.has(o))sc.children.push(o);else o.userData.zst=1});
+igAll=BK.IG.children.slice();BK.IG.children.length=0;BK.DY.forEach(o=>BK.IG.children.push(o));masks=[];const m0=o=>{if(o.layers.mask===0){masks.push(o);o.layers.mask=1}};BK.DY.forEach(m0);PHY.props.forEach(p=>{if(keep.has(p.mesh))m0(p.mesh)});beam=[];BIKE.g.traverse(o=>{if(o.material&&o.material.blending===THREE.AdditiveBlending&&o.visible){beam.push(o);o.visible=false}});
+sc.remove=function(...a){for(const o of a){const i=stash.indexOf(o);if(i>=0){stash.splice(i,1);o.parent=null;o.userData.zst=0}}return THREE.Object3D.prototype.remove.apply(this,a)}}
+function join(){delete sc.remove;const now=sc.children.slice();sc.children.length=0;const own=new Set([Z.m.zone,Z.m.pl]),had=new Set(order);order.forEach(o=>{o.userData.zst=0;if(o.parent===sc&&!own.has(o))sc.children.push(o)});now.forEach(o=>{if(!had.has(o)&&!own.has(o)&&o.parent===sc)sc.children.push(o)});own.forEach(o=>o.parent=null);
+const ig=BK.IG.children.filter(o=>!igAll.includes(o));BK.IG.children.length=0;igAll.concat(ig).forEach(o=>BK.IG.children.push(o));masks.forEach(o=>o.layers.mask=0);beam.forEach(o=>o.visible=true);stash=order=igAll=masks=null}
+/* people, stools and bottles read their light from the soi while we are in it */
+function look(on){const U=THREE.NCU;if(on){sv={A:U.ncfA.value,B:U.ncfB.value,O:U.ncfO.value.clone(),N:U.ncfN.value.clone(),K:U.ncfK.value,M:U.ncfM.value,k:PSH.key.value.clone(),r:PSH.rim.value.clone(),f:sc.fog.density,c:sc.fog.color.clone(),e:sc.environmentIntensity};const L=Z.m.light;U.ncfA.value=L.A;U.ncfB.value=L.B;U.ncfO.value.copy(L.O);U.ncfN.value.copy(L.N);U.ncfK.value=1.5;U.ncfM.value=.0004;PSH.key.value.multiplyScalar(.4);PSH.rim.value.multiplyScalar(.4);sc.fog.density=.006;sc.fog.color.setRGB(.040,.027,.032);sc.environmentIntensity=.45}
+else if(sv){U.ncfA.value=sv.A;U.ncfB.value=sv.B;U.ncfO.value.copy(sv.O);U.ncfN.value.copy(sv.N);U.ncfK.value=sv.K;U.ncfM.value=sv.M;PSH.key.value.copy(sv.k);PSH.rim.value.copy(sv.r);sc.fog.density=sv.f;sc.fog.color.copy(sv.c);sc.environmentIntensity=sv.e;sv=null}}
+const cover=(a,b)=>{tt.textContent=a;st2.textContent=b;bar.style.width='0';ov.hidden=false;ov.offsetWidth;ov.classList.add('on')},pct=p=>{bar.style.width=Math.round(p*100)+'%';if(!Z.m)st2.textContent=TIPS[Math.min(TIPS.length-1,Math.floor(p*TIPS.length))]};
+async function uncover(){ov.classList.remove('on');Z.busy=false;last=performance.now();DRS.acc=DRS.n=0;await nap(280);if(!Z.busy)ov.hidden=true}
+async function enter(){Z.busy=true;keysUp();const t0=performance.now(),first=!Z.m;cover('SOI BUAKHAO',first?TIPS[0]:'Walking in\u2026');await nap(200);
+try{if(first){const j=await import('./city/buakhao.js?r=1');Z.m=await j.buakhao({THREE,rd,sc,cam,BK,BKR,ZC:KZC,L0:BK.L0,L1:BK.L1,KZ0,KZ1,KVD,lite:mob,NCU:THREE.NCU,walkY,parked:BKSC,bulbs:BK.BP,wires:BK.WP,progress:pct,weather:()=>RL.W})}
+if(THREE.NCU&&NCL.job&&!NCL.done)while(!NCL.job.step(60))await paint();
+split();look(true);Z.on=true;Z.m.quality(gq);pct(.92);await paint();if(first)await Z.m.warm();pct(.97);await paint();render(performance.now(),.016);render(performance.now(),.016);pct(1);await nap(Math.max(60,650-(performance.now()-t0)))}
+catch(e){console.error(e);if(Z.on){Z.on=false;look(false);join()}Z.off=NOW()+(Z.m?20:1e9);toast('The close-up soi could not load here, so this is the simple version.')}
+await uncover()}
+async function leave(){Z.busy=true;const t0=performance.now();cover('PATTAYA','Back to the city\u2026');await nap(200);try{Z.on=false;look(false);join();pct(.6);await paint();render(performance.now(),.016)}catch(e){console.error(e)}pct(1);Z.off=NOW()+1.2;await nap(Math.max(40,480-(performance.now()-t0)));await uncover()}
+const keysUp=()=>{jumpReq=false};
+return Z})();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-function loop(t){const rdt=(t-last)/1000||0,dt=Math.min(rdt,.05);last=t;if(t>(loop.sw||3000)){loop.sw=t+4000;try{texSweep()}catch(_){}}drsTick(rdt);padTick(dt);
+function loop(t){const rdt=(t-last)/1000||0,dt=Math.min(rdt,.05);last=t;if(t>(loop.sw||3000)){loop.sw=t+4000;try{texSweep()}catch(_){}}ZN.tick();if(ZN.busy){if(joined){netT+=dt;if(netT>=.1)sendState()}requestAnimationFrame(loop);return}drsTick(rdt);padTick(dt);
 simstep(dt);const kk=1-Math.pow(.002,dt);others.forEach(o=>{if(Math.abs(o.tx-o.x)+Math.abs(o.tz-o.z)>25){o.x=o.tx;o.z=o.tz}o.x+=(o.tx-o.x)*kk;o.z+=(o.tz-o.z)*kk;o.yaw+=na(o.tyaw-o.yaw)*kk;o.y+=(o.ty-o.y)*kk});
 if(joined){netT+=dt;if(netT>=.1)sendState()}
 if(onScr)render(t,dt);requestAnimationFrame(loop)}
