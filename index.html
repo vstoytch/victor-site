@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
 <title>NEON CITY</title>
+<script>
+/* ---------- password screen ----------
+   The page stays hidden and the game does not load until the password is typed; a device that got it right is remembered.
+   Only a scrambled fingerprint (PBKDF2) of the password is kept here. README.md says how to change it, and what this does not protect. */
+window.LOCK={salt:'06fb4b84eee598dc294c2f27c411dcef',n:250000,key:'cf333f8c14e9d5d5ad1ffdbc898978b0da30626bb7334cdfae7c5bca91244ba8'};
+try{if(localStorage.getItem('nc.lock')===LOCK.key)document.documentElement.classList.remove('locked')}catch(_){}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
+html.locked body>:not(#lock),html:not(.locked) #lock{display:none!important}
+#lock{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:40px 22px;text-align:center}
+#lock form{position:relative;width:min(100%,360px)}
+#lock h1{font-size:clamp(40px,12vw,60px);line-height:1.05;letter-spacing:-.035em;margin:0 0 10px}
+#lock h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#lock label{display:block;color:var(--mut);margin:0 0 22px}
+#lock input{display:block;width:100%;font:17px -apple-system,"Segoe UI",sans-serif;padding:13px 18px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--fg);text-align:center}
+#lock input:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+#lock .btn{width:100%;margin-top:12px;padding:13px 22px}
+#lock p{min-height:1.65em;margin:14px 0 0;font-size:15px}
 :root{--bg:#faf8f4;--fg:#1c1b1a;--mut:#6b675f;--card:#fff;--line:#e6e1d8;--acc:#e4572e;--acc2:#2e86e4;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--fg:#f0ede6;--mut:#9a968c;--card:#171a21;--line:#262a33}}
@@ -190,6 +207,13 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 </style>
 </head>
 <body>
+<main id="lock"><i class="blob a"></i><i class="blob b"></i>
+<form novalidate><h1>Private <span>site</span></h1>
+<label for="lkIn">Type the password to come in.</label>
+<input id="lkIn" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Password">
+<button class="btn pri big" type="submit">Enter</button>
+<p role="alert"></p></form>
+</main>
 <div id="prog"></div>
 <nav><a href="#top">Home</a><a href="#game">Game</a><a href="#visits">Visitors</a></nav>
 
@@ -4357,7 +4381,7 @@ addEventListener('resize',size);
 netInit();applyQ();NCL.start();requestAnimationFrame(loop);
 })();
 };</script>
-<script type="module">
+<script type="text/x-locked">
 /* three.js r0.187.0, exposed as the global THREE the 3D scripts above were written for */
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -4420,8 +4444,7 @@ window.THREE=Object.assign({},T,{KTX2Loader,GLTFLoader,SkeletonUtils,EffectCompo
 for(const f of [window.__game])try{f()}catch(e){console.error(e)}
 window.__game=null;
 </script>
-<script>addEventListener('load',()=>{if(window.THREE)return;for(const f of [window.__game])if(f)try{f()}catch(e){console.error(e)}})</script>
-<script type="module">
+<script type="text/x-locked">
 /* ---------- accounts for the NEON CITY game (sign in to show up and chat in the shared city) ---------- */
 // Paste the config from Firebase console > Project settings > Your apps > Web app here.
 const FIREBASE_CONFIG = {
@@ -4481,6 +4504,29 @@ async function start() {
     signing = null;
   }
 }
+</script>
+<script>
+/* password screen: the two scripts marked text/x-locked above (the game, then the accounts) only start once the page is open */
+(function(){
+const H=document.documentElement,L=document.getElementById('lock'),F=L.querySelector('form'),I=F.querySelector('input'),B=F.querySelector('button'),M=F.querySelector('p');
+function open(){H.classList.remove('locked');L.remove();
+document.querySelectorAll('script[type="text/x-locked"]').forEach((s,i)=>{const n=document.createElement('script');n.type='module';n.async=false;n.textContent=s.textContent;
+/* no three.js (the download failed): the game shows what it can without it */
+if(!i)n.onload=n.onerror=()=>{const f=window.__game;if(!window.THREE&&f)try{f()}catch(e){console.error(e)}};
+s.replaceWith(n)});
+dispatchEvent(new Event('resize'));dispatchEvent(new Event('scroll'))}
+async function key(p){const hex=a=>[...new Uint8Array(a)].map(b=>b.toString(16).padStart(2,'0')).join(''),C=crypto.subtle,
+k=await C.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);
+return hex(await C.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new Uint8Array(LOCK.salt.match(/../g).map(x=>parseInt(x,16))),iterations:LOCK.n},k,256))}
+if(!H.classList.contains('locked'))return open();
+F.onsubmit=async e=>{e.preventDefault();if(B.disabled)return;const p=I.value.trim();if(!p){M.textContent='Type the password first.';I.focus();return}
+B.disabled=true;M.textContent='Checking\u2026';let k='';
+try{k=await key(p)}catch(er){B.disabled=false;M.textContent='This browser can\u2019t check the password. Open the page over https in an up-to-date browser.';return}
+B.disabled=false;if(k!==LOCK.key){M.textContent='That\u2019s not the password. Try again.';I.select();return}
+try{localStorage.setItem('nc.lock',k)}catch(_){}
+I.blur();open();const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView();else scrollTo(0,0)};
+if(matchMedia('(hover:hover)').matches)I.focus();
+})();
 </script>
 </body>
 </html>
