@@ -24,4 +24,16 @@ Raise `r=` in the import in `index.html` after changing `light.js`.
 
 Raise `r=` in the import in `index.html` after changing `buakhao.js`.
 
+# Missions
+
+`missions.js` adds ten missions on every graphics setting. It loads when you start to play; if it cannot load, the city works as before.
+
+- People with a yellow "!" hand them out (`P`). The Missions button, M, or L2/LT on a controller opens the list.
+- Each mission is one entry in `LIST`: name, who gives it, pay, the text you read first, and `run`, a generator that tells the story step by step. `M.obj` sets what to do, `yield*M.talk` waits until you talk to somebody, `yield*M.reach` until you get somewhere, `yield*M.until` until something is true, `M.timer` starts the clock and `M.fail` ends it. The mission is passed when `run` returns.
+- Mission people have `ms:1`; only this file moves them. They stay until you have walked away, then they go home or are removed.
+- Money goes into the same wallet as the shops. Finished missions and best times are kept in the browser (`nc.missions`); doing one again pays half.
+- They are for one player at a time: others online see you, but not your mission.
+
+Raise `r=` in the import in `index.html` after changing `missions.js`.
+
 `ultra.js` and `soi6.json` belong to the detailed Soi 6, see `src/README.md`.
