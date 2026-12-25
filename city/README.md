@@ -36,4 +36,18 @@ Raise `r=` in the import in `index.html` after changing `buakhao.js`.
 
 Raise `r=` in the import in `index.html` after changing `missions.js`.
 
+# The gun
+
+`gun.js` adds a pistol on every graphics setting. It loads when you start to play; if it cannot load, the city works as before.
+
+- G (the gun button on a phone, the right stick on a controller) takes it out and puts it away. It stays in the pocket indoors, on the back of a taxi, when you sit and in the boxing ring.
+- A bullet is worked out against the collision boxes, the cars and the people (`cast`). Phones and controllers get some help with aiming (`help`).
+- Two hits, or one to the head, and somebody is dead. The body stays for at least 30 seconds and until you look away or leave (`lay`, `ent`); then somebody new takes the place (`back`): passers-by come back elsewhere, shopkeepers and guests in their own place. There is no blood. People nearby run or duck (`noise`).
+- A ragdoll that has come to rest keeps its shape without physics (`rest1`).
+- Strollers, guests and riders drawn by `buakhao.js` are swapped for one of the game's own people when they are hit (`swap`), and a scooter is left on its side (`wreck`).
+- Other players cannot be hit and do not see your gun. A mission is lost when you kill somebody it needs (`died` in `missions.js`), or when the wrong people hear a shot (`noise`). The phone thief may be shot. People who hand out jobs come back when you start the next one.
+- Arms, hands and pistol are placed every frame on top of the walking animation (`world`).
+
+Raise `r=` in the import in `index.html` after changing `gun.js`.
+
 `ultra.js` and `soi6.json` belong to the detailed Soi 6, see `src/README.md`.

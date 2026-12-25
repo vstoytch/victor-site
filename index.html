@@ -203,7 +203,7 @@ h2{font-size:clamp(36px,8vw,60px);line-height:1.05;letter-spacing:-.035em;margin
 
 <section id="game" class="reveal">
 <h2>Game</h2>
-<p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. Explore, or take on ten missions: press M (or tap Missions), or look for people with a yellow “!” over their heads. Talk to the locals, chat and wave with other visitors (sign in below the game to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi, M for missions. Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
+<p class="mut">NEON CITY: walk and run through a rainy cyberpunk city in third person. Explore, or take on ten missions: press M (or tap Missions), or look for people with a yellow “!” over their heads. Talk to the locals, chat and wave with other visitors (sign in below the game to show up), and look for the secrets hidden around town. Find the 24/7 MART corner store to buy drinks and snacks, the LUCKY STAR a-go-go next to the Walking Street arch, JAI DEE MOOKATA for a Thai barbecue across from the store, TREE CORNER, a cocktail bar under a big old tree on the corner of Walking Street, SOI 6, a lane of small beer bars with pool tables (ring the bell to buy the whole bar a drink, and always check bin before you leave), and SOI BUAKHAO, a busy street of food stalls, cocktail bars and open-air clubs where you can dance. Tap the scooter button (or press B) to call a motorbike taxi that rides you there. Computer: WASD to move, Shift to sprint, Space to jump, mouse to look (click the game first), E to talk or use things, F to ask a local to follow you, T to chat, 1 to 4 for emotes, 5 to 8 to drink or eat what you bought, B for a motorbike taxi, M for missions, G to take out a gun (left click to shoot, right click to aim closer, R to load). Phone: left thumb to move, right thumb to look, buttons for the rest.</p>
 <div id="gbox"><canvas id="g3"></canvas><canvas id="gcv"></canvas><div id="gld" hidden aria-live="polite"><b>SOI BUAKHAO</b><em>ซอยบัวขาว</em><p><i></i></p><span></span></div><div id="gui"><div id="gpr"></div><div id="ginv"></div><div id="gbt"><button data-a="chat" title="Chat (T)" aria-label="Chat">💬</button><button data-a="wave" title="Wave (1)" aria-label="Wave">👋</button><button data-a="dance" title="Dance (2)" aria-label="Dance">💃</button><button data-a="heart" title="Heart (3)" aria-label="Heart">❤️</button><button data-a="laugh" title="Laugh (4)" aria-label="Laugh">😂</button><button data-a="taxi" title="Motorbike taxi (B)" aria-label="Call a motorbike taxi">🛵</button><button data-a="punch" id="gpunch" hidden title="Punch (Q)" aria-label="Punch">👊</button><button data-a="fs" title="Full screen" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div><div id="gtx" hidden></div><form id="gchat" hidden autocomplete="off"><input id="gin" maxlength="140" placeholder="Say something to everyone in the city…" enterkeyhint="send" aria-label="Message"><button>Send</button></form></div><div id="grot"><div style="font-size:44px">📱↻</div><div>Turn your phone sideways to play full screen</div><div style="font-weight:500;font-size:13px;opacity:.75">If it does not turn, switch off rotation lock. Tap to play upright.</div></div></div>
 <div class="ctl"><button class="btn" id="glive">Sign in to meet people</button><button class="btn" id="gfx">Graphics: High</button><button class="btn" id="gfsc"><svg width="15" height="15" style="vertical-align:-2px;margin-right:5px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button><a class="btn" id="gdon" href="https://donate.stripe.com/5kQcMY9UG9le7XAdlT9ws00" target="_blank" rel="noopener">💛 Donate 1 CHF to expand the game</a><span id="gst" class="mut"></span></div>
 <div class="card talk" id="acct" hidden>
@@ -1281,7 +1281,7 @@ avm.opacity=Math.sin(ts*2.4)>.3?1:.12;flk.color.setScalar(Math.sin(ts*31)*Math.s
 bbT+=dt;if(bbT>.07&&BBS.length){bbT=0;bbI=(bbI+1)%BBS.length;drawBB(BBS[bbI],ts)}
 /* traffic */
 cars.forEach((c,i)=>{if(c.k===1){const hx=c.ax?0:c.dir,hz=c.ax?c.dir:0;let blk=false;
-for(const e of list){if(e.nocar)continue;const rx=e.x-c.tx,rz=e.z-c.tz,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<8&&l<1.5){blk=true;break}}
+for(const e of list){if(e.nocar||e.shot)continue;const rx=e.x-c.tx,rz=e.z-c.tz,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<8&&l<1.5){blk=true;break}}
 if(!blk&&c.ig<=0)for(const o of cars){if(o===c||o.k!==1)continue;const rx=o.tx-c.tx,rz=o.tz-c.tz,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<7.5&&l<1.4){blk=true;c.bt+=dt;break}}
 if(!blk)c.bt=0;if(c.bt>4){c.ig=1.5;c.bt=0}c.ig-=dt;
 const tv=blk?0:c.tr?trV(c,dt):c.vm;c.v+=cl(tv-c.v,-26*dt,7*dt);c.s+=c.dir*c.v*dt;if((c.s-c.ni)*c.dir>=0)turnCar(c);lanePos(c);
@@ -2526,7 +2526,7 @@ if(u.dance){const k=Math.min(1,dt*3);for(const n in u.acts){u.w[n]+=((n===u.want
 if(u.pose&&u.pose.indexOf('dance')===0&&!u.acts[u.pose])addDance(u);
 const P=u.pose&&u.acts[u.pose]?u.pose:null,t=P?{[P]:1}:{idle:spd<.4?1:0,walk:spd>=.4&&spd<3?1:0,run:spd>=3?1:0},k=Math.min(1,dt*8);
 for(const n in u.w){const a=u.acts[n];if(!a)continue;u.w[n]+=((t[n]||0)-u.w[n])*k;a.setEffectiveWeight(u.w[n])}
-if(u.acts.walk)u.acts.walk.setEffectiveTimeScale(cl(spd/1.5,.5,2));if(u.acts.run)u.acts.run.setEffectiveTimeScale(cl(spd/4.5,.7,1.7));
+if(u.acts.walk)u.acts.walk.setEffectiveTimeScale(cl(spd/1.5,.5,2)*(u.rev||1));if(u.acts.run)u.acts.run.setEffectiveTimeScale(cl(spd/4.5,.7,1.7)*(u.rev||1));
 u.mixer.update(dt);if(u.bend>.01){const sb=u.sb||(u.sb=['spine_01','spine_03','neck_01'].map(n=>u.m.getObjectByName(n)));sb.forEach((b,i)=>{if(b)b.rotation.z+=u.bend*[.6,.45,.35][i]})}if(u.k&&!u.noLook)pLook(g,u,dt);g.position.y=y;if(u.ring){u.ring.position.y=.03-y;u.ring.visible=!P}}
 /* people within a few metres turn their neck and head toward you (bone forward is world +Z, body forward is local +X) */
 const LQ=new THREE.Quaternion(),LQ2=new THREE.Quaternion(),LUP=new THREE.Vector3(0,1,0);
@@ -2969,7 +2969,7 @@ if(t>4.8){me.pose=null;me.ko=0;S6.php=0;S6.paid=0;S6.bar=-1;S6.g=null;s6CallOff(
 /* ---- every frame ---- */
 function s6Fight(e,now){e.mode='fight';e.atk=now+.6;e.hp=e.hp||3;if(S6.st!=='fight'){S6.st='fight';S6.php=6;toast('\uD83E\uDD4A Security caught you! Fight back with \uD83D\uDC4A (Q), or pay the mamasan.')}}
 function myPunch(){const now=NOW();if(st!=='play'||me.ko||me.seat||me.ride||now<(S6.pc||0))return;S6.pc=now+.45;me.pose='punch';S6.pp=now+.4;if(MIS&&MIS.punch())return;
-let t=null,bd=1.8;guards.forEach(g=>{if(g.mode==='down')return;const d=Math.hypot(g.x-me.x,g.z-me.z);if(d<bd){bd=d;t=g}});if(!t){if(propHit(me.x,me.z,Math.cos(me.yaw),Math.sin(me.yaw),1.5,4.5))sfx('punch');else sfx('nope');return}
+let t=null,bd=1.8;guards.forEach(g=>{if(g.mode==='down'||g.shot)return;const d=Math.hypot(g.x-me.x,g.z-me.z);if(d<bd){bd=d;t=g}});if(!t){if(propHit(me.x,me.z,Math.cos(me.yaw),Math.sin(me.yaw),1.5,4.5))sfx('punch');else sfx('nope');return}
 const a=Math.atan2(t.z-me.z,t.x-me.x);me.yaw=a;t.hp=(t.hp||3)-1;sfx('punch');t.stun=now+.7;t.pose=null;if(PHY.ok){t.kb={x:Math.cos(a)*4.5,z:Math.sin(a)*4.5};propHit(t.x,t.z,Math.cos(a),Math.sin(a),1.2,2.5)}else{t.x+=Math.cos(a)*.4;t.z+=Math.sin(a)*.4;wall(t)}
 if(t.hp<=0){t.mode='down';t.upT=now+12;t.pose='ko';ragStart(t,Math.cos(a),Math.sin(a),4.2);say(t,'\uD83D\uDCAB\uD83D\uDCAB',3);say(me,'Down you go!',2)}else{say(t,['Oof!','Hey!','Ow! \uD83D\uDE20'][t.hp%3],1.2);if(t.mode!=='fight'){if(S6.st!=='fight'&&S6.st!=='beat'){if(S6.st==='idle'){say(t,'You want fight?! \uD83D\uDE20',2.5);guards.forEach(g=>{if(g!==t&&g.mode!=='down'){g.mode='chase';g.max=7.7}})}S6.chT=now}s6Fight(t,now)}}}
 function s6Ent(e,dt,now){if(e.talk>0)e.talk-=dt;const dme=Math.hypot(me.x-e.x,me.z-e.z);
@@ -3127,7 +3127,7 @@ if(i%3===1){const p=mk('brp'+i,'',0xcccccc,'fixed');Object.assign(p,{x:x+.55,z:e
 const NS=mob?4:8;for(let i=0;i<NS;i++){const sand=i%2===1,x0=20+Math.random()*(W-200),e=mk('brs'+i,'',0xcccccc,'fixed');
 Object.assign(e,{x:x0+Math.random()*60,z:sand?ZMAX+.8+Math.random()*1.2:PZ0+4.3+Math.random()*1.4,x0,x1:x0+90+Math.random()*90,dir:Math.random()<.5?1:-1,br:1,mode:'stroll',amb:true,vd:80,wait:0,walk:1.1});e.yaw=e.dir>0?0:Math.PI;ents.push(e);BRS.push(e)}})();
 function brEnt(e,dt,now){if(e.cs){csEnt(e,dt,now);return}
-if(e.mode==='ride'){let v=e.vm;for(const o of BRR){if(o===e||o.lane!==e.lane)continue;const a=e.x-o.x;if(a>0&&a<7)v=Math.min(v,a<3.2?o.v*.5:o.v)}
+if(e.mode==='ride'){let v=e.vm;for(const o of BRR){if(o===e||o.shot||o.lane!==e.lane)continue;const a=e.x-o.x;if(a>0&&a<7)v=Math.min(v,a<3.2?o.v*.5:o.v)}
 if(Math.abs(me.x-(e.x-3))<2.8&&Math.abs(me.z-e.z)<1.3&&!me.ride&&!me.ko){v=0;if(now>(e.hT||0)){e.hT=now+4;sfx('horn');say(e,'Beep beep! \uD83D\uDEF5',2)}}
 e.v+=(v-e.v)*Math.min(1,dt*(v<e.v?4:1.2));e.x-=e.v*dt;if(e.x<-75){e.x=W+70+Math.random()*30;e.vm=6.5+Math.random()*4.5}
 e.yaw=Math.PI;e.spd=0;e.vx=e.vz=0;const bk=e.bike;bk.position.set(e.x-.04,0,e.z);bk.rotation.y=-e.yaw;bk.visible=Math.abs(e.x-cam.position.x)+Math.abs(e.z-cam.position.z)<150;bk.userData.W.forEach(w=>{w.rotation.z-=e.v*dt/.24});
@@ -3144,8 +3144,8 @@ Object.assign(e,{cs:1,br:1,ax,line,s:s0,dir,v:0,vm:7+Math.random()*4.5,mode:'rid
 e.ni=dir>0?(Math.floor(s0/CELL)+1)*CELL:Math.ceil(s0/CELL-1)*CELL;csLane(e);e.x=e.tx;e.z=e.tz;e.yaw=Math.atan2(ax?dir:0,ax?0:dir);ents.push(e);CSR.push(e);
 if(i%2===0){const id='csp'+i,p=mk(id,'',0xcccccc,'fixed');if(i%6!==4)GEN[id]='f'+(1+(i/2)%4);Object.assign(p,{x:e.x,z:e.z,yaw:e.yaw,br:1,mode:'pax',pose:'rideback',amb:true,vd:90});ents.push(p);e.pax=p}}})();
 function csEnt(e,dt,now){const dme=Math.abs(me.x-e.x)+Math.abs(me.z-e.z),hx=e.ax?0:e.dir,hz=e.ax?e.dir:0;let v=e.vm;
-for(const o of CSR){if(o===e)continue;const rx=o.x-e.x,rz=o.z-e.z,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<4.2&&l<.9)v=Math.min(v,f<2.2?0:o.v)}
-if(dme<90)for(const o of ents){if(o.br||o.fz||o===e||(o!==me&&!o.amb&&!o.npc))continue;const rx=o.x-e.x,rz=o.z-e.z,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<4.5&&l<1.1&&!o.ride&&!o.ko&&(o.y||0)<1){v=0;if(o===me&&now>(e.hT||0)){e.hT=now+4;sfx('horn');say(e,'Beep beep! \uD83D\uDEF5',2)}break}}
+for(const o of CSR){if(o===e||o.shot)continue;const rx=o.x-e.x,rz=o.z-e.z,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<4.2&&l<.9)v=Math.min(v,f<2.2?0:o.v)}
+if(dme<90)for(const o of ents){if(o.br||o.fz||o.shot||o===e||(o!==me&&!o.amb&&!o.npc))continue;const rx=o.x-e.x,rz=o.z-e.z,f=rx*hx+rz*hz,l=Math.abs(-rx*hz+rz*hx);if(f>0&&f<4.5&&l<1.1&&!o.ride&&!o.ko&&(o.y||0)<1){v=0;if(o===me&&now>(e.hT||0)){e.hT=now+4;sfx('horn');say(e,'Beep beep! \uD83D\uDEF5',2)}break}}
 e.v+=cl(v-e.v,-22*dt,5*dt);e.s+=e.dir*e.v*dt;if((e.s-e.ni)*e.dir>=0)turnCar(e);csLane(e);
 const k=1-Math.exp(-dt*5),ox=e.x,oz=e.z;e.x+=(e.tx-e.x)*k;e.z+=(e.tz-e.z)*k;const mx=e.x-ox,mz=e.z-oz;if(mx*mx+mz*mz>1e-6)e.yaw+=na(Math.atan2(mz,mx)-e.yaw)*Math.min(1,dt*8);
 e.spd=0;e.vx=e.vz=0;const bk=e.bike;bk.position.set(e.x,0,e.z);bk.rotation.y=-e.yaw;bk.visible=dme<150;if(bk.visible)bk.userData.W.forEach(w=>{w.rotation.z-=e.v*dt/.24});
@@ -3939,8 +3939,10 @@ let h='<span>\uD83D\uDCB0 '+WAL.b.toLocaleString('en-US')+'\u0E3F</span>';if(bas
 it.forEach(k=>{h+='<button data-a="use:'+k+'" title="'+(k==='toastie'?'Eat':'Drink')+' '+ITEMS[k].n+(touchUI?'':' ('+KEYN[k]+')')+'" aria-label="'+(k==='toastie'?'Eat':'Drink')+' '+ITEMS[k].n+'">'+ITEMS[k].ic+' \u00D7'+WAL.i[k]+'</button>'});ginv.innerHTML=h}
 function openYaw(e){let best=cy,bd=-1;for(let k=0;k<8;k++){const a=k*Math.PI/4;let d=0;while(d<70&&free(e.x+Math.cos(a)*d,e.z+Math.sin(a)*d,.5))d+=1;if(d>bd){bd=d;best=a}}return best}
 /* missions (city/missions.js): loaded when you start to play; if it cannot load, the city works as before without them */
-let MIS=null;function misLoad(){if(misLoad.d)return;misLoad.d=1;import('./city/missions.js?r=1').then(j=>{MIS=j.missions({THREE,sc,cam,me,q,mob,B,NB,W,H,ents,NOW,esc,GEN,UNI,FAT,mk,say,sfx,toast,egg,step,avoid,walkY,ragStart,ragStop,roadPt,txPath,standUp,openMenu,closeMenu,MENU,saveW,WAL,TXD,BK,XT,ZN,PHY,fade:XT.fade,getAC:()=>window.getAC&&getAC(),touchUI:()=>touchUI&&!padAct(),playing:()=>st==='play',hurt(){S6.shake=.35;S6.fl=.45}})}).catch(e=>console.error(e))}
-function start(){st='play';misLoad();phyLoad();cy=openYaw(me);gui.classList.add('on');netSync()}
+let MIS=null;function misLoad(){if(misLoad.d)return;misLoad.d=1;import('./city/missions.js?r=2').then(j=>{MIS=j.missions({THREE,sc,cam,me,q,mob,B,NB,W,H,ents,NOW,esc,GEN,UNI,FAT,mk,say,sfx,toast,egg,step,avoid,walkY,ragStart,ragStop,roadPt,txPath,standUp,openMenu,closeMenu,MENU,saveW,WAL,TXD,BK,XT,ZN,PHY,fade:XT.fade,getAC:()=>window.getAC&&getAC(),GUN:()=>GUN,touchUI:()=>touchUI&&!padAct(),playing:()=>st==='play',hurt(){S6.shake=.35;S6.fl=.45}})}).catch(e=>console.error(e))}
+/* the pistol (city/gun.js), loaded the same way */
+let GUN=null;function gunLoad(){if(gunLoad.d)return;gunLoad.d=1;import('./city/gun.js?r=1').then(j=>{GUN=j.gun({THREE,sc,cam,me,q,mob,B,ents,others,meshes,cars,FTS,NOW,GEN,UNI,mk,say,sfx,toast,step,avoid,walkY,spawn,mkScoot,TX,BIKE,propHit,ragStart,ragStop,inRoom,inBar,MENU,XT,ZN,PHY,el:hud,MIS:()=>MIS,cy:()=>cy,cp:()=>cp,kick:(a,b)=>{cy+=a;cp=cl(cp+b,-.15,.9)},getAC:()=>window.getAC&&getAC(),touchUI:()=>touchUI&&!padAct(),pad:()=>padAct(),playing:()=>st==='play'})}).catch(e=>console.error(e))}
+function start(){st='play';misLoad();gunLoad();phyLoad();cy=openYaw(me);gui.classList.add('on');netSync()}
 /* ---------- physics: Rapier, loaded in the background (the simple collisions run until it is ready) ---------- */
 const PHY={frame:0,R:null,w:null,kc:null,ok:false,req:false,acc:0,ch:new Map(),props:[],rags:[],bike:null,err:null};
 const G_ST=1,G_CH=2,G_PR=4,G_RG=8,PG=(m,f)=>(m<<16)|f;
@@ -3970,7 +3972,7 @@ c={col:PHY.w.createCollider(R.ColliderDesc.capsule(CAP_H,CAP_R).setTranslation(e
 function phyMove(e,dt,dx,dz){const R=PHY.R,c=phyChar(e);
 c.f=PHY.frame;c.pk=false;if(!isFinite(e.y))e.y=0;if(!isFinite(e.vy))e.vy=0;if(!isFinite(e.phyY))e.phx=undefined;const moved=e.phx===undefined||Math.abs(e.phx-e.x)>.001||Math.abs(e.phz-e.z)>.001,fy=moved?walkY(e.x,e.z)+(e.y||0):e.phyY;
 if(e.kb){const f=Math.max(0,1-Math.hypot(e.kb.x,e.kb.z)/3);dx*=f;dz*=f;dx+=e.kb.x*dt;dz+=e.kb.z*dt;const k=Math.exp(-dt*5);e.kb.x*=k;e.kb.z*=k;if(Math.hypot(e.kb.x,e.kb.z)<.25)e.kb=null}
-if(e===me)for(const o of ents){if(o===me||o.seat||o.taxi||o.kind==='fixed'||o.dancer||o.mode==='down'||(ZN.on&&!ZN.wants(o)))continue;const ox=e.x-o.x,oz=e.z-o.z,d=Math.hypot(ox,oz);if(d<.62&&d>.001){const p=(.62-d)*.5;dx+=ox/d*p;dz+=oz/d*p}}
+if(e===me)for(const o of ents){if(o===me||o.seat||o.taxi||o.kind==='fixed'||o.dancer||o.shot||o.mode==='down'||(ZN.on&&!ZN.wants(o)))continue;const ox=e.x-o.x,oz=e.z-o.z,d=Math.hypot(ox,oz);if(d<.62&&d>.001){const p=(.62-d)*.5;dx+=ox/d*p;dz+=oz/d*p}}
 e.vy=(e.vy||0)-22*dt;const dy=e.vy*dt;
 c.col.setTranslation({x:e.x,y:fy+CAP_C,z:e.z});
 PHY.kc.computeColliderMovement(c.col,{x:dx,y:dy,z:dz},R.QueryFilterFlags.EXCLUDE_SENSORS,PG(G_CH,e===me?G_ST|G_PR:G_ST));
@@ -4073,7 +4075,7 @@ const NOW=()=>performance.now()/1000;
 function say(e,t,s){e.bub=t;e.bubT=NOW()+(s||5)}
 let reactT=0,near=null;
 function simstep(dt){const now=NOW();
-ents.forEach(e=>{if(e===me)return;if(e.ms){if(MIS)MIS.ent(e,dt,now);return}if(ZN.on&&!ZN.wants(e))return;
+ents.forEach(e=>{if(e===me)return;if(GUN&&(e.shot||e.flT||e.duT||e.swap)&&GUN.ent(e,dt,now))return;if(e.ms){if(MIS)MIS.ent(e,dt,now);return}if(ZN.on&&!ZN.wants(e))return;
 if(e.s6){s6Ent(e,dt,now);return}if(e.fz||e.sbg||e.wsg)return;if(e.lp){lapTick(e,dt,now);return}if(e.bk){bkEnt(e,dt,now);return}if(e.br){brEnt(e,dt,now);return}if(e.taxi)return;if(e.dancer){danceTick(e,dt,now);return}
 if(e.kind==='fixed'){const d=Math.hypot(me.x-e.x,me.z-e.z);e.yaw+=na((d<6&&!e.stay?Math.atan2(me.z-e.z,me.x-e.x):e.hy)-e.yaw)*Math.min(1,dt*4);e.spd=0;return}
 if(e.talk>0){e.talk-=dt;e.in.ix=e.in.iz=0;step(e,dt);e.yaw+=na(Math.atan2(me.z-e.z,me.x-e.x)-e.yaw)*Math.min(1,dt*6);return}
@@ -4088,10 +4090,10 @@ txTick(dt,now);if(MIS)MIS.tick(dt,now);
 if(me.ride||me.seat||me.ko){const m=myInput();jumpReq=false;if(me.seat&&Math.hypot(m.ix,m.iz)>.3){if(me.seat.xk)XT.up(0);else standUp()}else{me.in.ix=me.in.iz=0;me.vx=me.vz=0;if(me.seat)me.spd=0}}
 if(!me.ride&&!me.seat&&!me.ko){const m=myInput();me.in.ix=m.ix;me.in.iz=m.iz;me.in.sp=m.sp;if(jumpReq){me.in.j=1;jumpReq=false;
 if(now>reactT){const r=ents.filter(e=>e.kind!=='me'&&Math.hypot(e.x-me.x,e.z-me.z)<3.5);if(r.length){say(r[0],['Whoa!','Nice jump!','Easy there!','Show-off \uD83D\uDE04'][Math.floor(Math.random()*4)],2.5);reactT=now+4}}}
-step(me,dt)}phyTick(dt);eggCheck();if(ZN.on){bkTick(dt,now);RL.tick(dt,now)}else{shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);cityTick(dt,now);brTick(dt,now)}
+step(me,dt)}if(GUN)GUN.tick(dt,now);phyTick(dt);eggCheck();if(ZN.on){bkTick(dt,now);RL.tick(dt,now)}else{shopTick(dt);barTick(dt,now);mooTick(dt,now);tcTick(dt,now);s6Tick(dt,now);bkTick(dt,now);cityTick(dt,now);brTick(dt,now)}
 if(me.ride||me.ko){near=null;return}if(me.seat){if(me.seat.xk){near=XT.sn();return}near=me.seat.k==='lap'?LAPS:me.seat.k==='tc'?TCS:me.seat.k==='soi'?SOIS:me.seat.k==='pool'?SOIP:me.seat.k==='bkc'?BKS:me.seat.k==='bkd'?BKDS:MOO.IA[0];return}
 
-let best=null,bd=3.4;ents.concat([...others.values()]).forEach(e=>{if(e===me||e.mute||(ZN.on&&!ZN.wants(e)))return;const d=Math.hypot(e.x-me.x,e.z-me.z);if(d<bd){bd=d;best=e}});for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA,XT.IA)){const d0=Math.hypot(a.x-me.x,a.z-me.z),d=d0-(a.pr||0);if(d0<a.r&&d<bd){bd=d;best=a}}if(basket.length&&(!best||best.amb)){const c=clerks.find(c=>Math.hypot(c.x-me.x,c.z-me.z)<3.4);if(c)best=c}near=MIS&&MIS.near()||best}
+let best=null,bd=3.4;ents.concat([...others.values()]).forEach(e=>{if(e===me||e.mute||e.shot||(ZN.on&&!ZN.wants(e)))return;const d=Math.hypot(e.x-me.x,e.z-me.z);if(d<bd){bd=d;best=e}});for(const a of SHOP.IA.concat(BAR.IA,MOO.IA,TC.IA,SOI.IA,BK.IA,XT.IA)){const d0=Math.hypot(a.x-me.x,a.z-me.z),d=d0-(a.pr||0);if(d0<a.r&&d<bd){bd=d;best=a}}if(basket.length&&(!best||best.amb)){const c=clerks.find(c=>Math.hypot(c.x-me.x,c.z-me.z)<3.4);if(c)best=c}near=MIS&&MIS.near()||best}
 function interact(){const e=near;if(!e||st!=='play')return;if(e.ia){if(e.ia==='ms'){if(MIS)MIS.use();return}if(e.ia.startsWith('q_')){XT.act(e);return}if(e.ia==='gbeer'||e.ia==='tip')barAct(e.ia);else if(e.ia==='vip'||e.ia==='laps')lapAsk();else if(e.ia==='moo')mooAct();else if(e.ia==='tc')tcSit();else if(e.ia==='tcs')ckMenu();else if(e.ia==='soi')s6Sit(e.b);else if(e.ia==='sois')s6Menu();else if(e.ia==='soip')standUp();else if(e.ia==='bkf')bkFood(e.v);else if(e.ia==='bkc')bkSit(e.v);else if(e.ia==='bkcs')bkMenu();else if(e.ia==='bkd')bkDance(e.v);else if(e.ia==='bkds')standUp();else if(e.ia==='bkb')bkBar(e.v);else shopAct(e.ia);return}if(e.xq){XT.talk(e);return}if(e.taxi){if(TX.st==='waiting')txBoard();else{say(e,e.lines[e.li++%e.lines.length],3)}return}if(e.clerk){clerkTalk(e);return}if(e.dancer){ladyDrink(e);return}if(e.s6){s6Talk(e);return}if(e.bk){bkTalk(e);return}
 if(e.net){emote('wave',e.uid);return}
 e.talk=e.amb?4:6.5;if(e.fol)e.talk=0;
@@ -4165,13 +4167,13 @@ if(Math.abs(dx)<1e-6){if(ox<x0||ox>x1)return 2}else{let a=(x0-ox)/dx,b=(x1-ox)/d
 if(Math.abs(dz)<1e-6){if(oz<z0||oz>z1)return 2}else{let a=(z0-oz)/dz,b=(z1-oz)/dz;if(a>b){const s=a;a=b;b=s}t0=Math.max(t0,a);t1=Math.min(t1,b)}
 return t0<=t1&&t0>0?t0:2}
 function camUpdate(m,dt){const k=cS.ok&&Math.abs(m.x-cS.x)+Math.abs(m.z-cS.z)<8?1-Math.exp(-dt*14):1,my=(m.y||0)+walkY(m.x,m.z);cS.x+=(m.x-cS.x)*k;cS.z+=(m.z-cS.z)*k;cS.y+=(my-cS.y)*k;cS.ok=true;
-const fov=62+cl(((m.spd||0)-4.6)/2.4,0,1)*9;if(Math.abs(cam.fov-fov)>.05){cam.fov+=(fov-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix()}
-const D=4.2,hd=Math.cos(cp)*D,fx2=Math.cos(cy),fz=Math.sin(cy),rx=-fz,rz=fx2,py=cS.y+1.7;
+const fov=62+cl(((m.spd||0)-4.6)/2.4,0,1)*9-(GUN?GUN.z*20:0);if(Math.abs(cam.fov-fov)>.05){cam.fov+=(fov-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix()}
+const D=4.2-(GUN?GUN.k*1.25+GUN.z*.8:0),hd=Math.cos(cp)*D,fx2=Math.cos(cy),fz=Math.sin(cy),rx=-fz,rz=fx2,py=cS.y+1.7;
 const ox=rx*.6-fx2*hd,oz=rz*.6-fz*hd,oy=Math.sin(cp)*D;let tm=1;
 for(let i=0;i<NB;i++){const b=B[i],e=.35,tt=segBox(cS.x,cS.z,ox,oz,b.x-e,b.z-e,b.x+b.w+e,b.z+b.d+e);if(tt<tm&&py+oy*tt<b.h+1)tm=tt}
 const inS=inRoom(cS.x,cS.z),inBr=inBar(cS.x,cS.z),XR=XT.cam(cS.x,cS.y,cS.z);if(XR){const ex=ox>0?(XR.x1-.3-cS.x)/ox:ox<0?(XR.x0+.3-cS.x)/ox:2,ez=oz>0?(XR.z1-.3-cS.z)/oz:oz<0?(XR.z0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(inS){const ex=ox>0?(RX1-.3-cS.x)/ox:ox<0?(RX0+.3-cS.x)/ox:2,ez=oz>0?(RZ1-.3-cS.z)/oz:oz<0?(RZ0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(inBr){const ex=ox>0?(BX1-.3-cS.x)/ox:ox<0?(BX0+.3-cS.x)/ox:2,ez=oz>0?(BZ1-.3-cS.z)/oz:oz<0?(BZ0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(BK.venAt(cS.x,cS.z)>=0&&!(BK.V[BK.venAt(cS.x,cS.z)].t==='food'&&BK.V[BK.venAt(cS.x,cS.z)].open)){const Q=BK.V[BK.venAt(cS.x,cS.z)],bk=Q.zb+Q.dz*.3,ex=ox>0?(Q.x1-.3-cS.x)/ox:ox<0?(Q.x0+.3-cS.x)/ox:2,ez=oz*Q.dz<0?(bk-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(SOI.barAt(cS.x,cS.z)>=0){const Q=SOI.BARS[SOI.barAt(cS.x,cS.z)],bk=Q.zb+Q.dz*.3,ex=ox>0?(Q.x1-.3-cS.x)/ox:ox<0?(Q.x0+.3-cS.x)/ox:2,ez=oz*Q.dz<0?(bk-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else for(const b of SHOP.CAM){const tt=segBox(cS.x,cS.z,ox,oz,b.x-.35,b.z-.35,b.x+b.w+.35,b.z+b.d+.35);if(tt<tm&&py+oy*tt<b.h+1)tm=tt}
 const want=Math.max(.15,tm-.05);cS.d+=(want-cS.d)*(want<cS.d?1:Math.min(1,dt*3));
-const camY=Math.max(cS.y+.45,py+oy*cS.d);cam.position.set(cS.x+ox*cS.d,XR?Math.min(camY,XR.cy):inS?Math.min(camY,3.3):inBr?Math.min(camY,3.9):inMoo(cS.x,cS.z,-.5)&&cS.z>MZ0+1.6?Math.min(camY,3.25):inSoiBar(cS.x+ox*cS.d,cS.z+oz*cS.d,-.6)||inSoiBar(cS.x,cS.z)?Math.min(camY,3.05):BK.cov(cS.x+ox*cS.d,cS.z+oz*cS.d,-.6)||BK.cov(cS.x,cS.z)?Math.min(camY,3.25):camY,cS.z+oz*cS.d);cam.lookAt(cS.x+rx*.6+fx2*6,cS.y+1.3,cS.z+rz*.6+fz*6);
+const camY=Math.max(cS.y+.45,py+oy*cS.d);cam.position.set(cS.x+ox*cS.d,XR?Math.min(camY,XR.cy):inS?Math.min(camY,3.3):inBr?Math.min(camY,3.9):inMoo(cS.x,cS.z,-.5)&&cS.z>MZ0+1.6?Math.min(camY,3.25):inSoiBar(cS.x+ox*cS.d,cS.z+oz*cS.d,-.6)||inSoiBar(cS.x,cS.z)?Math.min(camY,3.05):BK.cov(cS.x+ox*cS.d,cS.z+oz*cS.d,-.6)||BK.cov(cS.x,cS.z)?Math.min(camY,3.25):camY,cS.z+oz*cS.d);if(GUN&&GUN.k>0)GUN.look(cS.x+rx*.6+fx2*6,cS.y+1.3,cS.z+rz*.6+fz*6);else cam.lookAt(cS.x+rx*.6+fx2*6,cS.y+1.3,cS.z+rz*.6+fz*6);
 if(S6.shake>0){cam.position.x+=(Math.random()-.5)*S6.shake*.5;cam.position.y+=(Math.random()-.5)*S6.shake*.5}
 if(tipsy>.05){const n=NOW();cam.rotateZ(Math.sin(n*.9)*.035*tipsy);cam.rotateX(Math.sin(n*.63)*.012*tipsy)}}
 const V=new THREE.Vector3(),V2=new THREE.Vector3();
@@ -4192,7 +4194,7 @@ list.forEach(e=>{let g=meshes.get(e.id);if(g&&g.userData.zst)ZN.show(g);if(!g||g
 const dz=e.emo==='dance'&&e.emoT>now;g.position.x=e.x;g.position.z=e.z;g.rotation.y=-e.yaw+(dz?now*7:0);g.rotation.x=e.lean||0;g.userData.pose=e.pose;g.userData.bend=e.bend||0;
 const cd=Math.hypot(e.x-cam.position.x,e.z-cam.position.z),far=cd>(e.vd||85),ld=g.userData.lod;if(ld){const on=gq>=2&&!far&&cd<(ld.on?HDR+1.5:HDR)&&HDN<8;if(on)HDN++;if(on!==ld.on){ld.on=on;ld.hi.visible=on;ld.lo.visible=!on}}g.visible=!far;if(!far)animAny(g,dz?2.2:(e.spd||0),(e.y||0)+walkY(e.x,e.z)+(dz?Math.abs(Math.sin(now*9))*.22:0),dt)});
 meshes.forEach((g,id)=>{if(!alive.has(id)){sc.remove(g);meshes.delete(id)}});if(!ZN.on)pplAO(list);
-if(MIS)MIS.world(now);camUpdate(me,dt);if(ZN.on){barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);txDraw(dt);BK.anim(dt,now);ZN.draw(dt,now,list)}else{sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
+if(GUN)GUN.world(dt,now);if(MIS)MIS.world(now);camUpdate(me,dt);if(ZN.on){barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);txDraw(dt);BK.anim(dt,now);ZN.draw(dt,now,list)}else{sun.position.set(me.x-18,45,me.z-28);sun.target.position.set(me.x,0,me.z);
 shopAnim(dt,now,list);barAnim(dt,now);barMusic(now,dt);soiMusic(now,dt);bkMusic(now,dt);BUSG.forEach(o=>{o.g.position.set(o.c.px,0,o.c.pz);o.g.rotation.y=-o.c.yaw;const W=o.g.userData.W;if(W){const r=(o.c.v||0)*dt/(o.g.userData.R||.27);W.forEach(w=>w.rotation.z-=r)}});txDraw(dt);MOO.anim(dt,now);TC.anim(dt,now);SOI.anim(dt,now);BK.anim(dt,now);if(EGG.water)EGG.water.material.emissiveIntensity=.45+Math.sin(now*1.3)*.15;
 fxUpdate(t,dt,me,list);XT.draw();PKR.tick(cam.position.x,cam.position.z,now);STB.tick(now);
 /* world matrices are worked out once a frame: the mirror and the AO pass draw the same scene again and would redo it for every node */
@@ -4203,7 +4205,7 @@ if(!useComp&&!ZN.on){const vg=q.createRadialGradient(HW/2,HH/2,HH*.35,HW/2,HH/2,
 if(S6.fl>0){q.fillStyle='rgba(255,40,30,'+Math.min(.42,S6.fl)+')';q.fillRect(0,0,HW,HH);S6.fl-=dt*1.6}
 /* name tags, emotes, speech bubbles */
 q.textAlign='center';q.lineJoin='round';
-const cIn=inBar(cam.position.x,cam.position.z);list.forEach(e=>{const tg=e!==me&&!e.amb,act=e.bubT>now||e.emoT>now;if(!tg&&!act)return;if(e!==me&&inBar(e.x,e.z)!==cIn)return;const d=Math.hypot(e.x-cam.position.x,e.z-cam.position.z);if(d>(e.net?70:40))return;
+const cIn=inBar(cam.position.x,cam.position.z);list.forEach(e=>{const tg=e!==me&&!e.amb&&!e.shot,act=e.bubT>now||e.emoT>now;if(!tg&&!act)return;if(e!==me&&inBar(e.x,e.z)!==cIn)return;const d=Math.hypot(e.x-cam.position.x,e.z-cam.position.z);if(d>(e.net?70:40))return;
 V.set(e.x,(e.y||0)+2.15+walkY(e.x,e.z),e.z).project(cam);if(V.z>=1||Math.abs(V.x)>1.15||Math.abs(V.y)>1.15)return;const sx=(V.x+1)/2*HW;let sy=(1-V.y)/2*HH;
 if(tg&&d<(e.net?70:22)){const nm=e.owner?'\u2605 '+e.name+' \u2605':e.name;q.font=(e.net?'800 12px':'700 11px')+' -apple-system,sans-serif';q.lineWidth=3;q.strokeStyle='rgba(0,0,0,.65)';q.strokeText(nm,sx,sy);q.fillStyle=e.net?css(e.col):'rgba(235,235,255,.9)';q.fillText(nm,sx,sy);sy-=14}
 if(e.emoT>now&&EMO[e.emo]){q.font='22px sans-serif';q.fillText(EMO[e.emo],sx,sy-2);sy-=24}
@@ -4228,6 +4230,7 @@ others.forEach(o=>{q.fillStyle=css(o.col);q.beginPath();q.arc(mx+o.x*k,my+o.z*k,
 q.fillStyle=css(me.col);q.beginPath();q.arc(mx+me.x*k,my+me.z*k,3.5,0,7);q.fill();q.strokeStyle='#fff';q.stroke();q.beginPath();q.moveTo(mx+me.x*k,my+me.z*k);q.lineTo(mx+(me.x+Math.cos(cy)*14)*k,my+(me.z+Math.sin(cy)*14)*k);q.stroke();if(MIS&&st==='play')MIS.hud({k,mx,my,mw,mh,W:HW,H:HH,now,ly:N&&!netErr?ly:0});
 if(touchUI){if(joy){q.strokeStyle='rgba(255,255,255,.5)';q.lineWidth=2;q.beginPath();q.arc(joy.ox,joy.oy,50,0,7);q.stroke();q.fillStyle='rgba(0,240,255,.5)';q.beginPath();q.arc(joy.ox+joy.dx,joy.oy+joy.dy,20,0,7);q.fill()}
 q.fillStyle='rgba(255,42,138,.55)';q.beginPath();q.arc(HW-46,HH-46,30,0,7);q.fill();q.fillStyle='#fff';q.font='700 11px sans-serif';q.textAlign='center';q.fillText('JUMP',HW-46,HH-42)}
+if(GUN&&st==='play')GUN.hud(HW,HH,now);
 if(st!=='play'){q.fillStyle='rgba(5,2,15,.55)';q.fillRect(0,0,HW,HH);q.textAlign='center';q.fillStyle='#00f0ff';q.shadowColor='#00f0ff';q.shadowBlur=18;q.font='800 30px sans-serif';q.fillText('NEON CITY',HW/2,HH/2-34);q.shadowBlur=0;q.fillStyle='#fff';q.font='600 14px sans-serif';
 q.fillText('Take on missions, talk to the locals,',HW/2,HH/2);q.fillText('and look for hidden secrets.',HW/2,HH/2+19);q.fillStyle='#ff2a8a';q.fillText(PAD.on?'Press '+padL().j+' to explore':'Tap to explore',HW/2,HH/2+46)}
 /* interaction prompt */
@@ -4244,7 +4247,7 @@ const Z={on:false,busy:false,m:null,off:0,
 /* past a gate, on either block; the way out is a few steps further, so nobody flips back and forth on the line */
 at:(x,z)=>Math.abs(z-KZC)<KLH+KVD&&((x>X0-.1&&x<GA+.1)||(x>GB2-.1&&x<X1+.1)),
 still:(x,z)=>x>X0-3.6&&x<X1+3.6&&(x>GA+.3&&x<GB2-.3?Math.abs(z-KZC)<14.5:Math.abs(z-KZC)<KLH+KVD+.6),
-wants:e=>e===me||!!e.bk&&e.mode!=='ride'||!!e.fol||!!e.taxi||!!e.ms&&Z.at(e.x,e.z)||(!!e.net&&e.x>X0-16&&e.x<X1+16&&Math.abs(e.z-KZC)<34),
+wants:e=>e===me||!!e.bk&&e.mode!=='ride'||!!e.fol||!!e.taxi||!!e.swap||!!e.ms&&Z.at(e.x,e.z)||(!!e.net&&e.x>X0-16&&e.x<X1+16&&Math.abs(e.z-KZC)<34),
 tick(){if(Z.busy||st!=='play'||!onScr)return;if(Z.on){if(me.ride||gq===0||!Z.still(me.x,me.z))leave()}else if(gq>0&&comp&&!me.ride&&NOW()>Z.off&&Z.at(me.x,me.z))enter()},
 show(g){const i=stash?stash.indexOf(g):-1;if(i>=0){stash.splice(i,1);sc.children.push(g)}g.userData.zst=0},
 /* something that has to see the whole city while we are inside (the physics being built) */
@@ -4258,7 +4261,7 @@ function solids(on){if(on){walls=Z.m.boxes.map(b=>({x:b[0],z:b[1],w:b[2],d:b[3],
 else{walls.forEach(b=>{const i=B.lastIndexOf(b);if(i>=0)B.splice(i,1);if(b.col)PHY.w.removeCollider(b.col,false)});walls=[]}
 /* the food stalls and the van stand under a roof up close */BK.V.forEach(v=>{if(v.t==='food'||v.t==='van')v.open=!on})}
 /* take everything that is not the soi out of the scene; it keeps its place and its state */
-function split(){solids(true);const keep=new Set([Z.m.zone,Z.m.pl,BK.IG,BIKE.g]);ents.concat([...others.values()]).forEach(e=>{if(Z.wants(e)){const g=meshes.get(e.id);if(g)keep.add(g)}});PHY.props.forEach(p=>{if(p.hx>X0-4&&p.hx<X1+4&&Math.abs(p.hz-KZC)<KLH+KVD+1)keep.add(p.mesh)});
+function split(){solids(true);const keep=new Set([Z.m.zone,Z.m.pl,BK.IG,BIKE.g].concat(GUN?GUN.objs:[]));ents.concat([...others.values()]).forEach(e=>{if(Z.wants(e)){const g=meshes.get(e.id);if(g)keep.add(g)}});PHY.props.forEach(p=>{if(p.hx>X0-4&&p.hx<X1+4&&Math.abs(p.hz-KZC)<KLH+KVD+1)keep.add(p.mesh)});
 [Z.m.zone,Z.m.pl].forEach(o=>{if(o.parent!==sc)sc.add(o)});order=sc.children.slice();stash=order.filter(o=>!keep.has(o));sc.children.length=0;order.forEach(o=>{if(keep.has(o))sc.children.push(o);else o.userData.zst=1});
 igAll=BK.IG.children.slice();BK.IG.children.length=0;BK.DY.forEach(o=>BK.IG.children.push(o));masks=[];const m0=o=>{if(o.layers.mask===0){masks.push(o);o.layers.mask=1}};BK.DY.forEach(m0);PHY.props.forEach(p=>{if(keep.has(p.mesh))m0(p.mesh)});beam=[];BIKE.g.traverse(o=>{if(o.material&&o.material.blending===THREE.AdditiveBlending&&o.visible){beam.push(o);o.visible=false}});
 sc.remove=function(...a){for(const o of a){const i=stash.indexOf(o);if(i>=0){stash.splice(i,1);o.parent=null;o.userData.zst=0}}return THREE.Object3D.prototype.remove.apply(this,a)}}
@@ -4270,7 +4273,7 @@ else if(sv){U.ncfA.value=sv.A;U.ncfB.value=sv.B;U.ncfO.value.copy(sv.O);U.ncfN.v
 const cover=(a,b)=>{tt.textContent=a;st2.textContent=b;bar.style.width='0';ov.hidden=false;ov.offsetWidth;ov.classList.add('on')},pct=p=>{bar.style.width=Math.round(p*100)+'%';if(!Z.m)st2.textContent=TIPS[Math.min(TIPS.length-1,Math.floor(p*TIPS.length))]};
 async function uncover(){ov.classList.remove('on');Z.busy=false;last=performance.now();DRS.acc=DRS.n=0;await nap(280);if(!Z.busy)ov.hidden=true}
 async function enter(){Z.busy=true;keysUp();const t0=performance.now(),first=!Z.m;cover('SOI BUAKHAO',first?TIPS[0]:'Walking in\u2026');await nap(200);
-try{if(first){const j=await import('./city/buakhao.js?r=2');Z.m=await j.buakhao({THREE,rd,sc,cam,BK,BKR,ZC:KZC,L0:BK.L0,L1:BK.L1,KZ0,KZ1,KVD,lite:mob,NCU:THREE.NCU,walkY,parked:BKSC,progress:pct,weather:()=>RL.W})}
+try{if(first){const j=await import('./city/buakhao.js?r=3');Z.m=await j.buakhao({THREE,rd,sc,cam,BK,BKR,ZC:KZC,L0:BK.L0,L1:BK.L1,KZ0,KZ1,KVD,lite:mob,NCU:THREE.NCU,walkY,parked:BKSC,progress:pct,weather:()=>RL.W})}
 if(THREE.NCU&&NCL.job&&!NCL.done)while(!NCL.job.step(60))await paint();
 split();look(true);Z.on=true;ents.forEach(e=>{if(e.bk&&e.mode==='walk'){e.tg=null;e.stop=null}});Z.m.quality(gq);pct(.92);await paint();if(first)await Z.m.warm();pct(.97);await paint();render(performance.now(),.016);render(performance.now(),.016);pct(1);await nap(Math.max(60,650-(performance.now()-t0)))}
 catch(e){console.error(e);if(Z.on){Z.on=false;look(false);join()}Z.off=NOW()+(Z.m?20:1e9);toast('The close-up soi could not load here, so this is the simple version.')}
@@ -4293,17 +4296,17 @@ function pt(e){const b=hud.getBoundingClientRect();return{x:e.clientX-b.left,y:e
 hud.addEventListener('pointerdown',e=>{const p=pt(e);if(!gchat.hidden){gchat.hidden=true;gin.blur()}
 if(st!=='play')start();
 if(e.pointerType==='mouse'){try{if(document.pointerLockElement!==hud)hud.requestPointerLock()}catch(_){}if(!look)look={id:e.pointerId,lx:p.x,ly:p.y,m:1}}
-else{touchUI=true;if(Math.hypot(p.x-(HW-46),p.y-(HH-46))<40){jumpReq=true;return}if(p.x<HW/2&&!joy)joy={id:e.pointerId,ox:p.x,oy:p.y,dx:0,dy:0};else if(p.x>=HW/2&&!look)look={id:e.pointerId,lx:p.x,ly:p.y,m:0}}
+else{touchUI=true;const gt=GUN?GUN.touch(p,e.pointerId,HW,HH):0;if(gt===1)return;if(gt===2){if(!look)look={id:e.pointerId,lx:p.x,ly:p.y,m:0};try{hud.setPointerCapture(e.pointerId)}catch(_){}return}if(Math.hypot(p.x-(HW-46),p.y-(HH-46))<40){jumpReq=true;return}if(p.x<HW/2&&!joy)joy={id:e.pointerId,ox:p.x,oy:p.y,dx:0,dy:0};else if(p.x>=HW/2&&!look)look={id:e.pointerId,lx:p.x,ly:p.y,m:0}}
 try{hud.setPointerCapture(e.pointerId)}catch(_){}});
 hud.addEventListener('pointermove',e=>{const p=pt(e);
 if(joy&&e.pointerId===joy.id){let dx=p.x-joy.ox,dy=p.y-joy.oy;const m=Math.hypot(dx,dy);if(m>50){dx*=50/m;dy*=50/m}joy.dx=dx;joy.dy=dy}
 if(look&&e.pointerId===look.id){if(!(look.m&&document.pointerLockElement===hud)){const s=look.m?.004:.006;cy+=(p.x-look.lx)*s;cp=cl(cp+(p.y-look.ly)*s,-.15,.9)}look.lx=p.x;look.ly=p.y}});
-['pointerup','pointercancel'].forEach(n=>hud.addEventListener(n,e=>{if(joy&&e.pointerId===joy.id)joy=null;if(look&&e.pointerId===look.id)look=null}));
+['pointerup','pointercancel'].forEach(n=>hud.addEventListener(n,e=>{if(GUN)GUN.release(e.pointerId);if(joy&&e.pointerId===joy.id)joy=null;if(look&&e.pointerId===look.id)look=null}));
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===hud&&Math.abs(e.movementX)<200&&Math.abs(e.movementY)<200){cy+=e.movementX*.003;cp=cl(cp+e.movementY*.003,-.15,.9)}});
 addEventListener('keydown',e=>{const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||(e.target&&e.target.isContentEditable))return;
 const k=e.key.length>1?e.key:e.key.toLowerCase();const live=st==='play'&&vis;if(live&&(k.indexOf('Arrow')===0||k===' '))e.preventDefault();if(k===' '&&live)jumpReq=true;
 if(live&&!e.repeat&&MENU.open){const ks=MENU.keys;if(k==='b'||k==='Escape'){closeMenu();return}if(+k>=1&&+k<=ks.length){MENU.pick(ks[+k-1]);return}if(k==='0'){MENU.pick('cancel');return}}
-if(live&&!e.repeat&&k==='b'){txMenu();return}if(live&&!e.repeat&&k==='m'){if(MIS)MIS.menu();return}
+if(live&&!e.repeat&&k==='b'){txMenu();return}if(live&&!e.repeat&&k==='m'){if(MIS)MIS.menu();return}if(live&&!e.repeat&&GUN&&(k==='g'||k==='r')){if(k==='g')GUN.toggle();else GUN.reload();return}
 if(live&&!e.repeat){if(k==='e')interact();else if(k==='f')follow();else if(k==='q')myPunch();else if(k==='t'||k==='Enter'){e.preventDefault();openChat()}else if(+k>=5&&+k<=8)useItem(['energy','beer','water','toastie'][+k-5]);else if(EMO[['wave','dance','heart','laugh'][+k-1]])emote(['wave','dance','heart','laugh'][+k-1])}
 keys[k]=true});
 addEventListener('keyup',e=>{keys[e.key.length>1?e.key:e.key.toLowerCase()]=false});
@@ -4311,8 +4314,8 @@ addEventListener('blur',()=>{keys={}});
 /* ---------- game controller (DualSense / DualShock / Xbox / any standard pad) ---------- */
 const PAD={on:false,sony:false,lx:0,ly:0,run:false,prev:[],sel:0,rep:0,act:-1e9,told:false};
 function padHello(g){PAD.on=true;PAD.sony=/054c|dualsense|dualshock|playstation|wireless controller/i.test(g.id);if(!PAD.told){PAD.told=true;const L=padL();
-toast('\uD83C\uDFAE Controller ready: left stick move, right stick look, '+L.j+' jump, '+L.t+' talk / use');toast('\uD83C\uDFAE '+L.p+' punch, '+L.x+' taxi, '+L.m+' missions, '+L.f+' follow, '+L.u+' drink, D-pad emotes, '+L.o+' chat, '+L.v+' full screen')}}
-function padL(){return PAD.sony?{j:'\u2715',t:'\u25A1',p:'\u25CB',x:'\u25B3',f:'R1',u:'L1',o:'Options',v:'Create',r:'R2',m:'L2'}:{j:'A',t:'X',p:'B',x:'Y',f:'RB',u:'LB',o:'Menu',v:'View',r:'RT',m:'LT'}}
+toast('\uD83C\uDFAE Controller ready: left stick move, right stick look, '+L.j+' jump, '+L.t+' talk / use');toast('\uD83C\uDFAE '+L.p+' punch, '+L.x+' taxi, '+L.m+' missions, '+L.g+' gun, '+L.f+' follow, '+L.u+' drink, D-pad emotes, '+L.o+' chat, '+L.v+' full screen')}}
+function padL(){return PAD.sony?{j:'\u2715',t:'\u25A1',p:'\u25CB',x:'\u25B3',f:'R1',u:'L1',o:'Options',v:'Create',r:'R2',m:'L2',g:'R3'}:{j:'A',t:'X',p:'B',x:'Y',f:'RB',u:'LB',o:'Menu',v:'View',r:'RT',m:'LT',g:'RS click'}}
 addEventListener('gamepadconnected',e=>{if(e.gamepad&&e.gamepad.mapping==='standard')padHello(e.gamepad)});
 const padAct=()=>NOW()-PAD.act<15;
 function padLbl(h){if(!padAct())return h;const L=padL();return h.replace(/<b>E<\/b>/g,'<b>'+L.t+'</b>').replace(/<b>F<\/b>/g,'<b>'+L.f+'</b>')}
@@ -4330,9 +4333,9 @@ if(MENU.open){PAD.lx=PAD.ly=0;const btns=[...document.querySelectorAll('#gtx but
 let mv=0;if(P(12))mv=-1;else if(P(13))mv=1;else if(Math.abs(ly)>.5){PAD.rep-=dt;if(PAD.rep<=0){mv=Math.sign(ly);PAD.rep=PAD.rep<-1?.12:.28}}else PAD.rep=0;
 if(mv)PAD.sel=(PAD.sel+mv+btns.length)%btns.length;padSel(btns);
 if(P(0)){const b=btns[PAD.sel];PAD.sel=0;if(b)b.click()}else if(P(1)){PAD.sel=0;closeMenu()}return done()}
-PAD.sel=0;PAD.lx=lx;PAD.ly=ly;PAD.run=B(7)||B(10);
+PAD.sel=0;PAD.lx=lx;PAD.ly=ly;const gn=!!GUN&&GUN.out;PAD.run=B(7)&&!gn||B(10);if(GUN)GUN.padFire(gn&&B(7),gn&&B(6));if(P(11)&&GUN)GUN.toggle();
 const ex=x=>x*Math.abs(x);cy+=ex(rx)*dt*3.1;cp=cl(cp+ex(ry)*dt*2.1,-.15,.9);
-if(P(0))jumpReq=true;if(P(2))interact();if(P(1)){myPunch();padRumble(g,90,.55,.35)}if(P(3))txMenu();if(P(6)&&MIS)MIS.menu();if(P(5))follow();
+if(P(0))jumpReq=true;if(P(2))interact();if(P(1)){myPunch();padRumble(g,90,.55,.35)}if(P(3))txMenu();if(P(6)&&MIS&&!gn)MIS.menu();if(P(5))follow();
 if(P(4)){const it=Object.keys(WAL.i).filter(k=>WAL.i[k]>0);if(it.length)useItem(it[0]);else toast('Nothing to drink or eat. Buy something at the 24/7 MART!')}
 if(P(12))emote('wave');else if(P(15))emote('dance');else if(P(14))emote('heart');else if(P(13))emote('laugh');
 if(P(9))openChat();if(P(8))fsToggle();done()}
