@@ -270,4 +270,4 @@ q.restore()}
 const shot=(e,head)=>C&&C.onShot&&C.onShot(e,head)?1:0;
 function died(e){if(C&&(C.ents.includes(e)||P[C.d.by]===e||C.marks.some(m=>m.o===e)||e.ms&&e.ai))lose('You killed '+(e.name||'somebody you needed')+'.')}
 function noise(){if(!C)return;if(C.d.id==='tail'&&C.bar)lose('Mr. Wit heard the shot.');else if(C.d.id==='flyers')lose('You scared everybody away.')}
-return{tick,shot,died,noise,get noGun(){return!!C&&C.d.id==='fight'},ent,near,prompt,use,menu,hud,world,punch:()=>!!(C&&C.punch&&C.punch()),get punchy(){return!!C&&C.punchy},get active(){return C},begin,LIST,P,DONE,get gps(){return gps},get warning(){return warnT>NOW()},lose:m=>C&&lose(m)}}
+return{tick,nav:{go,sees,spot,clear,turn,faceMe,still,trail,TRAIL},shot,died,noise,get noGun(){return!!C&&C.d.id==='fight'},ent,near,prompt,use,menu,hud,world,punch:()=>!!(C&&C.punch&&C.punch()),get punchy(){return!!C&&C.punchy},get active(){return C},begin,LIST,P,DONE,get gps(){return gps},banner,get warning(){return warnT>NOW()},lose:m=>C&&lose(m)}}

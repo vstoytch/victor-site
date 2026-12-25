@@ -50,4 +50,17 @@ Raise `r=` in the import in `index.html` after changing `missions.js`.
 
 Raise `r=` in the import in `index.html` after changing `gun.js`.
 
+# Police
+
+`police.js` adds wanted stars and officers on every graphics setting. It loads when you start to play and needs `missions.js` (how people walk, `nav`) and `gun.js` (how they hold a pistol, `hold`).
+
+- Only what somebody sees or hears counts (`witness`). `heard`, `hit` and `killed` raise `heat`; `STEP` says how much heat each star takes. Catching the phone thief is not a crime.
+- One star: two officers on foot who want to take you in. From two stars they shoot and a patrol car comes; with more stars there are more of them, they are faster and see further (`CREW`, `CARN`, `SP`, `EYE`).
+- Stand still with the gun away (up to three stars) and they take you in: a fine, and you are back outside the police station. Lose all your health and you wake up outside the hospital. A running mission is lost both times.
+- Out of sight, the stars blink and are gone after 12 to 28 seconds. Hotels hide you. Officers look round the place where they last saw you.
+- Officers find their way through the streets (`way`, `route`), follow you into shops and into Soi Buakhao, and hide nothing from the minimap. Patrol cars drive in the middle of the road, stop near you and are solid once parked (`solid`).
+- Health comes back a while after the last hit.
+
+Raise `r=` in the import in `index.html` after changing `police.js`.
+
 `ultra.js` and `soi6.json` belong to the detailed Soi 6, see `src/README.md`.
