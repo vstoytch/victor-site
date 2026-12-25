@@ -2437,7 +2437,7 @@ SMS.forEach(o=>{const u=o.userData;u.t+=dt*.35;if(u.t>1)u.t-=1;const t=u.t;o.pos
 const inLot=(x,z,m)=>inBk(x,z,m),venAt=(x,z)=>{if(!inBk(x,z))return -1;if(Math.abs(z-ZC)<KLH)return -1;const v=V.find(o=>x>=o.x0&&x<o.x1&&(o.s<0?z<L0:z>L1));return v?v.i:-1};
 const cov=(x,z,m)=>{const i=venAt(x,z);if(i<0)return false;const v=V[i];return !v.open&&x>v.x0+(m||0)&&x<v.x1-(m||0)};
 const IA=[];V.forEach(v=>{if(v.IA)IA.push(v.IA);if(v.BIA)IA.push(v.BIA)});
-return{IG,V,IA,anim,inLot,venAt,cov,ZC,L0,L1,cx,cz:ZC,X0:BKR[0].x,X1:BKR[1].x+BKR[1].w,GAP:[BKR[0].x+BKR[0].w,BKR[1].x],BPM,WP,BP,DY:[dfl,bul,flg,...beams,...LAS.map(l=>l.o),...LED.map(L=>L.m)]}})();
+return{IG,V,IA,anim,inLot,venAt,cov,ZC,L0,L1,cx,cz:ZC,X0:BKR[0].x,X1:BKR[1].x+BKR[1].w,GAP:[BKR[0].x+BKR[0].w,BKR[1].x],BPM,DY:[dfl,...beams,...LAS.map(l=>l.o),...LED.map(L=>L.m)]}})();
 
 function mkPerson(col){const g=new THREE.Group(),jm=new THREE.MeshStandardMaterial({color:col,roughness:.6,metalness:.2,emissive:col,emissiveIntensity:.08}),pm=new THREE.MeshStandardMaterial({color:0x15131c,roughness:.7}),sk=new THREE.MeshStandardMaterial({color:0xc99a7a,roughness:.7}),gl=new THREE.MeshBasicMaterial({color:col});
 const add=(geo,mat,par,x,y,z)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=true;par.add(m);return m};
@@ -3078,9 +3078,9 @@ const WKL=['Where is the good som tam?','Let\u2019s go dancing!','Buakhao is bus
 const walkers=[];for(let q=0;q<Math.round(22*BKP);q++){const id='bw'+q,j=q%2,r=BKR[j];if(q%4===1)HST[id]='h'+(1+q%8);const x=r.x+1+Math.random()*(r.w-2),z=BK.ZC+(Math.random()-.5)*(2*KLH-2);
 walkers.push(addBK(id,'',0xcccccc,{x,z,yaw:Math.random()*6},'walk',{amb:true,sl:WKL,seg:j,walk:1.1+Math.random()*.5}))}
 /* scooters */
-const bkRiders=[0,1,2].map(j=>addBK('bs'+j,'',0xcccccc,{x:j%2?BK.X1-1.5:BK.X0+1.5,z:BK.ZC+(j%2?1.6:-1.6),yaw:j%2?Math.PI:0},'ride',{amb:true,pose:'ride',dir:j%2?-1:1,v:0,wait:j*5,bike:mkScoot([0xe8e8ec,0x1a1a1e,0xc81a2a][j]),sl:['Beep beep!','Sorry krub!']}));
+const bkRiders=[0,1,2].map(j=>addBK('bs'+j,'',0xcccccc,{x:j%2?BK.X1-1.5:BK.X0+1.5,z:BK.ZC+(j%2?1:-1),yaw:j%2?Math.PI:0},'ride',{amb:true,pose:'ride',dir:j%2?-1:1,v:0,wait:j*5,bike:mkScoot([0xe8e8ec,0x1a1a1e,0xc81a2a][j]),sl:['Beep beep!','Sorry krub!']}));
 /* parked scooters along the street */
-const BKSC=[];BKR.forEach((r,j)=>{for(let q=0;q<7;q++){const s=q%2?1:-1,x=r.x+2+q*5.2+(j?1.3:0),z=s<0?BK.L0+.9:BK.L1-.9;if(BK.venAt(x,z+(s<0?-1.2:1.2))>=0&&BV[BK.venAt(x,z+(s<0?-1.2:1.2))].t==='club')continue;
+const BKSC=[];BKR.forEach((r,j)=>{for(let q=0;q<7;q++){const s=q%2?1:-1,x=r.x+2+q*5.2+(j?1.3:0),z=BK.ZC+s*2.25,vi=BK.venAt(x,s<0?BK.L0-.3:BK.L1+.3);if(vi>=0&&BV[vi].t==='club')continue;
 const sco=[0x1a1a1e,0xe8e8ec,0x1a3a9a,0xff5aa8,0x8a1a1a][(q+j)%5],g=mkScoot(sco,1);g.position.set(x,.145,z);g.rotation.y=-(s<0?-Math.PI/2:Math.PI/2)+(q%3-1)*.25;BKSC.push({x,z,ry:g.rotation.y,c:sco});B.push({x:x-.45,z:z-.45,w:.9,d:.9})}});
 /* ---- talking ---- */
 function bkTalk(e){e.talk=4;if(e.fv!==undefined){say(e,e.lines[(e.li=(e.li||0)+1)%e.lines.length],4);return}if(e.lines){say(e,e.lines[(e.li=(e.li||0)+1)%e.lines.length],5);return}const L=e.sl||CROWDL;say(e,L[Math.floor(Math.random()*L.length)],4)}
@@ -3842,10 +3842,10 @@ if(e.mode==='walk'){if(e.talk>0){e.in.ix=e.in.iz=0;step(e,dt);face(Math.atan2(me
 if(e.wt>now){e.in.ix=e.in.iz=0;step(e,dt);if(e.look!==undefined)face(e.look);return}
 const r=BKR[e.seg];if(!e.tg||Math.hypot(e.tg.x-e.x,e.tg.z-e.z)<.8){if(e.tg&&e.stop){e.wt=now+3+Math.random()*5;e.look=Math.atan2(e.stop.z-e.z,e.stop.x-e.x);e.stop=null;e.tg=null;return}
 if(Math.random()<.4){const vs=BV.filter(v=>v.j===e.seg&&v.t!=='shop'),v=vs[Math.floor(Math.random()*vs.length)],fz=v.zf+v.dz*(v.t==='club'?-1.4:-.9);e.tg={x:v.cx+(Math.random()-.5)*Math.min(4,v.w-2),z:BK.ZC+(fz-BK.ZC)*.75};e.stop={x:v.cx,z:v.Z(KVD/2)}}
-else e.tg={x:r.x+.8+Math.random()*(r.w-1.6),z:BK.ZC+(Math.random()-.5)*(2*KLH-2.2)}}
+else e.tg={x:r.x+.8+Math.random()*(r.w-1.6),z:ZN.on?BK.ZC+(e.z<BK.ZC?-1:1)*(Math.random()<.2?-1:1)*(3.3+Math.random()*.6):BK.ZC+(Math.random()-.5)*(2*KLH-2.2)}}
 const dx=e.tg.x-e.x,dz=e.tg.z-e.z,d=Math.hypot(dx,dz)||1;const q=avoid(e,dx/d,dz/d,dt);e.in.ix=q[0];e.in.iz=q[1];e.in.sp=0;step(e,dt);return}
 if(e.mode==='ride'){const bk=e.bike;if(e.wait>0){e.wait-=dt;e.v=0}else{let v=3.6;const ax=e.x+e.dir*2.6;if(Math.abs(me.x-ax)<2.2&&Math.abs(me.z-e.z)<1.1&&!me.ko){v=0;if(now>(e.hT||0)){e.hT=now+4;sfx('horn');say(e,'Beep beep! \uD83D\uDEF5',2)}}
-e.v+=(v-e.v)*Math.min(1,dt*2.5);e.x+=e.dir*e.v*dt;if((e.dir>0&&e.x>BK.X1-1)||(e.dir<0&&e.x<BK.X0+1)){e.dir*=-1;e.wait=3+Math.random()*6;e.z=BK.ZC+(e.dir>0?-1.6:1.6)}}
+e.v+=(v-e.v)*Math.min(1,dt*2.5);e.x+=e.dir*e.v*dt;if((e.dir>0&&e.x>BK.X1-1)||(e.dir<0&&e.x<BK.X0+1)){e.dir*=-1;e.wait=3+Math.random()*6;e.z=BK.ZC+(e.dir>0?-1:1)}}
 e.yaw=e.dir>0?0:Math.PI;e.spd=0;e.vx=e.vz=0;if(bk){bk.position.set(e.x+Math.cos(e.yaw)*.04,walkY(e.x,e.z),e.z);bk.rotation.y=-e.yaw;bk.userData.W.forEach(w=>{w.rotation.z-=e.v*dt/.24})}return}}
 /* ---- every frame ---- */
 function bkTick(dt,now){const dc=Math.hypot(me.x-BK.cx,me.z-BK.cz),ins=BK.inLot(me.x,me.z,-1.5);if(dc<170){loadHostesses();loadDCL()}
@@ -4167,7 +4167,7 @@ const fov=62+cl(((m.spd||0)-4.6)/2.4,0,1)*9;if(Math.abs(cam.fov-fov)>.05){cam.fo
 const D=4.2,hd=Math.cos(cp)*D,fx2=Math.cos(cy),fz=Math.sin(cy),rx=-fz,rz=fx2,py=cS.y+1.7;
 const ox=rx*.6-fx2*hd,oz=rz*.6-fz*hd,oy=Math.sin(cp)*D;let tm=1;
 for(let i=0;i<NB;i++){const b=B[i],e=.35,tt=segBox(cS.x,cS.z,ox,oz,b.x-e,b.z-e,b.x+b.w+e,b.z+b.d+e);if(tt<tm&&py+oy*tt<b.h+1)tm=tt}
-const inS=inRoom(cS.x,cS.z),inBr=inBar(cS.x,cS.z),XR=XT.cam(cS.x,cS.y,cS.z);if(XR){const ex=ox>0?(XR.x1-.3-cS.x)/ox:ox<0?(XR.x0+.3-cS.x)/ox:2,ez=oz>0?(XR.z1-.3-cS.z)/oz:oz<0?(XR.z0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(inS){const ex=ox>0?(RX1-.3-cS.x)/ox:ox<0?(RX0+.3-cS.x)/ox:2,ez=oz>0?(RZ1-.3-cS.z)/oz:oz<0?(RZ0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(inBr){const ex=ox>0?(BX1-.3-cS.x)/ox:ox<0?(BX0+.3-cS.x)/ox:2,ez=oz>0?(BZ1-.3-cS.z)/oz:oz<0?(BZ0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(BK.venAt(cS.x,cS.z)>=0&&BK.V[BK.venAt(cS.x,cS.z)].t!=='food'){const Q=BK.V[BK.venAt(cS.x,cS.z)],bk=Q.zb+Q.dz*.3,ex=ox>0?(Q.x1-.3-cS.x)/ox:ox<0?(Q.x0+.3-cS.x)/ox:2,ez=oz*Q.dz<0?(bk-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(SOI.barAt(cS.x,cS.z)>=0){const Q=SOI.BARS[SOI.barAt(cS.x,cS.z)],bk=Q.zb+Q.dz*.3,ex=ox>0?(Q.x1-.3-cS.x)/ox:ox<0?(Q.x0+.3-cS.x)/ox:2,ez=oz*Q.dz<0?(bk-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else for(const b of SHOP.CAM){const tt=segBox(cS.x,cS.z,ox,oz,b.x-.35,b.z-.35,b.x+b.w+.35,b.z+b.d+.35);if(tt<tm&&py+oy*tt<b.h+1)tm=tt}
+const inS=inRoom(cS.x,cS.z),inBr=inBar(cS.x,cS.z),XR=XT.cam(cS.x,cS.y,cS.z);if(XR){const ex=ox>0?(XR.x1-.3-cS.x)/ox:ox<0?(XR.x0+.3-cS.x)/ox:2,ez=oz>0?(XR.z1-.3-cS.z)/oz:oz<0?(XR.z0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(inS){const ex=ox>0?(RX1-.3-cS.x)/ox:ox<0?(RX0+.3-cS.x)/ox:2,ez=oz>0?(RZ1-.3-cS.z)/oz:oz<0?(RZ0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(inBr){const ex=ox>0?(BX1-.3-cS.x)/ox:ox<0?(BX0+.3-cS.x)/ox:2,ez=oz>0?(BZ1-.3-cS.z)/oz:oz<0?(BZ0+.3-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(BK.venAt(cS.x,cS.z)>=0&&!(BK.V[BK.venAt(cS.x,cS.z)].t==='food'&&BK.V[BK.venAt(cS.x,cS.z)].open)){const Q=BK.V[BK.venAt(cS.x,cS.z)],bk=Q.zb+Q.dz*.3,ex=ox>0?(Q.x1-.3-cS.x)/ox:ox<0?(Q.x0+.3-cS.x)/ox:2,ez=oz*Q.dz<0?(bk-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else if(SOI.barAt(cS.x,cS.z)>=0){const Q=SOI.BARS[SOI.barAt(cS.x,cS.z)],bk=Q.zb+Q.dz*.3,ex=ox>0?(Q.x1-.3-cS.x)/ox:ox<0?(Q.x0+.3-cS.x)/ox:2,ez=oz*Q.dz<0?(bk-cS.z)/oz:2;tm=Math.min(tm,ex,ez)}else for(const b of SHOP.CAM){const tt=segBox(cS.x,cS.z,ox,oz,b.x-.35,b.z-.35,b.x+b.w+.35,b.z+b.d+.35);if(tt<tm&&py+oy*tt<b.h+1)tm=tt}
 const want=Math.max(.15,tm-.05);cS.d+=(want-cS.d)*(want<cS.d?1:Math.min(1,dt*3));
 const camY=Math.max(cS.y+.45,py+oy*cS.d);cam.position.set(cS.x+ox*cS.d,XR?Math.min(camY,XR.cy):inS?Math.min(camY,3.3):inBr?Math.min(camY,3.9):inMoo(cS.x,cS.z,-.5)&&cS.z>MZ0+1.6?Math.min(camY,3.25):inSoiBar(cS.x+ox*cS.d,cS.z+oz*cS.d,-.6)||inSoiBar(cS.x,cS.z)?Math.min(camY,3.05):BK.cov(cS.x+ox*cS.d,cS.z+oz*cS.d,-.6)||BK.cov(cS.x,cS.z)?Math.min(camY,3.25):camY,cS.z+oz*cS.d);cam.lookAt(cS.x+rx*.6+fx2*6,cS.y+1.3,cS.z+rz*.6+fz*6);
 if(S6.shake>0){cam.position.x+=(Math.random()-.5)*S6.shake*.5;cam.position.y+=(Math.random()-.5)*S6.shake*.5}
@@ -4237,23 +4237,30 @@ pr=padLbl(pr);if(pr!==lastPr){lastPr=pr;gpr.innerHTML=pr}}
 const ZN=(function(){const ov=document.getElementById('gld'),bar=ov.querySelector('i'),tt=ov.querySelector('b'),st2=ov.querySelector('span'),X0=BKR[0].x,X1=BKR[1].x+BKR[1].w,GA=BKR[0].x+BKR[0].w,GB2=BKR[1].x;
 const TIPS=['Pouring the first mojitos\u2026','Lighting the charcoal\u2026','Hanging up the neon\u2026','Untangling the power lines\u2026','Parking the scooters\u2026','Waking up the soi dogs\u2026'];
 const nap=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r()}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,90)});
-let stash=null,order=null,igAll=null,masks=null,sv=null,beam=[];
+let stash=null,order=null,igAll=null,masks=null,sv=null,beam=[],walls=[];
 const Z={on:false,busy:false,m:null,off:0,
 /* past a gate, on either block; the way out is a few steps further, so nobody flips back and forth on the line */
 at:(x,z)=>Math.abs(z-KZC)<KLH+KVD&&((x>X0-.1&&x<GA+.1)||(x>GB2-.1&&x<X1+.1)),
 still:(x,z)=>x>X0-3.6&&x<X1+3.6&&(x>GA+.3&&x<GB2-.3?Math.abs(z-KZC)<14.5:Math.abs(z-KZC)<KLH+KVD+.6),
-wants:e=>e===me||!!e.bk||!!e.fol||!!e.taxi||(!!e.net&&e.x>X0-16&&e.x<X1+16&&Math.abs(e.z-KZC)<34),
+wants:e=>e===me||!!e.bk&&e.mode!=='ride'||!!e.fol||!!e.taxi||(!!e.net&&e.x>X0-16&&e.x<X1+16&&Math.abs(e.z-KZC)<34),
 tick(){if(Z.busy||st!=='play'||!onScr)return;if(Z.on){if(me.ride||gq===0||!Z.still(me.x,me.z))leave()}else if(gq>0&&comp&&!me.ride&&NOW()>Z.off&&Z.at(me.x,me.z))enter()},
 show(g){const i=stash?stash.indexOf(g):-1;if(i>=0){stash.splice(i,1);sc.children.push(g)}g.userData.zst=0},
 /* something that has to see the whole city while we are inside (the physics being built) */
 city(f){if(!Z.on)return f();join();try{f()}finally{split()}},
-draw(dt,now,list){const mg=meshes.get('me'),hid=mg&&mg.userData.ring?[mg.userData.ring]:[];for(const e of list)if(e!==me&&Math.hypot(e.x-cam.position.x,e.z-cam.position.z)>16){const g=meshes.get(e.id);if(g)hid.push(g)}Z.m.draw(dt,now,list,bkRiders,hid)}};
+draw(dt,now,list){const mg=meshes.get('me'),hid=mg&&mg.userData.ring?[mg.userData.ring]:[];for(const e of list)if(e!==me&&Math.hypot(e.x-cam.position.x,e.z-cam.position.z)>16){const g=meshes.get(e.id);if(g)hid.push(g)}if(mg&&Z.m.bump(me))me.phx=undefined;
+/* the road is a kerb lower than the pavements here: lower whoever and whatever stands on it, just for the picture */
+const low=[],swap=[],dn=(o,k)=>{if(k>.001){o.position.y-=k;low.push(o,k)}};for(const e of list){const g=meshes.get(e.id);if(!g)continue;const l=g.userData.lod;if(l&&l.on)swap.push([l.hi,l.lo]);dn(g,Z.m.drop(e.x,e.z)*(1-Math.min(1,(e.y||0)*2.5)))}for(const p of PHY.props)if(p.mesh.position.y<.75&&sc.children.includes(p.mesh))dn(p.mesh,Z.m.drop(p.mesh.position.x,p.mesh.position.z));
+const rg=hid[0],rv=rg&&rg.visible;if(rg)rg.visible=false;try{Z.m.draw(dt,now,list,hid,swap)}finally{if(rg)rg.visible=rv;for(let i=0;i<low.length;i+=2)low[i].position.y+=low[i+1]}}};
+/* carts, rows of scooters and walls that only the close-up street has */
+function solids(on){if(on){walls=Z.m.boxes.map(b=>({x:b[0],z:b[1],w:b[2],d:b[3],h:0,top:b[4]}));walls.forEach(b=>{B.push(b);if(PHY.ok)b.col=PHY.w.createCollider(PHY.R.ColliderDesc.cuboid(b.w/2,b.top/2,b.d/2).setTranslation(b.x+b.w/2,b.top/2,b.z+b.d/2).setFriction(.5).setCollisionGroups(PG(G_ST,0xffff)))})}
+else{walls.forEach(b=>{const i=B.lastIndexOf(b);if(i>=0)B.splice(i,1);if(b.col)PHY.w.removeCollider(b.col,false)});walls=[]}
+/* the food stalls and the van stand under a roof up close */BK.V.forEach(v=>{if(v.t==='food'||v.t==='van')v.open=!on})}
 /* take everything that is not the soi out of the scene; it keeps its place and its state */
-function split(){const keep=new Set([Z.m.zone,Z.m.pl,BK.IG,BIKE.g]);ents.concat([...others.values()]).forEach(e=>{if(Z.wants(e)){const g=meshes.get(e.id);if(g)keep.add(g)}});PHY.props.forEach(p=>{if(p.hx>X0-4&&p.hx<X1+4&&Math.abs(p.hz-KZC)<KLH+KVD+1)keep.add(p.mesh)});
+function split(){solids(true);const keep=new Set([Z.m.zone,Z.m.pl,BK.IG,BIKE.g]);ents.concat([...others.values()]).forEach(e=>{if(Z.wants(e)){const g=meshes.get(e.id);if(g)keep.add(g)}});PHY.props.forEach(p=>{if(p.hx>X0-4&&p.hx<X1+4&&Math.abs(p.hz-KZC)<KLH+KVD+1)keep.add(p.mesh)});
 [Z.m.zone,Z.m.pl].forEach(o=>{if(o.parent!==sc)sc.add(o)});order=sc.children.slice();stash=order.filter(o=>!keep.has(o));sc.children.length=0;order.forEach(o=>{if(keep.has(o))sc.children.push(o);else o.userData.zst=1});
 igAll=BK.IG.children.slice();BK.IG.children.length=0;BK.DY.forEach(o=>BK.IG.children.push(o));masks=[];const m0=o=>{if(o.layers.mask===0){masks.push(o);o.layers.mask=1}};BK.DY.forEach(m0);PHY.props.forEach(p=>{if(keep.has(p.mesh))m0(p.mesh)});beam=[];BIKE.g.traverse(o=>{if(o.material&&o.material.blending===THREE.AdditiveBlending&&o.visible){beam.push(o);o.visible=false}});
 sc.remove=function(...a){for(const o of a){const i=stash.indexOf(o);if(i>=0){stash.splice(i,1);o.parent=null;o.userData.zst=0}}return THREE.Object3D.prototype.remove.apply(this,a)}}
-function join(){delete sc.remove;const now=sc.children.slice();sc.children.length=0;const own=new Set([Z.m.zone,Z.m.pl]),had=new Set(order);order.forEach(o=>{o.userData.zst=0;if(o.parent===sc&&!own.has(o))sc.children.push(o)});now.forEach(o=>{if(!had.has(o)&&!own.has(o)&&o.parent===sc)sc.children.push(o)});own.forEach(o=>o.parent=null);
+function join(){solids(false);delete sc.remove;const now=sc.children.slice();sc.children.length=0;const own=new Set([Z.m.zone,Z.m.pl]),had=new Set(order);order.forEach(o=>{o.userData.zst=0;if(o.parent===sc&&!own.has(o))sc.children.push(o)});now.forEach(o=>{if(!had.has(o)&&!own.has(o)&&o.parent===sc)sc.children.push(o)});own.forEach(o=>o.parent=null);
 const ig=BK.IG.children.filter(o=>!igAll.includes(o));BK.IG.children.length=0;igAll.concat(ig).forEach(o=>BK.IG.children.push(o));masks.forEach(o=>o.layers.mask=0);beam.forEach(o=>o.visible=true);stash=order=igAll=masks=null}
 /* people, stools and bottles read their light from the soi while we are in it */
 function look(on){const U=THREE.NCU;if(on){sv={A:U.ncfA.value,B:U.ncfB.value,O:U.ncfO.value.clone(),N:U.ncfN.value.clone(),K:U.ncfK.value,M:U.ncfM.value,k:PSH.key.value.clone(),r:PSH.rim.value.clone(),f:sc.fog.density,c:sc.fog.color.clone(),e:sc.environmentIntensity};const L=Z.m.light;U.ncfA.value=L.A;U.ncfB.value=L.B;U.ncfO.value.copy(L.O);U.ncfN.value.copy(L.N);U.ncfK.value=1.5;U.ncfM.value=.0004;PSH.key.value.multiplyScalar(.4);PSH.rim.value.multiplyScalar(.4);sc.fog.density=.006;sc.fog.color.setRGB(.040,.027,.032);sc.environmentIntensity=.45}
@@ -4261,9 +4268,9 @@ else if(sv){U.ncfA.value=sv.A;U.ncfB.value=sv.B;U.ncfO.value.copy(sv.O);U.ncfN.v
 const cover=(a,b)=>{tt.textContent=a;st2.textContent=b;bar.style.width='0';ov.hidden=false;ov.offsetWidth;ov.classList.add('on')},pct=p=>{bar.style.width=Math.round(p*100)+'%';if(!Z.m)st2.textContent=TIPS[Math.min(TIPS.length-1,Math.floor(p*TIPS.length))]};
 async function uncover(){ov.classList.remove('on');Z.busy=false;last=performance.now();DRS.acc=DRS.n=0;await nap(280);if(!Z.busy)ov.hidden=true}
 async function enter(){Z.busy=true;keysUp();const t0=performance.now(),first=!Z.m;cover('SOI BUAKHAO',first?TIPS[0]:'Walking in\u2026');await nap(200);
-try{if(first){const j=await import('./city/buakhao.js?r=1');Z.m=await j.buakhao({THREE,rd,sc,cam,BK,BKR,ZC:KZC,L0:BK.L0,L1:BK.L1,KZ0,KZ1,KVD,lite:mob,NCU:THREE.NCU,walkY,parked:BKSC,bulbs:BK.BP,wires:BK.WP,progress:pct,weather:()=>RL.W})}
+try{if(first){const j=await import('./city/buakhao.js?r=2');Z.m=await j.buakhao({THREE,rd,sc,cam,BK,BKR,ZC:KZC,L0:BK.L0,L1:BK.L1,KZ0,KZ1,KVD,lite:mob,NCU:THREE.NCU,walkY,parked:BKSC,progress:pct,weather:()=>RL.W})}
 if(THREE.NCU&&NCL.job&&!NCL.done)while(!NCL.job.step(60))await paint();
-split();look(true);Z.on=true;Z.m.quality(gq);pct(.92);await paint();if(first)await Z.m.warm();pct(.97);await paint();render(performance.now(),.016);render(performance.now(),.016);pct(1);await nap(Math.max(60,650-(performance.now()-t0)))}
+split();look(true);Z.on=true;ents.forEach(e=>{if(e.bk&&e.mode==='walk'){e.tg=null;e.stop=null}});Z.m.quality(gq);pct(.92);await paint();if(first)await Z.m.warm();pct(.97);await paint();render(performance.now(),.016);render(performance.now(),.016);pct(1);await nap(Math.max(60,650-(performance.now()-t0)))}
 catch(e){console.error(e);if(Z.on){Z.on=false;look(false);join()}Z.off=NOW()+(Z.m?20:1e9);toast('The close-up soi could not load here, so this is the simple version.')}
 await uncover()}
 async function leave(){Z.busy=true;const t0=performance.now();cover('PATTAYA','Back to the city\u2026');await nap(200);try{Z.on=false;look(false);join();pct(.6);await paint();render(performance.now(),.016)}catch(e){console.error(e)}pct(1);Z.off=NOW()+1.2;await nap(Math.max(40,480-(performance.now()-t0)));await uncover()}
